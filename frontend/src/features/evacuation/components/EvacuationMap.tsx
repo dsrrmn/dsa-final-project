@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import L from 'leaflet';
-import { CircleMarker, MapContainer, Marker, TileLayer, Tooltip } from 'react-leaflet';
+import { CircleMarker, MapContainer, Marker, Polygon, TileLayer, Tooltip } from 'react-leaflet';
 import evacMarkerIcon from '../../../assets/dashboard/evac-marker.png';
-import { EVACUATION_MAP_CENTER, EVACUATION_MAP_ZOOM } from '../../../data/evacuation';
-import { ZoneLayers } from '../../dashboard/map/ZoneLayers';
+import { PLANNING_MAP_CENTER, PLANNING_MAP_ZOOM, PLANNING_ZONES } from '../../../data/evacuation';
 import '../../../lib/map/leafletPatches';
 import { MAP_ATTRIBUTION, MAP_MAX_NATIVE_ZOOM, MAP_MAX_ZOOM, MAP_TILE_URL } from '../../../lib/map/mapConfig';
 import type { LatLng } from '../../../types/dashboard';
@@ -11,10 +10,9 @@ import type { RoutedCenter } from '../../../types/evacuation';
 import { FlyToCenter } from './FlyToCenter';
 import { MapZoomButtons } from './MapZoomButtons';
 import { PickLocationOnClick } from './PickLocationOnClick';
+import { PlanningZonesLegend } from './PlanningZonesLegend';
 
 const EVAC_ICON = L.icon({ iconUrl: evacMarkerIcon, iconSize: [36, 32], iconAnchor: [18, 28] });
-// The barangay map's safe and danger zones; this map draws its own evacuation center markers.
-const ZONES_VISIBLE = { safe: true, danger: true, evacuation: false } as const;
 
 interface EvacuationMapProps {
   centers: readonly RoutedCenter[];
@@ -28,32 +26,25 @@ interface EvacuationMapProps {
 }
 
 /** Map of the evacuation centers (Figma 832:5096). */
-export function EvacuationMap({
-  centers,
-  selectedId,
-  onSelect,
-  userLocation,
-  focus,
-  onPickLocation,
-  onLocate,
-}: EvacuationMapProps) {
+export function EvacuationMap({ centers, selectedId, onSelect, userLocation, focus, onPickLocation, onLocate }: EvacuationMapProps) {
   const [map, setMap] = useState<L.Map | null>(null);
   return (
     <section aria-label="Evacuation map" className="relative h-evac-h min-w-0 flex-1 overflow-hidden rounded-panel bg-white">
-      <MapContainer ref={setMap} center={EVACUATION_MAP_CENTER} zoom={EVACUATION_MAP_ZOOM} maxZoom={MAP_MAX_ZOOM} zoomControl={false} className="size-full">
+      <MapContainer ref={setMap} center={PLANNING_MAP_CENTER} zoom={PLANNING_MAP_ZOOM} maxZoom={MAP_MAX_ZOOM} zoomControl={false} className="size-full">
         <TileLayer attribution={MAP_ATTRIBUTION} url={MAP_TILE_URL} maxZoom={MAP_MAX_ZOOM} maxNativeZoom={MAP_MAX_NATIVE_ZOOM} />
-        <ZoneLayers visible={ZONES_VISIBLE} />
+        {/* className as a prop, not in pathOptions: Leaflet only applies a class when the shape is created. */}
+        {PLANNING_ZONES.map((zone) => (
+          <Polygon key={zone.id} positions={zone.polygon} className={`map-zone map-zone--${zone.id}`}>
+            <Tooltip sticky>{zone.name}</Tooltip>
+          </Polygon>
+        ))}
         <CircleMarker center={userLocation} radius={7} className="map-user">
           <Tooltip>Your location. Click the map to move it.</Tooltip>
         </CircleMarker>
         {centers.map((center) => (
           <Marker key={center.id} position={center.position} icon={EVAC_ICON} eventHandlers={{ click: () => onSelect(center.id) }}>
             {/* Name shows on hover only, so the labels don't cover the map. */}
-            <Tooltip
-              direction="right"
-              offset={[14, -10]}
-              className={`evac-label ${center.id === selectedId ? 'evac-label--selected' : ''}`}
-            >
+            <Tooltip direction="right" offset={[14, -10]} className={`evac-label ${center.id === selectedId ? 'evac-label--selected' : ''}`}>
               {center.name}
             </Tooltip>
           </Marker>
@@ -71,6 +62,7 @@ export function EvacuationMap({
         Your location
       </button>
 
+      <PlanningZonesLegend />
       <MapZoomButtons map={map} />
     </section>
   );

@@ -93,6 +93,17 @@
   --color-page-title: #0f172a;
   --color-page-subtitle: #475569;
   --color-page-rule: #e2e8f0;
+  /* Evacuation Plans capacity badges, bars and planning zones (Figma 139:3) */
+  --color-capacity-track: #e5e7eb;
+  --color-capacity-near: #ffd557;
+  --color-capacity-near-ink: #ad8200;
+  --color-capacity-full: #f63339;
+  --color-capacity-full-pill: #ff0004;
+  --color-capacity-full-ink: #ff0000;
+  --color-capacity-open: #1a8f00;
+  --color-capacity-open-pill: #79ff40;
+  --color-zone-coastal: #d97706;
+  --color-zone-inland: #0cb800;
   --color-criteria: #c9c9c9;
   --color-popup-muted: #777777;
   --color-banner-critical: #ffcfcf;
@@ -831,6 +842,16 @@ h1, h2, h3, h4, h5, h6 {
 .map-zone--danger {
   stroke: var(--color-zone-danger);
   fill: var(--color-zone-danger);
+}
+/* Evacuation Plans planning areas: coastal is a dashed orange outline, inland a solid green one. */
+.map-zone--coastal {
+  stroke: var(--color-zone-coastal);
+  stroke-dasharray: 4 4;
+  fill: var(--color-zone-coastal);
+}
+.map-zone--inland {
+  stroke: var(--color-zone-inland);
+  fill: var(--color-zone-inland);
 }
 
 /* Vertical label for the Exit tab on modal panels (writing-mode has no Tailwind utility). */

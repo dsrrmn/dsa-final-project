@@ -22,11 +22,11 @@ public class EvacuationService {
     private final RoadGraph graph = new RoadGraph();
 
     private final List<Site> sites = List.of(
-        new Site("barangay-hall", "Barangay 1 Barangay Hall", "Barangay 1 (Poblacion), Bacacay",
-                13.2967, 123.79408, List.of("water", "restroom"), "hall_center", "Barangay Road"),
-        new Site("basketball-court", "Barangay 1 Basketball Court", "Near the Barangay Hall, Barangay 1, Bacacay",
-                13.29665, 123.79499, List.of("water", "restroom"), "court_center", "Barangay Road"),
-        new Site("east-central-school", "Bacacay East Central School", "Bacacay East Central School, Bacacay",
+        new Site("barangay-hall", "Barangay Hall", "Brgy. Poblacion, Bacacay",
+                13.2967, 123.79408, List.of("water", "medical", "restroom", "bed"), "hall_center", "Barangay Road"),
+        new Site("basketball-court", "Brgy. 1 Covered Basketball Court", "Pier Rd, Bacacay",
+                13.29665, 123.79499, List.of("water", "medical", "restroom", "bed"), "court_center", "Barangay Road"),
+        new Site("east-central-school", "Bacacay East Central School", "Barrameda St, Bacacay",
                 13.28987, 123.7923, List.of("water", "medical", "restroom", "bed"), "school_center", "Municipal Road")
     );
 
