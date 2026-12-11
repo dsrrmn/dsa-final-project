@@ -72,7 +72,7 @@ export function MobileAdminEvacuationPage() {
               onClick={() => setOfficialMapsOpen(true)}
               className="cursor-pointer rounded-lg border border-navy/25 bg-white px-2.5 py-1.5 text-[11px] font-bold text-navy shadow-soft"
             >
-              Official Maps
+              Official Barangay 1 Maps
             </button>
             <button
               type="button"
