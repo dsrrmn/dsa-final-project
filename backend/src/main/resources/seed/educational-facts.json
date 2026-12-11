@@ -1,0 +1,20 @@
+[
+  {
+    "disasterType": "volcanic",
+    "title": "Rain Triggers Lahar Even Without an Eruption",
+    "fact": "Heavy typhoon rains can mobilize loose volcanic ash and debris resting on volcano slopes, creating fast-moving mudflows (lahar) months or even years after an eruption ends.",
+    "imageUrl": "/info-center/fact-lahar.jpg"
+  },
+  {
+    "disasterType": "earthquake",
+    "title": "A Receding Ocean is Nature’s Tsunami Warning",
+    "fact": "Before a tsunami strikes, the ocean often pulls back dramatically, exposing the seafloor, reefs, and stranded fish.",
+    "imageUrl": "/info-center/fact-tsunami.jpg"
+  },
+  {
+    "disasterType": "typhoon",
+    "title": "The \"Eye\" of the Storm is a Trap",
+    "fact": "When the eye of a typhoon passes directly over your area, winds suddenly calm down and skies may clear, often lasting from a few minutes to over an hour before the eyewall hits from the opposite direction.",
+    "imageUrl": "/info-center/fact-eye.jpg"
+  }
+]

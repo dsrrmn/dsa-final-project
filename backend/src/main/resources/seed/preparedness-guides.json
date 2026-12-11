@@ -1,0 +1,464 @@
+[
+  {
+    "disasterType": "TYPHOON",
+    "phase": "BEFORE",
+    "intro": "Typhoons are forecast days ahead. Use that time to prepare your family and your home.",
+    "sections": [
+      {
+        "title": "Talk to your family about typhoons",
+        "items": [
+          "Explain why typhoons happen and what PAGASA Tropical Cyclone Wind Signals No. 1 to 5 mean for your area.",
+          "Agree on your evacuation center, the route to get there, and a meeting point in case family members get separated.",
+          "Save emergency numbers (911, your barangay hall, and the local DRRMO) on every phone and write them on paper too."
+        ]
+      },
+      {
+        "title": "Practice your safety plan & build a go-bag",
+        "items": [
+          "Pack at least 3 days of drinking water and non-perishable food for each family member.",
+          "Add medicines, a first-aid kit, a flashlight, extra batteries, a power bank, and a battery-powered radio.",
+          "Seal IDs, birth certificates, land titles, and medical records in waterproof plastic bags."
+        ]
+      },
+      {
+        "title": "Reinforce your home and trim trees",
+        "items": [
+          "Secure loose roofing sheets and bring inside or tie down anything strong winds could throw around.",
+          "Cover large windows with plywood or storm shutters if available.",
+          "Clear gutters and drainage canals, and trim dead or overhanging branches near your house.",
+          "Report branches touching power lines to your electric cooperative instead of cutting them yourself."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "TYPHOON",
+    "phase": "DURING",
+    "intro": "Stay indoors, stay informed, and leave right away if you are told to evacuate.",
+    "sections": [
+      {
+        "title": "Stay sheltered away from windows",
+        "items": [
+          "Stay inside a sturdy building or your assigned evacuation center until the typhoon has fully passed.",
+          "Keep away from glass windows, skylights, and weak walls. A small interior room is safest during strong winds.",
+          "If the wind suddenly calms, stay put. It may be the eye of the storm, and strong winds will return from the opposite direction."
+        ]
+      },
+      {
+        "title": "Evacuate early & avoid floodwaters",
+        "items": [
+          "Follow evacuation orders from barangay officials or the DRRMO immediately. Do not wait for the water to rise.",
+          "Never walk, swim, or drive through floodwater.",
+          "Stay away from the shoreline and riverbanks because of storm surge and rising rivers."
+        ]
+      },
+      {
+        "title": "Manage utilities and battery",
+        "items": [
+          "Unplug appliances, and switch off the main breaker if water starts to enter your home.",
+          "Close the LPG tank valve and use flashlights instead of candles.",
+          "Save phone battery for emergency calls, and keep a battery-powered radio on for PAGASA updates."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "TYPHOON",
+    "phase": "AFTER",
+    "intro": "Danger continues after the winds die down. Return home only when it is safe.",
+    "sections": [
+      {
+        "title": "Wait for official clearance",
+        "items": [
+          "Stay in the evacuation center until barangay officials or the DRRMO declare it safe to return.",
+          "Keep following PAGASA and local advisories, since rain and flooding can continue after the typhoon leaves."
+        ]
+      },
+      {
+        "title": "Watch for electrical & water hazards",
+        "items": [
+          "Stay away from fallen power lines and report them to your electric cooperative or barangay.",
+          "Have wet wiring checked by an electrician before turning the power back on.",
+          "If you are unsure your water is safe, bring it to a rolling boil for at least 2 minutes before drinking.",
+          "Drain stagnant water around your home so dengue-carrying mosquitoes cannot breed."
+        ]
+      },
+      {
+        "title": "Check on your family and neighbors",
+        "items": [
+          "Check everyone for injuries and give first aid. Call 911 for serious injuries.",
+          "Take photos of damage before cleaning up, for relief assistance and insurance claims."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "VOLCANIC",
+    "phase": "BEFORE",
+    "intro": "Volcanoes usually show warning signs. Know your risk and prepare before PHIVOLCS raises the alert level.",
+    "sections": [
+      {
+        "title": "Monitor PHIVOLCS alerts and danger zones",
+        "items": [
+          "Follow PHIVOLCS Alert Levels 0 to 5 and the advisories of your local DRRMO.",
+          "Find out if your home, school, or workplace is inside the Permanent Danger Zone or near a lahar-prone river channel.",
+          "Know your evacuation center and the route to get there."
+        ]
+      },
+      {
+        "title": "Prepare ashfall respiratory and home protection",
+        "items": [
+          "Stock N95 masks for every family member, protective goggles, and extra drinking water.",
+          "Keep plastic sheeting, tape, and damp cloths ready to seal gaps around doors and windows.",
+          "Prepare a go-bag with food, medicines, a flashlight, a radio, and important documents."
+        ]
+      },
+      {
+        "title": "Make a family evacuation plan",
+        "items": [
+          "Plan how to move elderly family members, children, persons with disabilities, and pets or livestock.",
+          "Agree on a meeting point outside the danger zone."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "VOLCANIC",
+    "phase": "DURING",
+    "intro": "Act quickly on official orders. Volcanic hazards can reach communities within minutes.",
+    "sections": [
+      {
+        "title": "Evacuate restricted zones immediately",
+        "items": [
+          "Leave the danger zone, valleys, and river channels as soon as an evacuation order is given.",
+          "Avoid driving through heavy ashfall. Ash reduces visibility and makes roads slippery."
+        ]
+      },
+      {
+        "title": "Shelter indoors and protect airways",
+        "items": [
+          "If you are outside the danger zone, stay indoors with doors and windows closed.",
+          "Turn off fans and air conditioners that pull in outside air.",
+          "If you must go outside, wear an N95 mask, goggles instead of contact lenses, and long sleeves."
+        ]
+      },
+      {
+        "title": "Protect food and water",
+        "items": [
+          "Cover water containers and store food in sealed containers to keep ash out.",
+          "Bring pets and livestock into covered shelters if it is safe to do so."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "VOLCANIC",
+    "phase": "AFTER",
+    "intro": "Ash and lahars stay dangerous long after an eruption ends.",
+    "sections": [
+      {
+        "title": "Wait for official clearance",
+        "items": [
+          "Return home only when PHIVOLCS lowers the alert level and local officials allow it."
+        ]
+      },
+      {
+        "title": "Watch for rain-triggered lahars",
+        "items": [
+          "Stay away from river channels and bridges during and after heavy rain.",
+          "Remember that lahars can happen months or even years after an eruption."
+        ]
+      },
+      {
+        "title": "Clean volcanic ash safely",
+        "items": [
+          "Wear a mask and goggles while cleaning.",
+          "Lightly mist ash with water before sweeping so it does not fly back into the air. Too much water turns it into heavy mud.",
+          "Clear thick ash from roofs carefully and never alone. Wet ash is heavy enough to collapse a roof.",
+          "Do not wash ash into drains or gutters, where it can clog them."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "LANDSLIDE",
+    "phase": "BEFORE",
+    "intro": "Landslides often give warning signs. Learn to spot them early.",
+    "sections": [
+      {
+        "title": "Assess slope risk and spot warning signs",
+        "items": [
+          "Check the MGB geohazard map or ask your barangay whether your area is landslide-prone.",
+          "Look for new cracks in walls, floors, or the ground; doors or windows that suddenly stick; and tilted trees, poles, or fences.",
+          "Watch for new springs, seepage, or muddy water coming out of slopes."
+        ]
+      },
+      {
+        "title": "Strengthen drainage and prepare a go-bag",
+        "items": [
+          "Keep drainage canals on and around slopes clear so rainwater does not soak into the soil.",
+          "Plant deep-rooted vegetation on slopes where advised by local authorities.",
+          "Prepare a grab-and-go kit and agree on an evacuation route that leads away from slopes."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "LANDSLIDE",
+    "phase": "DURING",
+    "intro": "When a landslide is about to happen or is already moving, act fast. Seconds matter.",
+    "sections": [
+      {
+        "title": "Stay alert and listen for warning sounds",
+        "items": [
+          "Stay awake and alert during intense or long periods of rain.",
+          "Listen for rumbling, cracking trees, or knocking boulders, which can mean debris is moving.",
+          "Watch for a sudden rise or drop in stream water or a change from clear to muddy water. It can mean a landslide upstream."
+        ]
+      },
+      {
+        "title": "Evacuate away from the slide path",
+        "items": [
+          "Move quickly to higher, stable ground away from the path of the landslide.",
+          "Avoid river valleys, drainage gullies, and low-lying areas.",
+          "If you cannot escape, curl into a tight ball and protect your head."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "LANDSLIDE",
+    "phase": "AFTER",
+    "intro": "The danger does not end when the ground stops moving.",
+    "sections": [
+      {
+        "title": "Stay clear of the unstable slide zone",
+        "items": [
+          "Stay away from the slide area, since more slides can follow.",
+          "Watch for flash floods. Debris can block streams and release water suddenly.",
+          "Do not enter the slide area to rescue people. Point rescuers to anyone injured or trapped."
+        ]
+      },
+      {
+        "title": "Report damaged utilities and seek inspection",
+        "items": [
+          "Report broken power lines, water pipes, gas leaks, and damaged roads to your barangay or DRRMO.",
+          "Have a qualified engineer check the foundation, walls, and nearby slope before moving back in."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "FLOOD",
+    "phase": "BEFORE",
+    "intro": "Floods can rise quickly. Prepare while the skies are still clear.",
+    "sections": [
+      {
+        "title": "Monitor rainfall warnings & waterproof documents",
+        "items": [
+          "Follow PAGASA Yellow, Orange, and Red rainfall warnings and local flood advisories.",
+          "Know how high floods have reached in your area before and where your nearest evacuation center is.",
+          "Keep IDs, birth certificates, and medical records in waterproof bags or containers."
+        ]
+      },
+      {
+        "title": "Elevate utilities and assemble a go-bag",
+        "items": [
+          "Move appliances, outlets, and valuables above expected flood levels where possible.",
+          "Prepare a go-bag with at least 3 days of water and food, medicines, a flashlight, and a power bank.",
+          "Clear garbage from drains and canals near your home."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "FLOOD",
+    "phase": "DURING",
+    "intro": "When flooding starts, focus on staying safe, not on saving belongings.",
+    "sections": [
+      {
+        "title": "Move to high ground & avoid moving water",
+        "items": [
+          "Evacuate early using official routes when ordered or as soon as the water starts to rise.",
+          "Never walk, swim, or drive through floodwater. Just 15 cm (6 inches) of moving water can knock an adult down, and 30 cm can float a car.",
+          "Watch out for open manholes and canals hidden under the water."
+        ]
+      },
+      {
+        "title": "Disconnect utilities safely",
+        "items": [
+          "If it is safe and you are not standing in water, switch off the main breaker and close the LPG valve before leaving.",
+          "Never touch electrical equipment while you are wet or standing in water."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "FLOOD",
+    "phase": "AFTER",
+    "intro": "Floodwater leaves hidden dangers behind. Clean up carefully.",
+    "sections": [
+      {
+        "title": "Await clearance and wear protective gear",
+        "items": [
+          "Return home only when officials say it is safe.",
+          "Wear rubber boots, gloves, and a mask during cleanup to protect against leptospirosis and mold.",
+          "If you waded through floodwater, see a doctor or visit your health center, especially if you develop fever or muscle pain."
+        ]
+      },
+      {
+        "title": "Inspect electrical systems and discard unsafe food",
+        "items": [
+          "Have a licensed electrician check wet wiring before turning the power back on.",
+          "Throw away food and medicines that touched floodwater.",
+          "Drink boiled or bottled water until your water supply is declared safe.",
+          "Clean and disinfect surfaces that were underwater."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "EARTHQUAKE",
+    "phase": "BEFORE",
+    "intro": "Earthquakes strike without warning. Prepare your home and family now.",
+    "sections": [
+      {
+        "title": "Secure heavy furniture and identify safe spots",
+        "items": [
+          "Anchor tall cabinets, bookshelves, and water heaters to the wall.",
+          "Keep heavy and breakable items on lower shelves.",
+          "Find a safe spot in each room: under a sturdy table or against an interior wall away from windows."
+        ]
+      },
+      {
+        "title": "Prepare an emergency kit and family meeting point",
+        "items": [
+          "Keep sturdy shoes, a flashlight, a whistle, water, and a first-aid kit near your bed and exits.",
+          "Choose a family meeting point in an open area away from buildings.",
+          "Join your barangay's or school's earthquake drills, such as the Nationwide Simultaneous Earthquake Drill."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "EARTHQUAKE",
+    "phase": "DURING",
+    "intro": "What you do depends on where you are when the shaking begins.",
+    "sections": [
+      {
+        "title": "Drop, Cover, and Hold On",
+        "items": [
+          "Drop to your hands and knees.",
+          "Cover your head and neck under a sturdy table or against an interior wall.",
+          "Hold on until the shaking stops."
+        ]
+      },
+      {
+        "title": "Stay away from glass, elevators, and hazards",
+        "items": [
+          "Stay away from windows, outside walls, and hanging objects. Do not use elevators.",
+          "If you are outdoors, move to an open area away from buildings, trees, and power lines.",
+          "If you are driving, pull over away from bridges, overpasses, and poles, and stay inside the vehicle until the shaking stops."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "EARTHQUAKE",
+    "phase": "AFTER",
+    "intro": "Expect aftershocks and stay alert for other hazards.",
+    "sections": [
+      {
+        "title": "Expect aftershocks and check for tsunami risk",
+        "items": [
+          "Leave damaged buildings using the stairs and be ready for aftershocks.",
+          "If you are near the coast and the shaking was strong or long, move to high ground immediately. Do not wait for an official warning.",
+          "If you smell gas, do not light matches or flip switches. Leave and report it."
+        ]
+      },
+      {
+        "title": "Give first aid and monitor advisories",
+        "items": [
+          "Check yourself and others for injuries and give first aid. Call 911 for serious injuries.",
+          "Follow PHIVOLCS and local DRRMO advisories on the radio or their official pages.",
+          "Send text messages instead of calling, to keep phone lines free for emergencies."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "FIRE",
+    "phase": "BEFORE",
+    "intro": "Most home fires can be prevented. Reduce hazards and plan your escape.",
+    "sections": [
+      {
+        "title": "Install smoke alarms & map two exits",
+        "items": [
+          "Install smoke alarms and test them every month.",
+          "Plan two ways out of every room and keep exits free of clutter.",
+          "Practice a fire drill with your family and agree on a meeting place outside."
+        ]
+      },
+      {
+        "title": "Reduce electrical hazards & keep an extinguisher ready",
+        "items": [
+          "Avoid \"octopus\" connections and overloaded extension cords, and unplug appliances when not in use.",
+          "Store LPG tanks, gasoline, and other flammables away from heat.",
+          "Keep a fire extinguisher and learn the PASS method: Pull, Aim, Squeeze, Sweep.",
+          "Never leave cooking or lit candles unattended."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "FIRE",
+    "phase": "DURING",
+    "intro": "Get out fast and stay out. Fire can spread through a house in minutes.",
+    "sections": [
+      {
+        "title": "Crawl low under smoke and check doors",
+        "items": [
+          "Alert everyone and get out immediately. Call 911 or the BFP once you are safe.",
+          "Stay low where the air is cleaner, and cover your nose and mouth with a cloth.",
+          "Feel closed doors with the back of your hand. If a door is hot, use another way out.",
+          "Never use elevators."
+        ]
+      },
+      {
+        "title": "Stop, Drop, and Roll or signal if trapped",
+        "items": [
+          "If your clothes catch fire, stop, drop, and roll until the flames are out.",
+          "If you are trapped, close the door, seal the gaps with wet cloths, and signal from a window with a light-colored cloth or a flashlight.",
+          "Never go back inside a burning building for belongings."
+        ]
+      }
+    ]
+  },
+  {
+    "disasterType": "FIRE",
+    "phase": "AFTER",
+    "intro": "Stay careful even after the fire is out.",
+    "sections": [
+      {
+        "title": "Wait for BFP clearance before re-entry",
+        "items": [
+          "Do not go back inside until fire officials say the structure is safe. Hidden embers can reignite."
+        ]
+      },
+      {
+        "title": "Use flashlights and report utility damage",
+        "items": [
+          "Use battery-powered flashlights, never matches or lighters.",
+          "Report damaged electrical lines or LPG tanks to the BFP or your utility provider."
+        ]
+      },
+      {
+        "title": "Treat burns and get help",
+        "items": [
+          "Cool burns under clean running water for 20 minutes, and do not apply toothpaste, butter, or ice.",
+          "See a doctor for large, deep, or facial burns, or if anyone inhaled a lot of smoke."
+        ]
+      }
+    ]
+  }
+]

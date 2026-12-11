@@ -1,137 +1,1397 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: Cobalt (by request) · redesign: full
- * nav: top bar console · signature: barangay geospatial command grid · states: 8
- * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P9 H9 E9 S9 R9 V9 · weakest: R, restrained density in tactical grid */
-@import url("./tokens.css");
-@import url("./base.css");
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-/* Leaflet container full viewport filling */
+/*
+ * Design tokens from the Figma "Desktop" page.
+ * The file defines no Figma variables (get_variable_defs returns {}), so these
+ * values are taken from the fills, type and effects used on Main Dashboard and
+ * the Sidebar component set.
+ */
+@theme {
+  /* Colors */
+  --color-navy: #0b2a4a;
+  --color-ink: #101a2e;
+  --color-ink-soft: #1e2933;
+  --color-muted: #5d6882;
+  --color-surface: #e3e8ee;
+  --color-card: #f7f9fb;
+  --color-primary: #1f5fa8;
+  --color-success: #1b8a72;
+  --color-danger: #ff4141;
+  /* Children card, tab and donut slice */
+  --color-children: #7445b8;
+  /* Bright enough to read as the legend dot once drawn semi-transparent over the map. */
+  --color-zone-safe: #16a34a;
+  --color-zone-danger: #ff383c;
+  --color-nav-hover: rgb(255 255 255 / 0.13);
+  --color-nav-active: rgb(255 255 255 / 0.24);
+  /* Weather details panel (Main Dashboard - During Typhoon) */
+  --color-paper: #f4f7fb;
+  --color-forecast-ink: #14202c;
+  --color-slate: #3b4c60;
+  --color-accent: #2f6db5;
+  --color-accent-bar: #3b7bd0;
+  --color-sky: #6fa3db;
+  --color-exit: #f50f26;
+  /* Queue banner (Main Dashboard - After Typhoon) */
+  --color-queue-muted: #818181;
+  /* Demographics panel chart background */
+  --color-panel-grey: #d9d9d9;
+  /* Hotlines page */
+  --color-placeholder: #606266;
+  --color-search-placeholder: #757575;
+  /* Evacuation Plans */
+  --color-you: #16a34a;
+  --color-map-label: #70757a;
+  /* Historical Records */
+  --color-impact-high: #e63539;
+  --color-impact-moderate: #fed583;
+  --color-impact-moderate-ink: #5f1e0a;
+  --color-impact-low: #c9ddfd;
+  --color-impact-low-ink: #1f4385;
+  --color-outline: #cacaca;
+  --color-filter-ink: #606060;
+  --color-divider: rgb(0 0 0 / 0.29);
+  /* Incident Report */
+  --color-step-muted: #877d7d;
+  --color-field-border: #b7b5b5;
+  --color-field-fill: #f8fafc;
+  --color-catalog-ink: #5c6978;
+  --color-catalog-border: #dbe3eb;
+  --color-stepper-border: #ccd6e0;
+  --color-hint-ink: #4d5c6e;
+  --color-warning: #ffa600;
+  /* Request Relief Goods popup */
+  --color-request-border: #bebebe;
+  --color-request-placeholder: #908e8e;
+  --color-request-muted: #848484;
+  --color-request-chip-ink: #1458a6;
+  --color-request-note: #ffecce;
+  --color-request-note-ink: #786136;
+  --color-request-optional: #877d7d;
+  --color-request-hint: #9c9c9c;
+  --color-dropzone: #f6f6f6;
+  --color-priority-high: rgb(255 130 130 / 0.72);
+  --color-priority-high-border: #b30000;
+  /* Sponsor donations (View All Goods, Donated Relief Items) */
+  --color-sponsor-link: #585858;
+  --color-sponsor-section: #efefef;
+  --color-sponsor-border: #c0bdbd;
+  --color-donation-muted: #797979;
+  --color-donation-total: #636363;
+  --color-donation-unit: #9b9b9b;
+  --color-category-tag: #e9f4f1;
+  --color-category-tag-ink: #248f73;
+  --color-donated-panel: #eaf4ff;
+  --color-donated-border: #3b79bd;
+  --color-donated-badge-border: #5188c5;
+  --color-donated-badge-ink: #1062bd;
+  --color-donated-chip-border: #6294cb;
+  --color-donated-chip-ink: #1c518d;
+  --color-success-deep: #066752;
+  /* Submitted popup */
+  --color-check: #109a7c;
+  /* Desktop page header rule. (Title/subtitle colors are --color-heading / --color-subtitle-ink.) */
+  --color-page-rule: #e2e8f0;
+  /* Evacuation Plans capacity badges, bars and planning zones (Figma 139:3) */
+  --color-capacity-track: #e5e7eb;
+  --color-capacity-near: #ffd557;
+  --color-capacity-near-ink: #ad8200;
+  --color-capacity-full: #f63339;
+  --color-capacity-full-pill: #ff0004;
+  --color-capacity-full-ink: #ff0000;
+  --color-capacity-open: #1a8f00;
+  --color-capacity-open-pill: #79ff40;
+  --color-zone-coastal: #d97706;
+  --color-zone-inland: #0cb800;
+  --color-criteria: #c9c9c9;
+  --color-popup-muted: #777777;
+  --color-banner-critical: #ffcfcf;
+  --color-banner-critical-line: #ff0000;
+  --color-banner-critical-ink: #f70000;
+  --color-banner-high: #ffd3b1;
+  --color-banner-high-ink: #d87e00;
+  --color-banner-medium: #b9e4ff;
+  --color-banner-medium-line: #012db1;
+  --color-banner-medium-ink: #0b0083;
+  --color-banner-low: #d8ffc4;
+  --color-banner-low-line: #0ecd00;
+  --color-banner-low-ink: #004c0e;
+  /* Track Status */
+  --color-ticket-ink: #424344;
+  --color-ticket-rule: #d4d1d1;
+  --color-chip-border: #e9e7e7;
+  --color-status-dispatched: #abd2ff;
+  --color-status-dispatched-ink: #0f579e;
+  --color-status-resolved: #bcffba;
+  --color-status-resolved-ink: #025302;
+  /* Track Status (Figma 653:2071): outlined priority badges, status pills, filter controls */
+  --color-ticket-badge: #fbf7f7;
+  --color-ticket-medium: #012db1;
+  --color-ticket-low: #004c0e;
+  --color-ticket-control: #f7f9fb;
+  --color-ticket-control-border: #878787;
+  --color-ticket-authorities: #005713;
+  --color-ticket-reporter: #0c0c0c;
+  --color-ticket-dispatched: #d6e7fa;
+  --color-ticket-dispatched-ink: #003d7a;
+  --color-ticket-resolved: #c7e3d1;
+  --color-ticket-resolved-ink: #1b8872;
+  --color-ticket-pending: #fff2c2;
+  --color-ticket-pending-ink: #8a6a00;
+  --color-ticket-ongoing: #ffe3c7;
+  --color-ticket-ongoing-ink: #b05c08;
+  --color-ticket-rejected: #ffd9d9;
+  --color-ticket-rejected-ink: #b3211c;
+  --color-ticket-hold: #e4e4e4;
+  --color-ticket-hold-ink: #1e2933;
+  /* Information Center */
+  --color-slide-ink: #d9dce5;
+  --color-slide-from: #0c2034;
+  --color-slide-to: #093263;
+  --color-awareness-from: #041c36;
+  --color-awareness-to: #1b8872;
+  --color-hazard-navy: #05172b;
+  --color-hazard-blue: #031c36;
+  --color-hazard-to: #030312;
+  --color-fact-from: #f5f5f5;
+  --color-fact-to: #839a95;
+  --color-care: #fafafb;
+  --color-scrim: rgb(12 22 45 / 0.2);
+  /* Incident report step 03 */
+  --color-yes: #05af1e;
+  --color-notified: #cbe1c6;
+  --color-hint: #fbffca;
+  /* Admin dashboard (Desktop - Admin) */
+  --color-stock-food: #164a70;
+  --color-stock-medicine: #2ab42a;
+  --color-stock-medical: #b4532a;
+  --color-stock-rescue: #4e82a4;
+  --color-stock-other: #8b83c9;
+  --color-legend-ink: #1b1717;
+  --color-activity-border: rgb(16 26 46 / 0.1);
+  --color-alert-bg: rgb(253 221 162 / 0.52);
+  --color-alert-icon-bg: #f3ce97;
+  --color-alert-title: #b6630b;
+  --color-alert-body: #ae8073;
+  --color-outflow-bg: rgb(255 243 222 / 0.53);
+  --color-outflow-ink: #b26a1d;
+  --color-inflow-bg: #e8f6ef;
+  --color-inflow-ink: #62914e;
+  /* Admin Inventory overview */
+  --color-trend-up: #3a913d;
+  --color-ready-ink: #8796a8;
+  --color-attention-ink: #d99720;
+  /* Inventory Archive buttons and Item / Bundle Archive popups (Figma 2370:6011, 2370:6072). */
+  --color-archive-border: #ffc3c5;
+  --color-archive-ink: #cb101b;
+  --color-archive-muted: #415870;
+  --color-archive-row-border: #d4dee8;
+  --color-archive-button-border: #9eb2c7;
+  --color-archive-icon-bg: #e5f0fa;
+  --color-deployed-ink: #93add2;
+  /* Admin Inventory item status badges */
+  --color-status-in: rgb(119 255 187 / 0.67);
+  --color-status-in-ink: #144c00;
+  --color-status-low: rgb(230 227 48 / 0.7);
+  --color-status-low-ink: #656302;
+  --color-status-low-dot: #b05c08;
+  --color-status-deployed: #eeeeff;
+  --color-status-deployed-ink: #5558a9;
+  --color-status-none: rgb(255 80 80 / 0.37);
+  --color-status-none-ink: #720909;
+  --color-status-none-dot: #b3211c;
+
+  /* Mayor Dashboard (Figma 282:2832) and its pop-ups (297:3582). */
+  --color-mayor-title: #3c3c3c;
+  --color-mayor-subtitle: #5b5b5b;
+  --color-mayor-meta: #3c4a5c;
+  --color-mayor-field-border: #c7d4e0;
+  --color-mayor-tile: #f4f6f8;
+  --color-mayor-track: #dce3ea;
+  --color-mayor-close: #eef2f7;
+  --color-mayor-chip: #1e2a3b;
+  --color-mayor-critical: #c62828;
+  --color-mayor-warning: #d99720;
+  --color-mayor-covered: #2e9e62;
+  --color-mayor-trend: #2e8b3e;
+  --color-mayor-dispatch-ink: #7899b1;
+  --color-mayor-served: #2a8576;
+  --color-mayor-pending: #8a94a6;
+  --color-mayor-ink: #1b1717;
+  --color-mayor-in: #b8f2d2;
+  --color-mayor-in-ink: #1e6b45;
+  --color-mayor-low: #f6ee96;
+  --color-mayor-low-ink: #7a5a00;
+  --color-mayor-low-dot: #b4532a;
+  --color-mayor-none: #f8b9b9;
+  --color-mayor-none-ink: #8b1a1a;
+  --color-mayor-transit: #d6e6f5;
+  --color-mayor-packed: #e3e8ee;
+  --color-mayor-deployed: #eceafa;
+  --color-mayor-deployed-ink: #5b4fb0;
+  --color-mayor-alert: rgb(253 221 162 / 0.52);
+  --color-mayor-alert-icon: #f3ce97;
+  --color-mayor-alert-ink: #b6630b;
+  --color-mayor-alert-detail: #ae8073;
+  --color-mayor-out: #fff3de;
+  --color-mayor-out-ink: #b26a1d;
+  --color-mayor-in-flow: #e8f6ef;
+  --color-mayor-in-flow-ink: #62914e;
+  --color-mayor-bundle-muted: #a9b8c9;
+  --color-mayor-note: #fdf0d5;
+  --color-mayor-note-ink: #8a5a0b;
+  --color-mayor-danger-note: #fde7e7;
+
+  /* Admin Incident Report: View report panel (Figma 1571:11723) and status menu (1532:12110) */
+  --color-review-label: #ababab;
+  --color-review-section: #a3a3a3;
+  --color-review-meta: rgb(208 208 208 / 0.33);
+  --color-review-meta-ink: #6c6c6c;
+  --color-review-muted: #727272;
+  --color-review-pill-ink: #474747;
+  --color-review-icon-bg: #d5fbff;
+  --color-review-box: #e8fffc;
+  --color-review-box-border: #e6e6e6;
+  --color-review-caption: #828282;
+  /* Admin View Report refresh (Figma 2263:14422). */
+  --color-review-heading: #6a6a6a;
+  --color-review-text-box: #cdc9c9;
+  --color-notified: #d0ffc9;
+  --color-notified-line: #005f23;
+  --color-timeline-ring: #ced1ff;
+  --color-timeline-core: #0400ff;
+  /* Weather-linked dispatch safety assessment (Figma 2263:14423). */
+  --color-safety-green: #00840f;
+  --color-safety-green-bg: #a7ffa7;
+  --color-safety-green-ink: #024510;
+  --color-safety-green-tag: #11a500;
+  --color-safety-red: #ff0000;
+  --color-safety-red-bg: #fbf7f7;
+  --color-safety-red-ink: #9b0000;
+  --color-safety-red-tag: #d00000;
+  --color-safety-orange: #ff9028;
+  --color-safety-orange-bg: #ffecd7;
+  --color-safety-orange-ink: #985916;
+  --color-safety-orange-tag: #ff8400;
+  --color-priority-critical: #ff0004;
+  --color-notified-dot: #009000;
+  --color-notified-ink: #096700;
+  --color-hazard: #ffdfdf;
+  --color-hazard-line: #ff0000;
+  --color-hazard-ink: #d00000;
+  --color-notes: #f4f4f4;
+  --color-file-link: #0055ff;
+  --color-file-meta: #4e4e4e;
+  --color-inspect-border: #797979;
+  --color-timeline-dot: #007fff;
+  --color-timeline-line: #3eebff;
+  --color-decision-label: #6e6e6e;
+  --color-decision: #e5f2ff;
+  --color-decision-border: #00aeff;
+  --color-remarks-border: #b5b5b5;
+  --color-cancel-border: #a0a0a0;
+  --color-finish: #002c59;
+  /* Admin Incident Report filter bar (Figma 1503:9189) */
+  --color-filter-border: #afafaf;
+  --color-showing: #e0e0e0;
+  --color-review-pending: #ffd500;
+  --color-review-ongoing: #ff5d00;
+  --color-review-resolved: #0bd436;
+  --color-review-rejected: #ff0000;
+
+  /* Admin Queue: Relief Goods Distribution (Figma 895:5101, 1771:9323, 1805:16601) */
+  --color-aq-config: #ededed;
+  --color-aq-config-border: #939393;
+  --color-aq-rule: #c3c3c3;
+  --color-aq-edit-border: #d9ebff;
+  --color-aq-overview: #d9ebff;
+  --color-aq-overview-border: #9cc2f0;
+  --color-aq-overview-label: #0f62a1;
+  --color-aq-high: #eaa9a9;
+  --color-aq-high-border: #790b0b;
+  --color-aq-high-ink: #a02121;
+  --color-aq-high-title: #900b0b;
+  --color-aq-mid: #f5cf85;
+  --color-aq-mid-ink: #a06900;
+  --color-aq-mid-title: #a86f00;
+  --color-aq-low: #a5ceff;
+  --color-aq-low-card: #b5eaa9;
+  --color-aq-low-title: #1b9300;
+  --color-aq-table-border: #919191;
+  --color-aq-grid: #b3b6b9;
+  --color-aq-tab: #d9ebff;
+  --color-aq-tab-active: #1785ff;
+  --color-aq-unclaimed: #c4c4c4;
+  --color-aq-claimed: #b4ffc7;
+  --color-aq-claimed-ink: #2f6518;
+  --color-aq-view: #1d5ca8;
+  --color-aq-calendar-link: #0095ff;
+
+  /* Sign In / Registration (Figma 259:2352, 259:2408) */
+  --color-auth-tabs: #f1f5f9;
+  --color-auth-line: #e2e8f0;
+  --color-auth-input: #cbd5e1;
+  --color-auth-placeholder: #94a3b8;
+  --color-auth-muted: #64748b;
+  --color-auth-fade: #08172b;
+  --color-aq-calendar-muted: #737373;
+  --color-aq-view-idle: #a6a6a6;
+  --color-aq-menu-hover: #dbdbdb;
+  --color-aq-avatar: #d4eeff;
+  --color-aq-box-border: #d8d8d8;
+  --color-aq-field-border: #545454;
+  --color-aq-section: #808080;
+  --color-aq-submitted: #9d9d9d;
+  --color-aq-chip-high: #ffd5d5;
+  --color-aq-chip-high-border: #f7b1b1;
+  --color-aq-chip-queue: #c7e1ff;
+  --color-aq-chip-queue-border: #add3ff;
+  --color-aq-senior: #fff7cf;
+  --color-aq-senior-border: #ffe566;
+  --color-aq-senior-ink: #ac8f00;
+  --color-aq-pwd: #c1e6ff;
+  --color-aq-pwd-border: #7eb9ff;
+  --color-aq-doc-border: #c7c7c7;
+  --color-aq-caption-border: #878787;
+  --color-aq-verified: #37c083;
+  --color-aq-file-size: #919191;
+  --color-aq-close: #f2f2f2;
+  --color-aq-close-border: #cbcbcb;
+  --color-aq-close-ink: #686868;
+  --color-aq-claim: #00c407;
+  --color-aq-claim-pressed: #007c04;
+
+  /* Relief Goods Distribution (admin queue), Figma 2221:16988 and its popups. */
+  --color-rq-card-border: #ced2d7;
+  --color-rq-label: #616161;
+  --color-rq-tile: #f8f8f8;
+  --color-rq-tile-border: #dfdfdf;
+  --color-rq-icon-border: #d7d7d7;
+  --color-rq-meta: #8d8d8d;
+  --color-rq-up-next: #414040;
+  --color-rq-hover: #133d68;
+  --color-rq-banner: #1a486b;
+  --color-rq-banner-on: #37bb81;
+  --color-rq-banner-on-hover: #28855d;
+  --color-rq-outline: #d5d5d5;
+  --color-rq-outline-hover: #cccccc;
+  --color-rq-skip: #f6f6f6;
+  --color-rq-skip-hover: #d6d6d6;
+  --color-rq-skip-ink: #727272;
+  --color-rq-skip-ink-hover: #5d5d5d;
+  --color-rq-view: #fbfbfb;
+  --color-rq-view-border: #d0d0d0;
+  --color-rq-view-ink: #4a4a4a;
+  --color-rq-view-hover: #d8d8d8;
+  --color-rq-header-ink: rgb(0 0 0 / 0.71);
+  --color-rq-tab-ink: rgb(0 0 0 / 0.5);
+  --color-rq-menu-active: #1778e7;
+  --color-rq-high: #fff1f2;
+  --color-rq-high-border: rgb(207 74 79 / 0.22);
+  --color-rq-high-ink: #cf4a4f;
+  --color-rq-mid: #fffbeb;
+  --color-rq-mid-border: rgb(202 118 9 / 0.24);
+  --color-rq-mid-ink: #ca7609;
+  --color-rq-low: #f0f9ff;
+  --color-rq-low-border: #bce7fd;
+  --color-rq-low-ink: #0369b6;
+  --color-rq-claimed: #ecfdf5;
+  --color-rq-claimed-border: rgb(4 120 87 / 0.18);
+  --color-rq-claimed-ink: #047857;
+  --color-rq-unclaimed: #fff9e7;
+  --color-rq-unclaimed-border: rgb(175 85 20 / 0.11);
+  --color-rq-unclaimed-ink: #a9591d;
+  --color-rq-panel: #f6f6f6;
+  --color-rq-rule: #e2e2e2;
+  --color-rq-member-border: #e1e1e1;
+  --color-rq-faint: #a9a9a9;
+  --color-rq-member-ink: rgb(11 42 74 / 0.71);
+  --color-rq-member-muted: rgb(104 104 104 / 0.71);
+  --color-rq-senior-border: #f5e3c2;
+  --color-rq-pwd-border: #f4ccce;
+  --color-rq-package-label: #7e7e7e;
+  --color-rq-package-note: #484848;
+  --color-rq-field: #f3f3f3;
+  --color-rq-field-border: #939393;
+  --color-rq-cancel: #f9f9f9;
+  --color-rq-cancel-ink: #808080;
+  --color-rq-cancel-ink-hover: #5e5e5e;
+  --color-rq-sponsor-navy: #0b2647;
+  --color-rq-sponsor-badge: #304965;
+  --color-rq-sponsor-chip: #edf2f8;
+  --color-rq-sponsor-ink: #344259;
+  --color-rq-sponsor-muted: #8e8e8e;
+  --color-rq-sponsor-border: #eaeaea;
+  --color-rq-sponsor-sub: #cdd9e8;
+  --color-rq-sponsor-logo-ink: #6b809d;
+  --color-rq-sponsor-field: #6b6b6b;
+  --color-rq-sponsor-row: #dadada;
+  --color-rq-sponsor-frame: #e3eaf3;
+  --color-rq-danger: #e11d48;
+  --color-rq-danger-soft: #fff1f2;
+  --color-rq-danger-border: #fecdd3;
+
+  /* Public Queue (Figma 2117:10924): alternate row fill and priority pills. */
+  --color-pq-row-alt: #f0f2f6;
+  --color-pq-high: #fff1f2;
+  --color-pq-high-border: #fecdd3;
+  --color-pq-high-ink: #cf4a4f;
+  --color-pq-mid: #fffbeb;
+  --color-pq-mid-border: #fdea9a;
+  --color-pq-mid-ink: #b45309;
+  --color-pq-low: #f0f9ff;
+  --color-pq-low-border: #bae6fd;
+  --color-pq-low-ink: #0369b6;
+  --color-pq-heading: #575757;
+  --color-pq-muted: #606266;
+  --color-pq-search: #f8fafc;
+  --color-pq-label: #616161;
+
+
+  /* ------------------------------------------------------------------
+   * Standard spacing system (Standard.md). Desktop values; the desktop
+   * app is drawn on a fixed 1440px canvas, so these never step down there.
+   * The mobile app (< 768px) uses the *-mobile values.
+   * Usable as p-*, px-*, gap-*, h-*, max-w-* and so on.
+   * ------------------------------------------------------------------ */
+  /* App shell */
+  --spacing-page-x: 48px;
+  --spacing-page-x-tablet: 24px;
+  --spacing-page-x-mobile: 16px;
+  --spacing-page-header: 96px;
+  --spacing-page-header-y: 20px;
+  /* Dashboard / multi-widget canvas */
+  --spacing-canvas-top: 24px;
+  --spacing-canvas-bottom: 40px;
+  /* Centered form / wizard canvas */
+  --spacing-form-top: 28px;
+  --spacing-form-bottom: 48px;
+  --spacing-form-max: 1180px; /* widened from the spec's 840px on request */
+  /* Cards and panels */
+  --spacing-card: 20px;
+  --spacing-card-mobile: 16px;
+  --spacing-card-gap: 20px;
+  --spacing-card-gap-mobile: 16px;
+  --spacing-section: 24px;
+  /* Wizard: stepper card and form card */
+  --spacing-stepper-y: 18px;
+  --spacing-stepper-x: 32px;
+  --spacing-stepper-gap: 20px;
+  --spacing-form-card-y: 32px;
+  --spacing-form-card-x: 40px;
+  /* Auth panels */
+  --spacing-auth: 48px;
+  --spacing-auth-mobile: 24px;
+  --spacing-auth-login: 400px;
+  --spacing-auth-signup: 440px;
+  /* Form rhythm */
+  --spacing-field-label: 6px;
+  --spacing-form-row: 20px;
+  --spacing-form-col: 16px;
+  --spacing-divider: 20px;
+  /* Controls */
+  --spacing-control: 46px;
+  --spacing-control-x: 14px;
+  --spacing-control-y: 12px;
+  --spacing-control-icon: 40px;
+  --spacing-control-compact: 38px;
+  --spacing-compact-x: 12px;
+  --spacing-compact-y: 10px;
+  /* List rows and table cells */
+  --spacing-row-x: 16px;
+  --spacing-row-y: 12px;
+  --spacing-row-gap: 10px;
+  --spacing-cell-x: 16px;
+  --spacing-cell-y: 12px;
+
+  /* ------------------------------------------------------------------
+   * Standard typography scale (standardd.md): Inter for headings, display
+   * and KPI numbers; Roboto for everything else. Each text-* utility sets
+   * size, line height, weight and tracking; the type-* utilities below
+   * also set the font family (and color where the standard fixes one).
+   * ------------------------------------------------------------------ */
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.25rem;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+  --text-page-title: 1.5rem;
+  --text-page-title--line-height: 2rem;
+  --text-page-title--font-weight: 700;
+  --text-page-title--letter-spacing: -0.015em;
+  --text-card-title: 1.125rem;
+  --text-card-title--line-height: 1.5rem;
+  --text-card-title--font-weight: 700;
+  --text-card-title--letter-spacing: -0.01em;
+  --text-section-header: 0.8125rem;
+  --text-section-header--line-height: 1.125rem;
+  --text-section-header--font-weight: 700;
+  --text-section-header--letter-spacing: 0.05em;
+  --text-kpi-value: 2rem;
+  --text-kpi-value--line-height: 2.25rem;
+  --text-kpi-value--font-weight: 700;
+  --text-nav: 0.9375rem;
+  --text-nav--line-height: 1.25rem;
+  --text-nav--font-weight: 500;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-input: 0.9375rem;
+  --text-input--line-height: 1.375rem;
+  --text-input--font-weight: 400;
+  --text-subtitle: 0.875rem;
+  --text-subtitle--line-height: 1.25rem;
+  --text-subtitle--font-weight: 400;
+  --text-row-title: 0.875rem;
+  --text-row-title--line-height: 1.25rem;
+  --text-row-title--font-weight: 500;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1.25rem;
+  --text-button--font-weight: 500;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-label--font-weight: 500;
+  --text-kpi-label: 0.8125rem;
+  --text-kpi-label--line-height: 1.125rem;
+  --text-kpi-label--font-weight: 500;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--font-weight: 700;
+  --text-eyebrow--letter-spacing: 0.05em;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 400;
+  /* Standard text colors */
+  --color-heading: #0f172a;
+  --color-label-ink: #1e293b;
+  --color-subtitle-ink: #475569;
+  --color-input-placeholder: #94a3b8;
+
+  /* Fonts */
+  /* Standard: Inter for headings, Roboto for all other text. */
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: "Instrument Serif", serif;
+  /* --font-heading: page titles, card/section headers, step titles, modal headers, KPI numbers.
+     --font-body: nav links, paragraphs, labels, inputs, buttons, tables, badges, captions. */
+  --font-heading: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tab: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-card: 10px;
+  --radius-nav: 8px;
+  --radius-tile: 7px;
+  --radius-control: 5px;
+  --radius-modal: 28px;
+  --radius-tab: 14px;
+  --radius-pill: 20px;
+  --radius-search: 15px;
+  --radius-panel: 14px;
+  --radius-sheet: 25px;
+  --radius-feature: 32px;
+  --radius-popup: 29px;
+  --radius-box: 22px;
+  --radius-info: 15px;
+  --radius-aid: 18px;
+  --radius-slide: 20px;
+  --radius-dialog: 30px;
+  --radius-queue: 58px;
+  --radius-request: 13px;
+  --radius-view-goods: 38px;
+  --radius-donated: 80px;
+  --radius-donated-panel: 44px;
+  --radius-field: 12px;
+  --radius-chip: 6px;
+  --radius-form: 54px;
+  --radius-review: 41px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
+  --shadow-header: 0 2px 4px 0 rgb(0 0 0 / 0.25);
+  --shadow-raised: 0 4px 4px 0 rgb(0 0 0 / 0.25);
+  --shadow-inset-sm: inset 0 0.5px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-inset: inset 0 1px 3px 0 rgb(0 0 0 / 0.25);
+  --shadow-control: 2px 4px 4px 0 rgb(0 0 0 / 0.25);
+  /* Mayor Dashboard pop-ups (Figma 297:3582). */
+  --shadow-mayor-modal: 0 12px 40px 0 rgb(10 41 74 / 0.35);
+  --shadow-checkbox: inset 0 0 0 2px var(--color-card);
+  --shadow-modal: 10px 20px 30px 0 rgb(0 0 0 / 0.25);
+  --shadow-sheet: 0 0 5px 5px rgb(0 0 0 / 0.25);
+  --shadow-soft: 0 2px 10px 0 rgb(0 0 0 / 0.04);
+  --shadow-float: 0 2px 8px 0 rgb(0 0 0 / 0.1);
+  --shadow-inset-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.09);
+  --shadow-chip: 0 1px 4px 0 rgb(0 0 0 / 0.25);
+  --shadow-chip-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.25);
+  --shadow-dialog: 0 5px 10px 0 rgb(0 0 0 / 0.25);
+  --shadow-tile: 1px 1px 3px 0 rgb(0 0 0 / 0.25);
+  --shadow-queue: 6px 10px 25.7px 2px rgb(0 0 0 / 0.25);
+  --shadow-row: 0 4px 2px 0 rgb(0 0 0 / 0.25);
+
+  /* Layout sizes (usable as w-*, h-*, size-*, p-*, etc.) */
+  --spacing-sidebar: 111px;
+  --spacing-sidebar-expanded: 300px;
+  /* Height of the global top navigation bar (Figma 2066:18635). */
+  --spacing-top-nav: 65px;
+  /* Desktop incident report (Figma: Incident Report - 01 to Track Status). */
+  --spacing-report-card: 1186px;
+  --spacing-report-step: 383px;
+  --spacing-nav-item: 70px;
+  --spacing-nav-gap: 42px;
+  --spacing-logo: 87px;
+  --spacing-frame: 1024px;
+  --spacing-stat-card: 112px;
+  --spacing-weather: 184px;
+  --spacing-weather-banner: 216px;
+  --spacing-panel: 387px;
+  --spacing-evac-panel: 213px;
+  --spacing-panel-header: 41px;
+  --spacing-tile: 42px;
+  --spacing-hotline: 48px;
+  --spacing-map-control: 31px;
+  /* Modal panels (weather details, expanded barangay map) */
+  --spacing-modal: 1088px;
+  --spacing-modal-h: 706px;
+  --spacing-conditions: 400px;
+  --spacing-exit-tab-h: 111px;
+  --spacing-exit-tab: 51px;
+  --spacing-temp-range: 178px;
+  --spacing-queue-link: 176px;
+  --spacing-demo-tile: 294px;
+  --spacing-hotlines-header: 168px;
+  --spacing-hotline-tab: 61px;
+  --spacing-hotline-card: 176px;
+  --spacing-hotline-logo: 108px;
+  --spacing-hotline-action: 106px;
+  --spacing-search: 303px;
+  --spacing-evac-side: 364px;
+  --spacing-evac-h: 896px;
+  --spacing-records-list: 650px;
+  --spacing-records-detail: 470px;
+  --spacing-records-h: 887px;
+  --spacing-records-search: 434px;
+  --spacing-records-filter: 142px;
+  --spacing-records-photo: 326px;
+  --spacing-report-card-h: 681px;
+  --spacing-report-field: 462px;
+  --spacing-popup: 594px;
+  --spacing-popup-h: 528px;
+  --spacing-request: 711px;
+  --spacing-request-done: 646px;
+  --spacing-view-goods: 1236px;
+  --spacing-view-goods-h: 838px;
+  --spacing-donated: 1059px;
+  --spacing-donated-h: 813px;
+  --spacing-ticket: 1129px;
+  --spacing-ticket-h: 330px;
+  --spacing-info-slide: 233px;
+  --spacing-info-main: 690px;
+  --spacing-info-side: 502px;
+  --spacing-first-aid: 505px;
+  --spacing-aid-button: 67px;
+  --spacing-hotline-pill: 50px;
+  --spacing-first-aid-modal: 1203px;
+  --spacing-first-aid-modal-h: 819px;
+  --spacing-guide-h: 800px;
+  --spacing-guide-side: 480px;
+  --spacing-aid-photo: 200px;
+  --spacing-fact-photo: 309px;
+  --spacing-hazard-tag: 212px;
+  --spacing-hazard-notes: 216px;
+  --spacing-evidence-h: 190px;
+  /* Admin Incident Report: ticket card with View Report, and the View report panel */
+  --spacing-review: 1316px;
+  --spacing-review-h: 944px;
+  --spacing-evidence: 341px;
+  --spacing-queue-header-h: 152px;
+  --spacing-queue-search: 419px;
+  --spacing-queue-list: 611px;
+  --spacing-queue-list-h: 598px;
+  --spacing-queue-serving: 518px;
+  --spacing-queue-serving-h: 348px;
+  --spacing-sponsors-h: 294px;
+  /* Public Queue Now Serving card height (Figma 2117:10924). */
+  --spacing-pq-serving-h: 372px;
+  --spacing-sponsor-logo: 230px;
+
+  /* Type sizes used by the sidebar brand and nav labels */
+  /* Admin Queue type sizes */
+  /* Mobile admin Inventory type scale */
+  --text-inv-2xs: 11px;
+  --text-inv-2xs--line-height: 14px;
+  --text-inv-xs: 12px;
+  --text-inv-xs--line-height: 16px;
+  --text-inv-sm: 13px;
+  --text-inv-sm--line-height: 17px;
+  --text-inv-base: 14px;
+  --text-inv-base--line-height: 18px;
+  --text-inv-name: 15px;
+  --text-inv-name--line-height: 20px;
+  --text-inv-heading: 17px;
+  --text-inv-heading--line-height: 22px;
+  --text-inv-stat: 28px;
+  --text-inv-stat--line-height: 32px;
+  --text-inv-title: 29px;
+  --text-inv-title--line-height: 33px;
+  --text-aq-now: 32px;
+  /* Now Serving reference on the admin Relief Goods Distribution card (Figma 2221:17362). */
+  --text-rq-serving: 40px;
+  --text-rq-serving--line-height: 48px;
+  --text-brand: 64px;
+  /* Scraped summaries run longer than the design's headlines, hence smaller than Figma's 45px. */
+  --text-news: 32px;
+  --text-news--line-height: 38px;
+  --text-hero: 80px;
+  --text-bundle-total: 68px;
+  --text-register: 64px;
+  --text-register--line-height: 55px;
+  /* Relief Goods is Now Ready banner (Figma 413:568). */
+  --text-ready-title: 48px;
+  --text-ready-title--line-height: 56px;
+  --text-ready-sub: 20px;
+  --text-ready-sub--line-height: 24px;
+  --text-mobile-register: 48px;
+  --text-slide-title: 24px;
+  --text-slide-title--line-height: 35px;
+  --text-advice: 15px;
+  --text-advice--line-height: 35px;
+  --text-fact-panel: 18px;
+  --text-fact-panel--line-height: 35px;
+  --text-ticket: 53px;
+  --text-now-serving: 55px;
+  --text-temp: 150px;
+  --text-temp--line-height: 140px;
+
+  /* Mobile app only (dashboard captions); the desktop app uses the standard scale. */
+  --text-2xs: 10px;
+  --text-2xs--line-height: 15.4px;
+  --text-layer: 11px;
+
+  /* Mobile shell (Figma Mobile page: Nav Bar 1713:11127, Sidebar Navigation 1710:15312) */
+  --color-nav-indicator: #2f9bff;
+  --color-mobile-nav-active: rgb(255 255 255 / 0.12);
+  --spacing-mobile-bar: 64px;
+  --spacing-mobile-logo: 49px;
+  --spacing-mobile-menu-bar: 39px;
+  --spacing-mobile-nav-row: 52px;
+  --spacing-mobile-nav-sub: 44px;
+  --spacing-mobile-nav-icon: 26px;
+  --spacing-mobile-nav-x: 27px;
+  --spacing-mobile-nav-sub-x: 85px;
+  --spacing-mobile-nav-top: 100px;
+  --text-mobile-brand: 36px;
+  --text-mobile-brand--line-height: normal;
+  --text-mobile-nav: 26px;
+  --text-mobile-nav--line-height: 38px;
+  --text-mobile-nav-sub: 22px;
+  --text-mobile-nav-sub--line-height: 32px;
+  /* Mobile dashboard (Figma 1710:14842, 1736:15231) */
+  --spacing-mobile-stat: 176px;
+  --spacing-mobile-stat-h: 88px;
+  --spacing-mobile-banner: 312px;
+  --spacing-mobile-map: 436px;
+  --spacing-mobile-fab: 56px;
+  --radius-mobile-fab: 16px;
+  --shadow-mobile-fab: 0 4px 8px 0 rgb(0 0 0 / 0.3);
+  --text-mobile-stat-label: 14px;
+  --text-mobile-stat-label--line-height: 18px;
+  --text-mobile-stat-value: 28px;
+  --text-mobile-stat-value--line-height: 34px;
+  --text-mobile-temp: 45px;
+  --text-mobile-temp--line-height: 52px;
+  --text-mobile-ticket: 40px;
+  --text-mobile-ticket--line-height: normal;
+  --tracking-mobile-metric: 1.68px;
+  --tracking-mobile-temp: -0.9px;
+  /* Mobile Weather (1710:14946), Map (1710:14927), Population (1733:10784) */
+  --color-mobile-page: #f1f4f8;
+  --text-mobile-eyebrow: 9px;
+  --text-mobile-date: 9.5px;
+  --text-mobile-fine: 10px;
+  --text-mobile-note: 10.5px;
+  --text-mobile-note--line-height: 15px;
+  --text-mobile-row: 11.5px;
+  --text-mobile-high: 12.5px;
+  --text-mobile-heading: 19px;
+  --text-mobile-heading--line-height: 22px;
+  --text-mobile-condition: 22px;
+  --text-mobile-condition--line-height: 26px;
+  --text-mobile-hero-temp: 88px;
+  --text-mobile-hero-temp--line-height: 84px;
+  --text-mobile-tile: 41px;
+  --text-mobile-tile--line-height: 1.2;
+  --text-mobile-tile-large: 49px;
+  --text-mobile-tile-large--line-height: 1.2;
+  --tracking-mobile-eyebrow: 1.08px;
+  --tracking-mobile-day: 0.8px;
+  --tracking-mobile-hero: -1.76px;
+  --spacing-mobile-back: 36px;
+
+  /* Mobile incident report (Figma: incident report 1 / 2) */
+  --color-mobile-tab-border: #dee6ee;
+  --color-mobile-tab-active: #ccdef2;
+  --color-mobile-tab-text: #52677b;
+  /* Mobile admin Inventory (Figma Mobile · Dashboard / Items / Bundles / Logs, 1733:17929 etc.) */
+  --color-inv-page: #f4f7fa;
+  --color-inv-ink: #132a42;
+  --color-inv-link: #1c548b;
+  --color-inv-in: #def5e9;
+  --color-inv-in-ink: #176348;
+  --color-inv-low: #fcefd7;
+  --color-inv-low-ink: #7c4318;
+  --color-inv-low-tile: #f8dcb0;
+  --color-inv-deployed: #efedfa;
+  --color-inv-deployed-ink: #504691;
+  --color-inv-none: #fbe6e7;
+  --color-inv-none-ink: #9d2f35;
+  --spacing-mobile-report-tabs: 60px;
+  --spacing-mobile-report-progress: 98px;
+  --spacing-mobile-report-card: 646px;
+  --spacing-mobile-step-dot: 33px;
+  --spacing-mobile-field: 50px;
+  --spacing-mobile-check: 19.5px;
+  --spacing-mobile-category: 56px;
+  --spacing-mobile-priority: 69px;
+  --spacing-mobile-step-button: 106px;
+  --spacing-mobile-step-button-h: 31px;
+  --spacing-mobile-sla: 111px;
+  --spacing-mobile-sla-h: 18px;
+  --spacing-mobile-sla-dot: 6.8px;
+  --radius-mobile-report: 24px;
+  --radius-mobile-field: 19.5px;
+  --radius-mobile-step-button: 14.6px;
+  --text-mobile-step-eyebrow: 19px;
+  --text-mobile-step-eyebrow--line-height: 23px;
+  --text-mobile-step-title: 21px;
+  --text-mobile-step-title--line-height: 25px;
+  --text-mobile-field-label: 17px;
+  --text-mobile-field-label--line-height: 21px;
+  --text-mobile-stage: 11px;
+  --text-mobile-stage--line-height: 18px;
+  --text-mobile-field: 15px;
+  --text-mobile-field--line-height: 20px;
+  --text-mobile-check: 14px;
+  --text-mobile-check--line-height: 18px;
+  --text-mobile-priority: 13px;
+  --text-mobile-priority--line-height: 16px;
+  --text-mobile-hotline-name: 13px;
+  --text-mobile-hotline-name--line-height: 16px;
+  --text-mobile-hotline-number: 14px;
+  --text-mobile-hotline-number--line-height: 17px;
+  --text-mobile-hotline-911: 15px;
+  --text-mobile-hotline-911--line-height: 18px;
+  --text-mobile-hotline-note: 11px;
+  --text-mobile-hotline-note--line-height: 13px;
+  --spacing-mobile-hotline: 86px;
+  --spacing-mobile-siren: 33.5px;
+  --spacing-mobile-toggle: 79px;
+  --spacing-mobile-toggle-h: 18.5px;
+  --radius-mobile-hotline: 17.6px;
+  --text-mobile-hint: 12px;
+  --text-mobile-hint--line-height: 15px;
+  --text-mobile-section: 17px;
+  --text-mobile-section--line-height: 21px;
+  --spacing-mobile-landmark: 60px;
+  --spacing-mobile-date: 41px;
+  --spacing-mobile-pin: 32px;
+  --spacing-mobile-hazard-tag: 32px;
+  --spacing-mobile-hazard-notes: 221px;
+  --radius-mobile-tag: 14.5px;
+  --spacing-mobile-evidence: 335px;
+  --spacing-mobile-upload: 64px;
+  --text-mobile-upload: 22px;
+  --text-mobile-upload--line-height: 27px;
+  --text-mobile-upload-note: 16px;
+  --text-mobile-upload-note--line-height: 21px;
+  --spacing-mobile-ticket: 305px;
+  --spacing-mobile-ticket-status: 118px;
+  --spacing-mobile-ticket-status-h: 22px;
+  --spacing-mobile-ticket-badge: 100px;
+  --spacing-mobile-ticket-badge-h: 26px;
+  --spacing-mobile-ticket-chip: 87px;
+  --spacing-mobile-ticket-chip-h: 24px;
+  --spacing-mobile-ticket-dot: 9.5px;
+  --spacing-mobile-ticket-alert: 14.5px;
+  --spacing-mobile-filter: 127px;
+  --spacing-mobile-filter-h: 35px;
+  --radius-mobile-badge: 9.6px;
+  --text-mobile-ticket-id: 25px;
+  --text-mobile-ticket-id--line-height: 30px;
+  --text-mobile-ticket-place: 24px;
+  --text-mobile-ticket-place--line-height: 29px;
+  --text-mobile-ticket-place-long: 19px;
+  --text-mobile-ticket-place-long--line-height: 23px;
+  --text-mobile-ticket-detail: 13px;
+  --text-mobile-ticket-detail--line-height: 16px;
+  --shadow-mobile-sheet: 0 4px 16px 0 rgb(0 0 0 / 0.12);
+  --shadow-mobile-button: 0 4px 6px rgb(0 0 0 / 0.15);
+  --spacing-mobile-evac-list: 285px;
+  --spacing-mobile-evac-pill: 150px;
+  --spacing-mobile-evac-hotlines: 160px;
+  --spacing-mobile-hotlines-header: 152px;
+  --spacing-mobile-hotlines-phone: 73px;
+  --spacing-mobile-hotline-card: 94px;
+  --spacing-mobile-hotline-logo-w: 69px;
+  --spacing-mobile-hotline-logo-h: 66px;
+  --spacing-mobile-hotline-copy: 79px;
+  --spacing-mobile-hotline-copy-h: 29px;
+  --spacing-mobile-search-h: 34px;
+  --spacing-mobile-chip-h: 37px;
+  --color-mobile-mist: #c3d2e4;
+  --shadow-mobile-copy: 0 2px 4px 0 rgb(0 0 0 / 0.25);
+  --text-mobile-hotlines-title: 25px;
+  --text-mobile-hotlines-title--line-height: 35px;
+  --tracking-mobile-hotlines-title: -0.625px;
+  --text-mobile-chip: 14.5px;
+  --text-mobile-chip--line-height: 18px;
+  --text-mobile-hotline-label: 15.5px;
+  --text-mobile-hotline-label--line-height: 19px;
+  --text-mobile-hotline-phone: 20px;
+  --text-mobile-hotline-phone--line-height: 24px;
+  --spacing-mobile-record-photo: 91px;
+  --spacing-mobile-records-search: 37px;
+  --spacing-mobile-year-filter: 97px;
+  --spacing-mobile-record-popup: 752px;
+  --spacing-mobile-record-hero: 167px;
+  --radius-mobile-record: 20px;
+  --text-mobile-record-title: 15px;
+  --text-mobile-record-title--line-height: 18px;
+  --text-mobile-record-popup-title: 22px;
+  --text-mobile-record-popup-title--line-height: 28px;
+  --text-mobile-record-body: 15px;
+  --text-mobile-record-body--line-height: 24px;
+  --spacing-mobile-info-tabs: 69px;
+  --spacing-mobile-info-tab-w: 90px;
+  --spacing-mobile-info-tab-h: 51px;
+  --spacing-mobile-news: 175px;
+  --spacing-mobile-facts: 180px;
+  --spacing-mobile-aid-row: 46px;
+  --spacing-mobile-aid-popup-w: 340px;
+  --spacing-mobile-aid-popup-h: 730px;
+  --spacing-mobile-aid-popup-top: 113px;
+  --spacing-mobile-gobag-ring: 109px;
+  --spacing-mobile-gobag-ring-inner: 76px;
+  --radius-mobile-info-hotlines: 20px;
+  --color-mobile-news-from: #081623;
+  --color-mobile-news-to: #051426;
+  --color-mobile-facts-from: rgb(14 35 64 / 0.75);
+  --color-mobile-facts-to: rgb(6 27 23 / 0.75);
+  --color-mobile-scrim-from: rgb(9 26 45 / 0.6);
+  --color-mobile-scrim-to: rgb(1 6 12 / 0.6);
+  --text-mobile-info-tab: 11px;
+  --text-mobile-news-label: 20px;
+  --text-mobile-news-label--line-height: 18px;
+  --text-mobile-care-step: 14px;
+  --text-mobile-care-step--line-height: 35px;
+  --spacing-mobile-queue-banner: 161px;
+  --spacing-mobile-queue-serving: 169px;
+  --spacing-mobile-queue-list: 453px;
+  --spacing-mobile-queue-row: 58px;
+  --spacing-mobile-queue-sponsors: 292px;
+  --spacing-mobile-goods-sheet: 495px;
+  --spacing-mobile-submitted-w: 334px;
+  --spacing-mobile-donated-w: 392px;
+  --radius-mobile-queue: 20px;
+  --radius-mobile-sheet-top: 28px;
+  --shadow-mobile-queue: 6px 10px 25.7px 2px rgb(0 0 0 / 0.25);
+  --shadow-mobile-serving: 6px 18px 16.1px -13px rgb(0 0 0 / 0.25);
+  --shadow-mobile-row: 0 4px 2px rgb(0 0 0 / 0.25);
+  --color-mobile-live: #14e33a;
+  --color-mobile-search: #f7f9fb;
+  --color-mobile-search-ink: #757575;
+  --color-mobile-up-next: #818181;
+  --color-mobile-up-next-ink: #5c5c5c;
+  --color-mobile-unclaimed: #5f5f5f;
+  --color-mobile-handle: #cdcdcd;
+  --color-mobile-item-border: #bdbdbd;
+  --color-mobile-cancel-hover: #c4c4c4;
+  --text-mobile-badge: 8px;
+  --text-mobile-footnote: 9px;
+  --text-mobile-caption: 10px;
+  --text-mobile-tag: 11px;
+  --text-mobile-small: 13px;
+  --text-mobile-body: 15px;
+  --text-mobile-lead: 17px;
+  --text-mobile-reference: 18px;
+  --text-mobile-sponsor-name: 19px;
+  --text-mobile-queue-title: 23px;
+  --text-mobile-sponsors: 28px;
+  --text-mobile-now: 30px;
+  --text-mobile-sla: 8px;
+  --text-mobile-sla--line-height: 10px;
+
+  /* Letter spacing */
+  --tracking-heading: 0.72px;
+  --tracking-stat: 2.24px;
+  --tracking-eyebrow: 1.54px;
+  --tracking-day: 0.88px;
+  --leading-stat: 1;
+  --tracking-guide: -0.16px;
+
+  /* Pop-up panel open / close (fade + slight scale, 200ms). */
+  --animate-dialog-in: dialog-in 200ms ease-out both;
+  --animate-dialog-out: dialog-out 200ms ease-in both;
+  --animate-scrim-in: scrim-in 200ms ease-out both;
+  --animate-scrim-out: scrim-out 200ms ease-in both;
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes dialog-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes scrim-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes scrim-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+
+/* ----------------------------------------------------------------------
+ * Semantic type roles (standardd.md). Prefer these over raw text-* sizes.
+ * ---------------------------------------------------------------------- */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@utility type-page-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-page-title);
+  line-height: var(--text-page-title--line-height);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-heading);
+}
+@utility type-card-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-card-title);
+  line-height: var(--text-card-title--line-height);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+@utility type-section-header {
+  font-family: var(--font-heading);
+  font-size: var(--text-section-header);
+  line-height: var(--text-section-header--line-height);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@utility type-kpi-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-kpi-value);
+  line-height: var(--text-kpi-value--line-height);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-nav {
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  line-height: var(--text-nav--line-height);
+  font-weight: 500;
+}
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+}
+@utility type-input {
+  font-family: var(--font-body);
+  font-size: var(--text-input);
+  line-height: var(--text-input--line-height);
+  font-weight: 400;
+  color: var(--color-heading);
+  &::placeholder {
+    color: var(--color-input-placeholder);
+  }
+}
+@utility type-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-subtitle);
+  line-height: var(--text-subtitle--line-height);
+  font-weight: 400;
+  color: var(--color-subtitle-ink);
+}
+@utility type-row-title {
+  font-family: var(--font-body);
+  font-size: var(--text-row-title);
+  line-height: var(--text-row-title--line-height);
+  font-weight: 500;
+}
+@utility type-button {
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+@utility type-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  color: var(--color-label-ink);
+}
+@utility type-kpi-label {
+  font-family: var(--font-body);
+  font-size: var(--text-kpi-label);
+  line-height: var(--text-kpi-label--line-height);
+  font-weight: 500;
+}
+@utility type-eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@utility type-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 400;
+}
+
+/* Phones (< 640px, only ever the mobile app): large headings step down, inputs stay at 15px+. */
+@media (max-width: 639px) {
+  :root {
+    --text-display: 1.5rem;
+    --text-display--line-height: 2rem;
+    --text-page-title: 1.25rem;
+    --text-page-title--line-height: 1.75rem;
+    --text-kpi-value: 1.625rem;
+    --text-kpi-value--line-height: 2rem;
+  }
+}
+
+/* ----------------------------------------------------------------------
+ * Layout helpers (Standard.md). One place for the shared outer edge, so the
+ * top nav, page header and content grid always line up at 48px.
+ * ---------------------------------------------------------------------- */
+@utility page-gutter {
+  padding-inline: var(--spacing-page-x);
+}
+@utility page-canvas {
+  padding: var(--spacing-canvas-top) var(--spacing-page-x) var(--spacing-canvas-bottom);
+}
+@utility form-canvas {
+  padding: var(--spacing-form-top) var(--spacing-page-x) var(--spacing-form-bottom);
+}
+@utility form-column {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--spacing-form-max);
+}
+@utility form-divider {
+  margin-block: var(--spacing-divider);
+  border-color: var(--color-page-rule);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Fixed-width digits app-wide so counters, phone numbers and dates never jitter or misalign. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Unlayered on purpose: beats per-component font-display classes so every heading is Inter. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Inputs inherit Roboto from body instead of the browser's UI font. */
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+/* Leaflet needs an explicit size to render tiles. */
 .leaflet-container {
   width: 100%;
   height: 100%;
   z-index: 0;
-  background: var(--color-paper-2);
 }
 
-/* Hallmark Cobalt tactile keycap buttons */
-.key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-input);
-  padding: 0 var(--space-md);
-  min-height: 38px;
-  background: var(--color-key-face);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  line-height: 1;
-  box-shadow: var(--shadow-key);
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+/* Barangay map zone overlays (Leaflet SVG paths). */
+.map-zone {
+  stroke-width: 2.5;
+  stroke-opacity: 1;
+  fill-opacity: 0.3;
 }
 
-.key:hover {
-  transform: translateY(-1px);
-  background: var(--color-paper-2);
+/* The app's fractional CSS zoom leaves hairline gaps between map tiles; blending hides the seams. */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: plus-lighter;
+}
+.map-zone--safe {
+  stroke: var(--color-zone-safe);
+  fill: var(--color-zone-safe);
+}
+.map-zone--danger {
+  stroke: var(--color-zone-danger);
+  fill: var(--color-zone-danger);
+}
+.map-zone--very-high {
+  stroke: #e63539;
+  fill: #e63539;
+  fill-opacity: 0.44;
+}
+.map-zone--high {
+  stroke: #f97316;
+  fill: #fb923c;
+  fill-opacity: 0.4;
+}
+.map-zone--moderate {
+  stroke: #7e22ce;
+  fill: #a855f7;
+  fill-opacity: 0.34;
+}
+.map-zone--low {
+  stroke: #18794e;
+  fill: #84cc16;
+  fill-opacity: 0.32;
+}
+.map-zone--draft {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  fill: var(--color-primary);
+  fill-opacity: 0.22;
+}
+/* Evacuation Plans planning areas (Figma 2334:5414, 2245:10392): dashed outlines over a 25% fill. */
+.map-zone--coastal {
+  stroke: var(--color-zone-coastal);
+  stroke-dasharray: 2 2;
+  /* Leaflet's default round caps would fill the 2px gaps. */
+  stroke-linecap: butt;
+  fill: var(--color-zone-coastal);
+  fill-opacity: 0.25;
+}
+.map-zone--inland {
+  stroke: var(--color-zone-inland);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  stroke-linecap: butt;
+  fill: var(--color-zone-inland);
+  fill-opacity: 0.25;
 }
 
-.key:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+/* Vertical label for the Exit tab on modal panels (writing-mode has no Tailwind utility). */
+.vertical-text {
+  writing-mode: vertical-rl;
 }
 
-.key:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-key-press);
-}
-
-.key:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
+/* Evacuation Plans map: place labels (Leaflet tooltip). */
+.leaflet-tooltip.evac-label {
+  background: transparent;
+  border: 0;
   box-shadow: none;
+  padding: 0;
+  color: var(--color-map-label);
+  font: 700 var(--text-row-title) / var(--text-row-title--line-height) var(--font-body);
+  text-shadow: 0 0 3px white, 0 0 3px white;
+}
+.leaflet-tooltip.evac-label::before {
+  display: none;
+}
+.leaflet-tooltip.evac-label--selected {
+  color: var(--color-primary);
+}
+.leaflet-tooltip.evac-label--full {
+  color: var(--color-danger);
+}
+.map-user {
+  stroke: white;
+  stroke-width: 2;
+  fill: var(--color-you);
+  fill-opacity: 1;
 }
 
-.key--primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent-edge);
-  color: var(--color-accent-ink);
-  box-shadow: var(--shadow-key-accent);
+/*
+ * Rounded scrollbar for panels with big rounded corners (admin Report Review).
+ * The track is inset top and bottom by the corner radius so the thumb stays
+ * inside the curve. Chrome/Edge/Safari use the ::-webkit-scrollbar parts;
+ * Firefox only supports a thin coloured bar.
+ */
+.scroll-rounded::-webkit-scrollbar {
+  width: 14px;
 }
-
-.key--primary:hover {
-  background: var(--color-accent-deep);
-  color: var(--color-accent-ink);
+.scroll-rounded::-webkit-scrollbar-track {
+  margin-block: var(--radius-review);
+  background: transparent;
 }
-
-.key--danger {
-  background: var(--color-error);
-  border-color: color-mix(in oklch, var(--color-error) 80%, black);
-  color: var(--color-accent-ink);
-  box-shadow: var(--shadow-key-danger);
+.scroll-rounded::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 9999px;
+  background: var(--color-review-label) padding-box;
 }
-
-.key--danger:hover {
-  background: color-mix(in oklch, var(--color-error) 90%, black);
+.scroll-rounded::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-review-caption);
 }
-
-/* Cut corner container panels */
-.panel-cut {
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
-}
-
-@supports (corner-shape: bevel) {
-  .panel-cut {
-    border-radius: var(--cut-l) 4px var(--cut-l) 4px;
-    corner-shape: bevel round bevel round;
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-rounded {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-review-label) transparent;
   }
 }
 
-/* Template slot indicators */
-.slot-wireframe {
-  border: 1px dashed var(--color-rule-2);
-  border-radius: var(--radius-input);
-  background: color-mix(in oklch, var(--color-paper-2) 65%, transparent);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+/* Mobile: the desktop Submitted popup at 64% so its 594px panel fits a 412px phone. */
+@utility zoom-mobile-popup {
+  zoom: 0.64;
 }
 
-/* Tactical status dot */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  padding: var(--space-3xs) var(--space-xs);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-  background: var(--color-paper-2);
+/* iPad Safari enlarges small text when a page is shown shrunk (tablets get the 1440px layout, see
+   index.html), overflowing fixed-size controls like the map buttons. It only honours `none` here. */
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
 }
 
-/* Modal backdrop for urgent emergency evacuation */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: var(--color-overlay);
-  z-index: var(--z-modal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-lg);
+/*
+ * Information Center: every text is 4px smaller than the design.
+ * Added to the desktop and mobile Information Center layouts, so the rest of the system keeps
+ * its sizes. Text with no size class inherits 1em - 4px; each size class used inside the
+ * Information Center (including shared components such as Card, Button and Checkbox) gets its
+ * token lowered by 4px. Line heights are unchanged.
+ */
+@utility info-center-text {
+  font-size: calc(1em - 4px);
+  /* Tailwind defaults */
+  --text-xs: calc(0.75rem - 4px);
+  --text-sm: calc(0.875rem - 4px);
+  --text-base: calc(1rem - 4px);
+  --text-lg: calc(1.125rem - 4px);
+  --text-xl: calc(1.25rem - 4px);
+  --text-2xl: calc(1.5rem - 4px);
+  /* Project tokens from @theme above */
+  --text-nav: calc(20px - 4px);
+  --text-button: calc(19px - 4px);
+  --text-reference: calc(22px - 4px);
+  --text-advice: calc(15px - 4px);
+  --text-slide-title: calc(32px - 4px);
+  --text-slide-headline: calc(20px - 4px);
+  --text-mobile-info-tab: calc(11px - 4px);
+  --text-mobile-news-label: calc(20px - 4px);
+  --text-mobile-care-step: calc(14px - 4px);
 }
