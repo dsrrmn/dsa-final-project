@@ -85,16 +85,13 @@ export function MobileTicketCategory({ label, width = 'w-mobile-ticket-chip shri
   );
 }
 
-interface MobileTicketCardProps {
+interface MobileTicketExtrasProps {
   ticket: IncidentTicket;
   onUpdated?: () => void;
-  /** Shown under the details, such as the admin View Report button. */
-  action?: ReactNode;
 }
 
-/** Ticket summary on mobile Track Status with timeline, follow-up, evidence, or admin View Report action. */
-export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCardProps) {
-  const longPlace = ticket.location.length > LONG_PLACE;
+/** Timeline, follow-up and evidence links under a public mobile ticket. */
+export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProps) {
   const [expanded, setExpanded] = useState(false);
   const [followUpOpen, setFollowUpOpen] = useState(false);
   const [followUpMessage, setFollowUpMessage] = useState('');
@@ -122,70 +119,37 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
   };
 
   return (
-    <article
-      aria-labelledby={`mobile-ticket-${ticket.id}`}
-      className="flex min-h-mobile-ticket flex-col rounded-mobile-report bg-card px-2.5 pt-5 pb-4 shadow-raised"
-    >
-      <h2 id={`mobile-ticket-${ticket.id}`} className="pl-1.5 text-mobile-ticket-id font-bold text-ink-soft">
-        {ticket.id}
-      </h2>
-      <p className={`mt-0.5 pl-1.5 font-bold text-navy ${longPlace ? 'text-mobile-ticket-place-long' : 'text-mobile-ticket-place'}`}>
-        {ticket.location}
-      </p>
-      {ticket.weatherSummary && (
-        <p className="mt-1 ml-1.5 w-fit rounded-pill bg-surface px-2.5 py-0.5 text-2xs font-semibold text-primary">
-          Weather Linked: {ticket.weatherSummary}
-        </p>
-      )}
-      {/* Priority, category and status share one line; on narrow phones the category and status shrink. */}
-      <div className="mt-2.5 flex items-center gap-1.5 pl-1.5">
-        <MobileTicketPriority priority={ticket.priority} />
-        <MobileTicketCategory label={ticket.category} width="min-w-0 max-w-mobile-ticket-chip flex-[87_1_0]" />
-        <span aria-hidden className="flex-1" />
-        <MobileTicketStatus status={ticket.status} width="min-w-0 max-w-mobile-ticket-status flex-[118_1_0]" />
-      </div>
-      <hr className="mt-2.5 border-ticket-rule" />
-      <p className="mt-3.5 px-0.5 text-sm tracking-tight text-ticket-ink">{ticket.summary}</p>
-      <hr className="mt-3 border-ticket-rule" />
-      <div className="mt-2.5 grid grid-cols-[minmax(0,192px)_minmax(0,1fr)] gap-x-2 gap-y-3 px-0.5">
-        <Detail label="Assigned Response Unit" value={ticket.responseUnit} valueClass="font-bold text-ink-soft" subtext={ticket.responder} />
-        <Detail label="Authorities Notified" value={ticket.authoritiesNotified} valueClass="font-semibold text-success" />
-        <Detail label={`Reported By (${ticket.reportedAt})`} value={ticket.reportedBy} valueClass="font-semibold text-black" />
-        <Detail label="Dispatch Update" value={ticket.dispatchUpdate} valueClass="font-semibold text-primary" />
-      </div>
-
-      {!action && (
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-ticket-rule pt-3 px-0.5">
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="cursor-pointer rounded-pill border border-outline bg-white px-3 py-1 text-xs font-bold text-navy"
+    <>
+      <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-ticket-rule pt-3 px-0.5">
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="cursor-pointer rounded-pill border border-outline bg-white px-3 py-1 text-xs font-bold text-navy"
+        >
+          {expanded ? 'Hide Timeline' : `Timeline (${timeline.length})`}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setExpanded(true);
+            setFollowUpOpen((prev) => !prev);
+          }}
+          className="cursor-pointer rounded-pill bg-primary px-3 py-1 text-xs font-bold text-white"
+        >
+          Follow-up
+        </button>
+        {evidence.map((item) => (
+          <a
+            key={item.attachmentId}
+            href={buildApiAssetUrl(item.downloadUrl)}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-card border border-outline bg-white px-2.5 py-1 text-xs font-semibold text-primary hover:underline"
           >
-            {expanded ? 'Hide Timeline' : `Timeline (${timeline.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setExpanded(true);
-              setFollowUpOpen((prev) => !prev);
-            }}
-            className="cursor-pointer rounded-pill bg-primary px-3 py-1 text-xs font-bold text-white"
-          >
-            Follow-up
-          </button>
-          {evidence.map((item) => (
-            <a
-              key={item.attachmentId}
-              href={buildApiAssetUrl(item.downloadUrl)}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-card border border-outline bg-white px-2.5 py-1 text-xs font-semibold text-primary hover:underline"
-            >
-              {item.fileName}
-            </a>
-          ))}
-        </div>
-      )}
+            {item.fileName}
+          </a>
+        ))}
+      </div>
 
       {followUpError && (
         <p role="alert" className="mt-2 px-0.5 text-xs font-semibold text-exit">
@@ -234,7 +198,54 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
           )}
         </div>
       )}
+    </>
+  );
+}
 
+interface MobileTicketCardProps {
+  ticket: IncidentTicket;
+  onUpdated?: () => void;
+  /** Shown under the details, such as the admin View Report button. */
+  action?: ReactNode;
+}
+
+/** Ticket summary on mobile Track Status with timeline, follow-up, evidence, or admin View Report action. */
+export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCardProps) {
+  const longPlace = ticket.location.length > LONG_PLACE;
+  return (
+    <article
+      aria-labelledby={`mobile-ticket-${ticket.id}`}
+      className="flex min-h-mobile-ticket flex-col rounded-mobile-report bg-card px-2.5 pt-5 pb-4 shadow-raised"
+    >
+      <h2 id={`mobile-ticket-${ticket.id}`} className="pl-1.5 text-mobile-ticket-id font-bold text-ink-soft">
+        {ticket.id}
+      </h2>
+      <p className={`mt-0.5 pl-1.5 font-bold text-navy ${longPlace ? 'text-mobile-ticket-place-long' : 'text-mobile-ticket-place'}`}>
+        {ticket.location}
+      </p>
+      {ticket.weatherSummary && (
+        <p className="mt-1 ml-1.5 w-fit rounded-pill bg-surface px-2.5 py-0.5 text-2xs font-semibold text-primary">
+          Weather Linked: {ticket.weatherSummary}
+        </p>
+      )}
+      {/* Priority, category and status share one line; on narrow phones the category and status shrink. */}
+      <div className="mt-2.5 flex items-center gap-1.5 pl-1.5">
+        <MobileTicketPriority priority={ticket.priority} />
+        <MobileTicketCategory label={ticket.category} width="min-w-0 max-w-mobile-ticket-chip flex-[87_1_0]" />
+        <span aria-hidden className="flex-1" />
+        <MobileTicketStatus status={ticket.status} width="min-w-0 max-w-mobile-ticket-status flex-[118_1_0]" />
+      </div>
+      <hr className="mt-2.5 border-ticket-rule" />
+      <p className="mt-3.5 px-0.5 text-sm tracking-tight text-ticket-ink">{ticket.summary}</p>
+      <hr className="mt-3 border-ticket-rule" />
+      <div className="mt-2.5 grid grid-cols-[minmax(0,192px)_minmax(0,1fr)] gap-x-2 gap-y-3 px-0.5">
+        <Detail label="Assigned Response Unit" value={ticket.responseUnit} valueClass="font-bold text-ink-soft" subtext={ticket.responder} />
+        <Detail label="Authorities Notified" value={ticket.authoritiesNotified} valueClass="font-semibold text-success" />
+        <Detail label={`Reported By (${ticket.reportedAt})`} value={ticket.reportedBy} valueClass="font-semibold text-black" />
+        <Detail label="Dispatch Update" value={ticket.dispatchUpdate} valueClass="font-semibold text-primary" />
+      </div>
+
+      {!action && <MobileTicketExtras ticket={ticket} onUpdated={onUpdated} />}
       {action && <div className="mt-4 px-2.5">{action}</div>}
     </article>
   );

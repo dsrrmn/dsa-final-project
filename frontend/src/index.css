@@ -861,6 +861,24 @@
   --radius-mobile-report: 24px;
   --radius-mobile-field: 19.5px;
   --radius-mobile-step-button: 14.6px;
+  /* Mobile incident report form controls (Figma Mobile 2604:17535, 2626:12056, 1399:7217, 2637:18602) */
+  --spacing-mobile-input: 51px;
+  --spacing-mobile-choice: 49px;
+  --spacing-mobile-custom-issue: 77px;
+  --spacing-mobile-notes: 182px;
+  --spacing-mobile-search: 48px;
+  --spacing-mobile-status-filter: 187px;
+  --spacing-mobile-status-filter-h: 44px;
+  --radius-mobile-input: 13px;
+  --radius-mobile-prompt: 18px;
+  --color-mobile-prompt-border: #c0c0c0;
+  --color-mobile-notes-border: #cdc9c9;
+  --text-mobile-page-title: 24px;
+  --text-mobile-page-title--line-height: 32px;
+  --text-mobile-input: 17px;
+  --text-mobile-input--line-height: 21px;
+  --text-mobile-criteria: 11px;
+  --text-mobile-criteria--line-height: 13px;
   --text-mobile-step-eyebrow: 19px;
   --text-mobile-step-eyebrow--line-height: 23px;
   --text-mobile-step-title: 21px;
@@ -885,8 +903,8 @@
   --text-mobile-hotline-note--line-height: 13px;
   --spacing-mobile-hotline: 86px;
   --spacing-mobile-siren: 33.5px;
-  --spacing-mobile-toggle: 79px;
-  --spacing-mobile-toggle-h: 18.5px;
+  --spacing-mobile-toggle: 89px;
+  --spacing-mobile-toggle-h: 23px;
   --radius-mobile-hotline: 17.6px;
   --text-mobile-hint: 12px;
   --text-mobile-hint--line-height: 15px;
