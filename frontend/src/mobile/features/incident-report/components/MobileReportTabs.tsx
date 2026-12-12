@@ -44,7 +44,7 @@ export function MobileReportTabs() {
       <MobileReportTab to={ROUTES.trackStatus} current={onTrackStatus} icon={clockIcon}>
         <span>Track Status</span>
         {activeCount !== null && (
-          <span className="rounded-pill bg-primary px-1.5 py-0.5 text-2xs font-extrabold text-white tabular-nums">
+          <span className="rounded-pill bg-primary px-1.5 py-0.5 text-white tabular-nums m-type-pill">
             {activeCount}
           </span>
         )}

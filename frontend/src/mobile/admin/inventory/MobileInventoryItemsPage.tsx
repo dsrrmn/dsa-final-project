@@ -24,7 +24,7 @@ import {
 import { MobileItemCard } from './components/MobileItemCard';
 import { MobileScreenHeading } from './components/MobileScreenHeading';
 
-const TOOL = 'flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-card border border-mobile-tab-border bg-white px-2.5 text-inv-sm font-semibold text-navy';
+const TOOL = 'm-btn-compact flex-1 cursor-pointer border border-mobile-tab-border bg-white text-navy';
 
 // Sort and Export share the desktop options and feedback.
 
@@ -102,7 +102,7 @@ export function MobileInventoryItemsPage() {
           <button
             type="button"
             onClick={() => setForm('add')}
-            className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-card bg-navy px-2.5 text-inv-sm font-semibold text-white hover:brightness-125"
+            className="m-btn-compact cursor-pointer bg-navy text-white hover:brightness-125"
           >
             <img src={plusIcon} alt="" className="h-4 w-3.5" />
             Add

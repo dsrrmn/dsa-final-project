@@ -39,12 +39,12 @@ export function MobileInventoryBundlesPage() {
         <button
           type="button"
           onClick={() => setFormBundle('add')}
-          className="absolute top-4 right-4 flex min-h-11 cursor-pointer items-center gap-1.5 rounded-card bg-white px-3 text-inv-sm font-semibold text-navy hover:bg-inv-page"
+          className="m-btn-compact absolute top-4 right-4 cursor-pointer bg-white text-navy hover:bg-inv-page"
         >
           <img src={plusIcon} alt="" className="h-4 w-3.5" />
           Add
         </button>
-        <h2 id="ready-bundles-title" className="mt-5 text-inv-2xs font-bold tracking-[1.05px]">
+        <h2 id="ready-bundles-title" className="mt-5 m-type-section-header">
           READY BUNDLES
         </h2>
         <p className="mt-1 text-[44px] leading-13 font-bold tracking-[-1px] tabular-nums">{totalReady}</p>
@@ -56,7 +56,7 @@ export function MobileInventoryBundlesPage() {
         </div>
       )}
       <section aria-labelledby="bundles-title" className="flex flex-col gap-2.5">
-        <h2 id="bundles-title" className="text-inv-heading font-bold text-inv-ink">
+        <h2 id="bundles-title" className="text-inv-ink m-type-card-title">
           Bundles
         </h2>
         {loading ? (
@@ -72,7 +72,7 @@ export function MobileInventoryBundlesPage() {
             {bundles.map((bundle) => (
               <li key={bundle.id} className="flex flex-col gap-2 rounded-[14px] border border-mobile-tab-border bg-white p-3.5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-inv-name font-bold text-inv-ink">{bundle.name}</h3>
+                  <h3 className="text-inv-ink m-type-row-title font-bold">{bundle.name}</h3>
                   <MobileInvBadge status={bundle.status === 'ready' ? 'in-stock' : 'low-stock'} label={bundle.status === 'ready' ? 'Ready' : 'Low Stock'} />
                 </div>
                 <p className="text-xl leading-6 font-bold text-inv-ink">{bundle.count} bundles</p>

@@ -43,7 +43,7 @@ export function MobileNameSearchSheet({ name, onClose }: MobileNameSearchSheetPr
       {(close) => (
         <div className="flex min-h-0 flex-col overflow-y-auto px-5 pt-9 pb-5 font-display">
           <p className="text-xs text-popup-muted">Search results for</p>
-          <h2 id="mobile-search-title" className="text-mobile-record-popup-title leading-tight font-bold break-words text-black">
+          <h2 id="mobile-search-title" className="break-words text-black m-type-page-title">
             “{name}”
           </h2>
 
@@ -96,7 +96,7 @@ export function MobileNameSearchSheet({ name, onClose }: MobileNameSearchSheetPr
           <button
             type="button"
             onClick={close}
-            className="mt-5 flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-primary text-sm font-bold text-white transition hover:bg-navy"
+            className="m-btn mt-5 shrink-0 cursor-pointer bg-primary text-white transition hover:bg-navy"
           >
             Close
           </button>

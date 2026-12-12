@@ -124,7 +124,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="cursor-pointer rounded-pill border border-outline bg-white px-3 py-1 text-xs font-bold text-navy"
+          className="m-btn-compact cursor-pointer border border-outline bg-white text-navy"
         >
           {expanded ? 'Hide Timeline' : `Timeline (${timeline.length})`}
         </button>
@@ -134,7 +134,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
             setExpanded(true);
             setFollowUpOpen((prev) => !prev);
           }}
-          className="cursor-pointer rounded-pill bg-primary px-3 py-1 text-xs font-bold text-white"
+          className="m-btn-compact cursor-pointer bg-primary text-white"
         >
           Follow-up
         </button>
@@ -144,7 +144,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
             href={buildApiAssetUrl(item.downloadUrl)}
             target="_blank"
             rel="noreferrer"
-            className="rounded-card border border-outline bg-white px-2.5 py-1 text-xs font-semibold text-primary hover:underline"
+            className="m-btn-compact border border-outline bg-white text-primary hover:underline"
           >
             {item.fileName}
           </a>
@@ -170,7 +170,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
             type="button"
             onClick={() => void handleFollowUpSubmit()}
             disabled={submittingFollowUp || !followUpMessage.trim()}
-            className="cursor-pointer rounded-search bg-navy px-3 text-xs font-bold text-white disabled:opacity-50"
+            className="m-btn-compact cursor-pointer bg-navy text-white disabled:opacity-50"
           >
             {submittingFollowUp ? '...' : 'Send'}
           </button>
