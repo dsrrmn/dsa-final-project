@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { personName, titleCaseName } from '../../../lib/fieldRules';
 import { PageHeader } from '../../../components/PageHeader';
 import { formatDate } from '../../../lib/dates';
 import { describeApiError } from '../../../services/api';
@@ -334,8 +335,10 @@ function CreateAccount({ onCancel, onCreated }: { onCancel: () => void; onCreate
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const next: Record<string, string> = {};
-    if (!form.firstName.trim()) next.firstName = 'Required.';
-    if (!form.lastName.trim()) next.lastName = 'Required.';
+    for (const [key, label, required] of [['firstName', 'First name', true], ['middleName', 'Middle name', false], ['lastName', 'Last name', true]] as const) {
+      const problem = personName(label).error(form[key], { required });
+      if (problem) next[key] = problem;
+    }
     const email = emailError(form.email);
     if (email) next.email = email;
     if (form.password.length < 8) next.password = 'Use at least 8 characters.';
@@ -357,9 +360,9 @@ function CreateAccount({ onCancel, onCreated }: { onCancel: () => void; onCreate
         {
           email: form.email.trim(),
           password: form.password,
-          firstName: form.firstName.trim(),
-          middleName: form.middleName.trim() || undefined,
-          lastName: form.lastName.trim(),
+          firstName: titleCaseName(form.firstName).trim(),
+          middleName: titleCaseName(form.middleName).trim() || undefined,
+          lastName: titleCaseName(form.lastName).trim(),
           birthday: form.birthday,
           address: composeAddress(form.streetAddress, form.purok),
           purok: form.purok,
@@ -383,9 +386,9 @@ function CreateAccount({ onCancel, onCreated }: { onCancel: () => void; onCreate
       <h2 className="type-card-title">New account</h2>
       {submitError && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-caption text-rose-700">{submitError}</p>}
       <div className="flex gap-form-col">
-        <TextInput label="First name" value={form.firstName} onChange={set('firstName')} error={errors.firstName} className="flex-1" />
-        <TextInput label="Middle name" value={form.middleName} onChange={set('middleName')} className="flex-1" />
-        <TextInput label="Last name" value={form.lastName} onChange={set('lastName')} error={errors.lastName} className="flex-1" />
+        <TextInput label="First name" value={form.firstName} onChange={(v) => set('firstName')(personName().format(v))} error={errors.firstName} className="flex-1" />
+        <TextInput label="Middle name" value={form.middleName} onChange={(v) => set('middleName')(personName().format(v))} className="flex-1" />
+        <TextInput label="Last name" value={form.lastName} onChange={(v) => set('lastName')(personName().format(v))} error={errors.lastName} className="flex-1" />
       </div>
       <div className="flex gap-form-col">
         <TextInput label="Email" type="email" value={form.email} onChange={set('email')} error={errors.email} className="flex-1" />

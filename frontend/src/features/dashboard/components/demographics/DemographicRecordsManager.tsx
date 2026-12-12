@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { formatNumberInput, thingName } from '../../../../lib/fieldRules';
 import { describeApiError } from '../../../../services/api';
 import {
   fetchDemographicRecords,
@@ -147,7 +148,7 @@ export function DemographicRecordsManager() {
               <input
                 className={`${inputClass} mt-1`}
                 value={form.purokName}
-                onChange={(e) => setForm({ ...form, purokName: e.target.value })}
+                onChange={(e) => setForm({ ...form, purokName: thingName().format(e.target.value).slice(0, 60) })}
                 autoFocus
               />
             </label>
@@ -161,7 +162,7 @@ export function DemographicRecordsManager() {
                   step={1}
                   inputMode="numeric"
                   value={form[key]}
-                  onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                  onChange={(e) => setForm({ ...form, [key]: formatNumberInput(e.target.value).slice(0, 7) })}
                 />
               </label>
             ))}

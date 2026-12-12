@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { addressText, personName, titleCaseName } from '../../lib/fieldRules';
 import { AuthHeading } from '../auth/components/AuthChrome';
 import { AutoCategoryNote, DateInput, DisabilityFields, Field, FormSection, NumberInput, PhoneInput, PrimaryButton, SelectInput, TextInput, VulnerableSectors } from '../auth/components/AuthFields';
 import { SEX_OPTIONS } from '../auth/disability';
@@ -22,8 +23,13 @@ const toFormMembers = (saved: readonly SavedMember[]): HouseholdMember[] =>
 /** Same rules as the Registration form's personal information. */
 function profileErrors(profile: Profile, streetAddress: string, purok: string): ProfileErrors {
   const errors: ProfileErrors = {};
-  if (!profile.firstName.trim()) errors.firstName = 'Required.';
-  if (!profile.lastName.trim()) errors.lastName = 'Required.';
+  const found = {
+    firstName: personName('First name').error(profile.firstName, { required: true }),
+    middleName: personName('Middle name').error(profile.middleName),
+    lastName: personName('Last name').error(profile.lastName, { required: true }),
+    streetAddress: addressText('Street address').error(streetAddress, { required: true }),
+  };
+  for (const [key, message] of Object.entries(found)) if (message) errors[key as keyof typeof found] = message;
   const email = emailError(profile.email);
   if (email) errors.email = email;
   if (!profile.birthday) errors.birthday = 'Enter your birthday.';
@@ -40,9 +46,9 @@ const trimmed = (profile: Profile): Profile => ({
   ...profile,
   sectors: profile.sectors,
   disabilityType: savedDisabilityType(profile.sectors, profile.disabilityType),
-  firstName: profile.firstName.trim(),
-  middleName: profile.middleName.trim(),
-  lastName: profile.lastName.trim(),
+  firstName: titleCaseName(profile.firstName).trim(),
+  middleName: titleCaseName(profile.middleName).trim(),
+  lastName: titleCaseName(profile.lastName).trim(),
   email: profile.email.trim(),
   contact: formatPhMobile(profile.contact),
   address: profile.address.trim(),
@@ -204,9 +210,9 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
           <p className="type-caption text-auth-muted">Permanently bound to your account upon creation.</p>
         </div>
         <div className="flex gap-form-col">
-          <TextInput label="First name" placeholder="Juan" autoComplete="given-name" value={profile.firstName} onChange={set('firstName')} error={errors.firstName} className="flex-1" />
-          <TextInput label="Middle name" placeholder="Santos" autoComplete="additional-name" value={profile.middleName} onChange={set('middleName')} className="flex-1" />
-          <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={profile.lastName} onChange={set('lastName')} error={errors.lastName} className="flex-1" />
+          <TextInput label="First name" placeholder="Juan" autoComplete="given-name" value={profile.firstName} onChange={(v) => set('firstName')(personName().format(v))} error={errors.firstName} className="flex-1" />
+          <TextInput label="Middle name" placeholder="Santos" autoComplete="additional-name" value={profile.middleName} onChange={(v) => set('middleName')(personName().format(v))} className="flex-1" />
+          <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={profile.lastName} onChange={(v) => set('lastName')(personName().format(v))} error={errors.lastName} className="flex-1" />
         </div>
         <div className="flex flex-col gap-1">
           <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={profile.email} onChange={set('email')} onBlur={leave('email')} error={errors.email} />

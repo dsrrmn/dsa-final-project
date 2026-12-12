@@ -33,6 +33,7 @@ import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.Year;
+import com.barangay.drrm.util.FieldRules;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -593,10 +594,10 @@ public class UserProfileService {
                                           String middleInitial,
                                           String lastName,
                                           String label) {
-        String first = trimToNull(firstName);
-        String mid = trimToNull(middleName);
+        String first = FieldRules.personName("First name", firstName, false, 60);
+        String mid = FieldRules.personName("Middle name", middleName, false, 60);
         String midInit = trimToNull(middleInitial);
-        String last = trimToNull(lastName);
+        String last = FieldRules.personName("Last name", lastName, false, 60);
         String cleanFull = trimToNull(fullName);
 
         if (first != null && last != null) {

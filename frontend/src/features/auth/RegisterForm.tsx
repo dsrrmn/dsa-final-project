@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { addressText, personName, settle, titleCaseName } from '../../lib/fieldRules';
 import { useNavigate } from 'react-router';
 import { ROUTES } from '../../routes';
 import { describeApiError } from '../../services/api';
@@ -89,15 +90,20 @@ const EMPTY_ACCOUNT: Account = {
 
 function accountErrors(account: Account, consent: boolean): AccountErrors {
   const errors: AccountErrors = {};
-  if (!account.firstName.trim()) errors.firstName = 'Required.';
-  if (!account.lastName.trim()) errors.lastName = 'Required.';
+  const found = {
+    firstName: personName('First name').error(account.firstName, { required: true }),
+    middleName: personName('Middle name').error(account.middleName),
+    lastName: personName('Last name').error(account.lastName, { required: true }),
+    streetAddress: addressText('Street address').error(account.streetAddress, { required: true }),
+  };
+  for (const [key, message] of Object.entries(found)) if (message) errors[key as keyof typeof found] = message;
   const email = emailError(account.email);
   if (email) errors.email = email;
   if (account.password.length < 8) errors.password = 'Use at least 8 characters.';
   if (!account.birthday) errors.birthday = 'Enter your birthday.';
   const contact = phoneError(account.contact);
   if (contact) errors.contact = contact;
-  if (!account.streetAddress.trim()) errors.streetAddress = 'Enter your street address.';
+
   if (!account.purok) errors.purok = 'Select your purok.';
   if (!account.idType) errors.idType = 'Choose the ID you are uploading.';
   if (!account.idFront) errors.idFront = 'Upload the front of your ID.';
@@ -165,13 +171,13 @@ export function RegisterForm() {
         );
         await registerUser(
           {
-            firstName: account.firstName.trim(),
-            middleName: account.middleName.trim(),
-            lastName: account.lastName.trim(),
+            firstName: titleCaseName(account.firstName).trim(),
+            middleName: titleCaseName(account.middleName).trim(),
+            lastName: titleCaseName(account.lastName).trim(),
             email: account.email.trim(),
             birthday: account.birthday,
             contact: account.contact.trim(),
-            address: composeAddress(account.streetAddress, account.purok),
+            address: composeAddress(settle(account.streetAddress), account.purok),
             sectors: account.sectors,
             sex: account.sex,
             disabilityType: savedDisabilityType(account.sectors, account.disabilityType),
@@ -214,9 +220,9 @@ export function RegisterForm() {
 
       <h2 className="type-card-title">Personal information</h2>
       <div className="flex gap-form-col">
-        <TextInput label="First name" placeholder="Juan" autoComplete="given-name" value={account.firstName} onChange={set('firstName')} error={errors.firstName} className="flex-1" />
-        <TextInput label="Middle name" placeholder="Santos" autoComplete="additional-name" value={account.middleName} onChange={set('middleName')} className="flex-1" />
-        <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={account.lastName} onChange={set('lastName')} error={errors.lastName} className="flex-1" />
+        <TextInput label="First name" placeholder="Juan" autoComplete="given-name" value={account.firstName} onChange={(v) => set('firstName')(personName().format(v))} error={errors.firstName} className="flex-1" />
+        <TextInput label="Middle name" placeholder="Santos" autoComplete="additional-name" value={account.middleName} onChange={(v) => set('middleName')(personName().format(v))} className="flex-1" />
+        <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={account.lastName} onChange={(v) => set('lastName')(personName().format(v))} error={errors.lastName} className="flex-1" />
       </div>
       <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={account.sex} onChange={set('sex')} error={errors.sex} />
       <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={account.email} onChange={set('email')} onBlur={leave('email')} error={errors.email} />

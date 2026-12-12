@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { freeText, thingName } from '../../../lib/fieldRules';
 import { formatDateTime } from '../../../lib/dates';
 import { addIncidentFollowUp, buildApiAssetUrl, updateIncidentStatus } from '../../../services/api';
 import type { IncidentTicket } from '../../../types/dashboard';
@@ -174,7 +175,7 @@ export function TicketCard({ ticket, isAdmin = false, onUpdated, action }: Ticke
             <input
               type="text"
               value={followUpMessage}
-              onChange={(event) => setFollowUpMessage(event.target.value)}
+              onChange={(event) => setFollowUpMessage(freeText().format(event.target.value).slice(0, 500))}
               placeholder="Add follow-up update for barangay dispatchers..."
               className="h-10 flex-1 rounded-search border border-outline bg-white px-4 text-subtitle text-navy outline-none focus:border-primary"
             />
@@ -227,14 +228,14 @@ export function TicketCard({ ticket, isAdmin = false, onUpdated, action }: Ticke
                 <input
                   type="text"
                   value={responseUnit}
-                  onChange={(event) => setResponseUnit(event.target.value)}
+                  onChange={(event) => setResponseUnit(thingName().format(event.target.value).slice(0, 120))}
                   placeholder="Assigned Response Unit"
                   className="h-9 rounded-card border border-outline bg-white px-3 text-subtitle text-navy"
                 />
                 <input
                   type="text"
                   value={dispatchUpdate}
-                  onChange={(event) => setDispatchUpdate(event.target.value)}
+                  onChange={(event) => setDispatchUpdate(freeText().format(event.target.value).slice(0, 200))}
                   placeholder="Dispatch Update (e.g. 4 mins away)"
                   className="h-9 rounded-card border border-outline bg-white px-3 text-subtitle text-navy"
                 />
