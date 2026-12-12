@@ -39,7 +39,7 @@ export function QueuePage() {
     <div className="flex min-h-full flex-col bg-surface">
       <PageHeader
         title="RELIEF GOODS DISTRIBUTION"
-        subtitle="Prioritization and Scheduling"
+        subtitle="Prioritization and scheduling of relief goods for households in Barangay 1, Bacacay."
         aside={
           // Figma 1219:11078: the placeholder clears on focus, leaving only the caret (1219:11058).
           <label className="flex h-control w-queue-search max-w-full items-center gap-3 rounded-full border border-page-rule bg-pq-search px-5 focus-within:border-primary">

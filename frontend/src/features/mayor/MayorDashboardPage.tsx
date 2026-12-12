@@ -70,7 +70,7 @@ export function MayorDashboardPage() {
     <div className="flex min-h-full flex-col bg-white">
       <PageHeader
         title="MAYOR'S COMMAND CENTER"
-        subtitle="Legazpi City Disaster Risk Reduction & Management · Relief inventory, dispatch and distribution"
+        subtitle="Relief inventory, dispatch and distribution for Barangay 1, Bacacay."
       />
 
       <div className="flex flex-col gap-section page-canvas">

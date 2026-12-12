@@ -107,7 +107,7 @@ export function MayorIncidentReportPage() {
     <>
     <PageHeader
       title="INCIDENT REPORT"
-      subtitle="Official community reporting portal for hazards, emergencies, and rapid barangay response — Barangay 1, Bacacay BDRRMC."
+      subtitle="View-only list of the incident tickets reported in Barangay 1, Bacacay."
     />
     <section aria-labelledby="admin-tickets-title" className="page-canvas">
       <header className="flex items-end justify-between">

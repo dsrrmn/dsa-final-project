@@ -86,7 +86,7 @@ export function AdminEvacuationPage() {
     <>
       <PageHeader
         title="EVACUATION PLANS"
-        subtitle="Update evacuees, capacity and Full status. Residents see the changes right away."
+        subtitle="Update evacuees, capacity and Full status of the evacuation centers in Barangay 1, Bacacay. Residents see the changes right away."
       />
       <div className="flex gap-section page-gutter pt-canvas-top pb-canvas-bottom">
         <EvacuationMap

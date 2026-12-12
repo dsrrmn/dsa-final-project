@@ -70,7 +70,7 @@ export function AccountSettingsPage() {
   ];
 
   return (
-    <AccountShell user={session.user} title="ACCOUNT SETTINGS" subtitle="Manage how you sign in to SINAG and change your password.">
+    <AccountShell user={session.user} title="ACCOUNT SETTINGS" subtitle="Manage how you sign in to SINAG for Barangay 1, Bacacay and change your password.">
       <form noValidate onSubmit={(event) => void submit(event)} className="flex w-full flex-col gap-form-row">
         <AuthHeading title="Account settings" subtitle="Manage how you sign in to SINAG" />
         <div className="flex flex-col gap-1 rounded-lg border border-auth-line bg-auth-tabs px-row-x py-row-y">

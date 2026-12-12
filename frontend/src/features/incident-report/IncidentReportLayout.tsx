@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { PageHeader } from '../../components/PageHeader';
 import { getIncidentSummary, subscribeToIncidentChanges } from '../../services/api';
 import { getReporterAccountPrefill } from '../auth/accountSession';
@@ -197,11 +197,16 @@ export function IncidentReportProvider({ children }: { children: ReactNode }) {
 
 /** Shared frame for the report form and Track Status: page header and shared form state. */
 export function IncidentReportLayout() {
+  const tracking = useLocation().pathname.endsWith('/track-status');
   return (
     <IncidentReportProvider>
       <PageHeader
-        title="INCIDENT REPORT"
-        subtitle="Official community reporting portal for hazards, emergencies, and rapid barangay response — Barangay 1, Bacacay BDRRMC."
+        title={tracking ? 'TRACK STATUS' : 'INCIDENT REPORT'}
+        subtitle={
+          tracking
+            ? 'Follow the status of the reports you sent to Barangay 1, Bacacay BDRRMC.'
+            : 'Report hazards and emergencies for a rapid response from Barangay 1, Bacacay BDRRMC.'
+        }
       />
       <Outlet />
     </IncidentReportProvider>

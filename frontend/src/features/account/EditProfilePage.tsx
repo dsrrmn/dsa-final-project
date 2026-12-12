@@ -166,7 +166,7 @@ function EditProfileForm({ saved }: { saved: Profile }) {
   };
 
   return (
-    <AccountShell user={saved} title="EDIT PROFILE" subtitle="Update your name, contact details and household.">
+    <AccountShell user={saved} title="EDIT PROFILE" subtitle="Update your name, contact details and household in Barangay 1, Bacacay.">
       <form noValidate onSubmit={(event) => void submit(event)} className="flex w-full flex-col gap-form-row">
         <AuthHeading title="Edit your profile" subtitle="Update the details responders and the DRRMO see on your account" />
         {status && <Notice tone={status.tone}>{status.text}</Notice>}

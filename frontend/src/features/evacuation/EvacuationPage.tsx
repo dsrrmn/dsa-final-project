@@ -26,7 +26,7 @@ export function EvacuationPage() {
     <>
       <PageHeader
         title="EVACUATION PLANS"
-        subtitle="Evacuation centers, capacity, and planning zones for Barangay 1, Bacacay — find the nearest safe shelter."
+        subtitle="Evacuation centers, capacity and planning zones in Barangay 1, Bacacay. Find the nearest safe shelter."
       />
       <div className={`relative flex gap-section page-gutter pb-canvas-bottom ${returnTo ? 'pt-17' : 'pt-canvas-top'}`}>
         {returnTo && (

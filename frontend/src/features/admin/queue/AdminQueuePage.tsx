@@ -58,7 +58,7 @@ export function AdminQueuePage() {
     <div className="flex min-h-full flex-col bg-surface">
       <PageHeader
         title="RELIEF GOODS DISTRIBUTION"
-        subtitle="Prioritization and Scheduling"
+        subtitle="Monitor and manage relief distribution for households in Barangay 1, Bacacay."
         aside={
           <div className="flex items-center gap-3">
             <button

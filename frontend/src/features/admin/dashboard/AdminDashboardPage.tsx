@@ -40,7 +40,7 @@ export function AdminDashboardPage() {
     <>
       <PageHeader
         title="ADMIN DASHBOARD"
-        subtitle="Barangay 1, Bacacay BDRRMC · Demographics, inventory, incidents and stock distribution."
+        subtitle="Demographics, inventory, incidents and stock distribution for Barangay 1, Bacacay."
       />
       <div className="isolate flex flex-col gap-section page-canvas">
         <DemographicCards base={base} />
