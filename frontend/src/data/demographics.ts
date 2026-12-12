@@ -89,6 +89,10 @@ export function formatShare(data: DemographicsData, count: number): string {
   return `${shareOfResidents(data, count).toFixed(2)}%`;
 }
 
+/** What the Person With Disability tab says: the RA 7277 types registration asks for (features/auth/disability.ts). */
+const PWD_DESCRIPTION =
+  'Persons with visual, hearing, speech, physical, intellectual, psychosocial, learning or other impairments, including chronic illness.';
+
 /** Tabs of the Demographics panel, in Figma order. */
 export const DEMOGRAPHIC_VIEWS: readonly DemographicView[] = [
   {
@@ -107,7 +111,7 @@ export const DEMOGRAPHIC_VIEWS: readonly DemographicView[] = [
     key: 'pwd',
     tabLabel: 'Person With Disability',
     centerLabel: 'Person with disability',
-    description: 'Persons with physical, mental, intellectual, or sensory impairments.',
+    description: PWD_DESCRIPTION,
   },
   {
     key: 'pregnant',

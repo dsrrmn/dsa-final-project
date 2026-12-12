@@ -16,6 +16,7 @@ import {
   DateInput,
   DisabilityFields,
   PasswordInput,
+  PhoneInput,
   SelectInput,
   TextInput,
   VulnerableSectors,
@@ -23,7 +24,7 @@ import {
 } from '../../auth/components/AuthFields';
 import { disabilityErrors, SEX_OPTIONS } from '../../auth/disability';
 import { demographicFields, toCategories, toVulnerabilityCategory, type Profile } from '../../auth/session';
-import { cleanMobileInput, isEmail, isPhMobile } from '../../auth/validation';
+import { emailError, phoneError } from '../../auth/validation';
 import { loadAccountProfile, saveAccountAsAdmin } from './accountApi';
 
 const ROLES: readonly { value: UserRole; label: string }[] = [
@@ -335,11 +336,13 @@ function CreateAccount({ onCancel, onCreated }: { onCancel: () => void; onCreate
     const next: Record<string, string> = {};
     if (!form.firstName.trim()) next.firstName = 'Required.';
     if (!form.lastName.trim()) next.lastName = 'Required.';
-    if (!isEmail(form.email)) next.email = 'Enter a valid email address.';
+    const email = emailError(form.email);
+    if (email) next.email = email;
     if (form.password.length < 8) next.password = 'Use at least 8 characters.';
     if (!form.sex) next.sex = 'Select the sex.';
     if (!form.birthday) next.birthday = 'Enter the birthday.';
-    if (!isPhMobile(form.contact)) next.contact = 'Use a PH mobile number, e.g. 0912 345 6789.';
+    const contact = phoneError(form.contact);
+    if (contact) next.contact = contact;
     if (!form.streetAddress.trim()) next.streetAddress = 'Enter the street address.';
     if (!form.purok) next.purok = 'Select the purok.';
     Object.assign(next, disabilityErrors(form.sectors.includes('pwd'), form.disabilityType, form.disabilityOther));
@@ -393,7 +396,7 @@ function CreateAccount({ onCancel, onCreated }: { onCancel: () => void; onCreate
       <div className="flex flex-col gap-1">
         <div className="flex gap-form-col">
           <DateInput label="Birthday" value={form.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
-          <TextInput label="Contact number" type="tel" placeholder="+63 912 345 6789" value={form.contact} onChange={(v) => set('contact')(cleanMobileInput(v))} error={errors.contact} className="flex-1" />
+          <PhoneInput label="Contact number" value={form.contact} onChange={set('contact')} error={errors.contact} className="flex-1" />
         </div>
         <AutoCategoryNote birthday={form.birthday} />
       </div>

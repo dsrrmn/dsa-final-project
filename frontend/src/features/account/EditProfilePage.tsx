@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { AuthHeading } from '../auth/components/AuthChrome';
-import { AutoCategoryNote, DateInput, DisabilityFields, Field, FormSection, NumberInput, PrimaryButton, SelectInput, TextInput, VulnerableSectors } from '../auth/components/AuthFields';
-import { cleanMobileInput } from '../auth/validation';
-import { disabilityErrors, SEX_OPTIONS } from '../auth/disability';
+import { AutoCategoryNote, DateInput, DisabilityFields, Field, FormSection, NumberInput, PhoneInput, PrimaryButton, SelectInput, TextInput, VulnerableSectors } from '../auth/components/AuthFields';
+import { SEX_OPTIONS } from '../auth/disability';
 import { composeAddress, PUROK_OPTIONS, splitAddress } from '../../services/auth';
 import { HouseholdMemberCard } from '../auth/components/HouseholdMemberCard';
-import { emptyMember, memberErrors, type HouseholdMember, type MemberErrors } from '../auth/household';
+import { emptyMember, memberErrors, savedDisabilityType, type HouseholdMember, type MemberErrors } from '../auth/household';
+import { disabilityErrors } from '../auth/disability';
 import { saveProfile, toSavedMember, useSession, type Profile, type SavedMember } from '../auth/session';
-import { isEmail, isPhMobile } from '../auth/validation';
+import { emailError, formatPhMobile, phoneError } from '../auth/validation';
 import { AccountShell, Notice, SecondaryButton } from './AccountShell';
 
 type ProfileErrors = Partial<Record<keyof Profile | 'streetAddress' | 'purok', string>>;
@@ -15,36 +15,59 @@ type ProfileErrors = Partial<Record<keyof Profile | 'streetAddress' | 'purok', s
 /** Members besides the account holder, the same limit as the Registration form. */
 const MAX_MEMBERS = 20;
 
-/** Saved members back into form members: a fresh React key and no picked file yet. */
+/** Saved members back into form members: a fresh React key, no picked file yet, the phone as +63 xxx-xxx-xxxx. */
 const toFormMembers = (saved: readonly SavedMember[]): HouseholdMember[] =>
-  saved.map((member) => ({ ...emptyMember(), ...member, idFile: null }));
+  saved.map((member) => ({ ...emptyMember(), ...member, contact: formatPhMobile(member.contact ?? ''), idFile: null }));
 
 /** Same rules as the Registration form's personal information. */
 function profileErrors(profile: Profile, streetAddress: string, purok: string): ProfileErrors {
   const errors: ProfileErrors = {};
   if (!profile.firstName.trim()) errors.firstName = 'Required.';
   if (!profile.lastName.trim()) errors.lastName = 'Required.';
-  if (!profile.email.trim()) errors.email = 'Enter your email.';
-  else if (!isEmail(profile.email)) errors.email = 'Enter a valid email address.';
+  const email = emailError(profile.email);
+  if (email) errors.email = email;
   if (!profile.birthday) errors.birthday = 'Enter your birthday.';
-  if (!profile.contact.trim()) errors.contact = 'Enter your contact number.';
-  else if (!isPhMobile(profile.contact)) errors.contact = 'Use a PH mobile number, e.g. 0912 345 6789.';
+  if (!profile.sex) errors.sex = 'Choose your sex.';
+  const contact = phoneError(profile.contact);
+  if (contact) errors.contact = contact;
   if (!streetAddress.trim()) errors.streetAddress = 'Enter your street address.';
   if (!purok) errors.purok = 'Select your purok.';
-  if (!profile.sex) errors.sex = 'Select your sex.';
   Object.assign(errors, disabilityErrors(profile.sectors.includes('pwd'), profile.disabilityType, profile.disabilityOther));
   return errors;
 }
 
 const trimmed = (profile: Profile): Profile => ({
   ...profile,
+  sectors: profile.sectors,
+  disabilityType: savedDisabilityType(profile.sectors, profile.disabilityType),
   firstName: profile.firstName.trim(),
   middleName: profile.middleName.trim(),
   lastName: profile.lastName.trim(),
   email: profile.email.trim(),
-  contact: profile.contact.trim(),
+  contact: formatPhMobile(profile.contact),
   address: profile.address.trim(),
 });
+
+/** What Save stores: trimmed details plus the household, keeping ID names already on file. */
+const toSaved = (profile: Profile, members: readonly HouseholdMember[], onFile: readonly SavedMember[]): Profile => ({
+  ...trimmed(profile),
+  household: members.map((member, index) =>
+    toSavedMember(
+      {
+        ...member,
+        firstName: member.firstName.trim(),
+        middleName: member.middleName.trim(),
+        lastName: member.lastName.trim(),
+        sectors: member.sectors,
+        disabilityType: savedDisabilityType(member.sectors, member.disabilityType),
+      },
+      onFile[index],
+    ),
+  ),
+});
+
+/** The saved profile as the form shows it (phone as +63 xxx-xxx-xxxx), so an untouched form isn't "changed". */
+const toFormProfile = (saved: Profile): Profile => ({ ...saved, contact: formatPhMobile(saved.contact) });
 
 type Status = { tone: 'success' | 'error'; text: string } | null;
 
@@ -68,28 +91,39 @@ interface EditProfileFormProps {
 /** The Edit Profile form, for the signed-in user or (with onSave) for any account in the Account Editor. */
 export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), onSaved, standalone = false }: EditProfileFormProps) {
   const initialAddr = splitAddress(saved.address);
-  const [profile, setProfile] = useState<Profile>(saved);
+  const [profile, setProfile] = useState<Profile>(() => toFormProfile(saved));
   const [streetAddress, setStreetAddress] = useState(initialAddr.streetAddress);
   const [purok, setPurok] = useState(initialAddr.purok);
   const [members, setMembers] = useState<HouseholdMember[]>(() => toFormMembers(saved.household));
-  const [errors, setErrors] = useState<ProfileErrors>({});
-  const [membersErrors, setMembersErrors] = useState<MemberErrors[]>([]);
+  // As on Registration: email and contact numbers are checked when left, everything on Save,
+  // and after that the messages update while typing.
+  const [submitted, setSubmitted] = useState(false);
+  const [left, setLeft] = useState<ReadonlySet<string>>(() => new Set());
+  const leave = (field: string) => () => setLeft((prev) => new Set(prev).add(field));
+  const allErrors = profileErrors(profile, streetAddress, purok);
+  const errors: ProfileErrors = submitted
+    ? allErrors
+    : Object.fromEntries(Object.entries(allErrors).filter(([field]) => left.has(field)));
+  const allMemberErrors = members.map((member, index) => memberErrors(member, saved.household[index]?.idFileName));
+  const membersErrors: MemberErrors[] = members.map((member, index) => {
+    const all = allMemberErrors[index];
+    if (submitted) return all;
+    return left.has(`${member.key}.contact`) && all.contact ? { contact: all.contact } : {};
+  });
   const [status, setStatus] = useState<Status>(null);
   const [saving, setSaving] = useState(false);
 
-  /** What Save would store: trimmed details plus the household, keeping ID names already on file. */
-  const next: Profile = {
-    ...trimmed(profile),
-    address: composeAddress(streetAddress, purok),
-    household: members.map((member, index) => toSavedMember(member, saved.household[index])),
+  const next: Profile = { ...toSaved(profile, members, saved.household), address: composeAddress(streetAddress, purok) };
+  const baseline: Profile = {
+    ...toSaved(toFormProfile(saved), toFormMembers(saved.household), saved.household),
+    address: composeAddress(initialAddr.streetAddress, initialAddr.purok),
   };
-  const dirty = JSON.stringify(next) !== JSON.stringify(saved);
+  const dirty = JSON.stringify(next) !== JSON.stringify(baseline);
 
   const resize = (count: number) => {
     setMembers((prev) =>
       count <= prev.length ? prev.slice(0, count) : [...prev, ...Array.from({ length: count - prev.length }, emptyMember)],
     );
-    setMembersErrors((prev) => prev.slice(0, count));
     setStatus(null);
   };
 
@@ -106,11 +140,8 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const nextErrors = profileErrors(profile, streetAddress, purok);
-    const nextMemberErrors = members.map((member, index) => memberErrors(member, saved.household[index]?.idFileName));
-    setErrors(nextErrors);
-    setMembersErrors(nextMemberErrors);
-    if (Object.keys(nextErrors).length > 0 || nextMemberErrors.some((e) => Object.keys(e).length > 0)) {
+    setSubmitted(true);
+    if (Object.keys(allErrors).length > 0 || allMemberErrors.some((e) => Object.keys(e).length > 0)) {
       setStatus({ tone: 'error', text: 'Some details need fixing. Check the fields marked in red.' });
       // Bring the first problem into view, as on the Registration form.
       requestAnimationFrame(() => {
@@ -139,12 +170,12 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
 
   const discard = () => {
     const resetAddr = splitAddress(saved.address);
-    setProfile(saved);
+    setProfile(toFormProfile(saved));
     setStreetAddress(resetAddr.streetAddress);
     setPurok(resetAddr.purok);
     setMembers(toFormMembers(saved.household));
-    setErrors({});
-    setMembersErrors([]);
+    setSubmitted(false);
+    setLeft(new Set());
     setStatus(null);
   };
 
@@ -178,17 +209,18 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
           <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={profile.lastName} onChange={set('lastName')} error={errors.lastName} className="flex-1" />
         </div>
         <div className="flex flex-col gap-1">
-          <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={profile.email} onChange={set('email')} error={errors.email} />
+          <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={profile.email} onChange={set('email')} onBlur={leave('email')} error={errors.email} />
           <p className="type-caption text-auth-muted">You sign in with this email.</p>
         </div>
         <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={profile.sex} onChange={set('sex')} error={errors.sex} />
         <div className="flex flex-col gap-1">
           <div className="flex gap-form-col">
             <DateInput label="Birthday" value={profile.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
-            <TextInput label="Contact number" type="tel" autoComplete="tel" placeholder="+63 912 345 6789" value={profile.contact} onChange={(value) => set('contact')(cleanMobileInput(value))} error={errors.contact} className="flex-1" />
+            <PhoneInput label="Contact number" value={profile.contact} onChange={set('contact')} error={errors.contact} className="flex-1" />
           </div>
           <AutoCategoryNote birthday={profile.birthday} />
         </div>
+        <PhoneInput label="Contact number" value={profile.contact} onChange={set('contact')} onBlur={leave('contact')} error={errors.contact} />
         <div className="flex gap-form-col">
           <TextInput
             label="Street address"
@@ -251,6 +283,8 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
             errors={membersErrors[index]}
             onChange={(updated) => updateMember(index, updated)}
             savedIdName={saved.household[index]?.idFileName}
+            forProfile
+            onBlurContact={leave(`${member.key}.contact`)}
           />
         ))}
 

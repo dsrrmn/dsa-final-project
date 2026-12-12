@@ -1,5 +1,10 @@
 import { Navigate, createBrowserRouter } from 'react-router';
-import { ADMIN_ROUTES, ROUTES, hotlinesPath } from '../routes';
+import { ADMIN_ROUTES, MAYOR_ROUTES, ROUTES, hotlinesPath } from '../routes';
+import { MobileAuthPage } from './features/auth/MobileAuthPage';
+import { RequireSession } from '../features/auth/RequireSession';
+import { AccountSettingsPage } from '../features/account/AccountSettingsPage';
+import { AccountEditorPage } from '../features/admin/accounts/AccountEditorPage';
+import { EditProfilePage } from '../features/account/EditProfilePage';
 import { MobileLayout } from './layouts/MobileLayout';
 import { MobileDashboardPage } from './features/dashboard/MobileDashboardPage';
 import { MobileEvacuationPage } from './features/evacuation/MobileEvacuationPage';
@@ -13,10 +18,6 @@ import { MobileFirstAidRoute } from './features/info-center/MobileFirstAidRoute'
 import { MobileInfoCenterHome } from './features/info-center/MobileInfoCenterHome';
 import { MobileInfoCenterLayout } from './features/info-center/MobileInfoCenterLayout';
 import { MobileDisasterGuideRoute } from './features/info-center/MobileDisasterGuidePage';
-import { RequireSession } from '../features/auth/RequireSession';
-import { AccountEditorPage } from '../features/admin/accounts/AccountEditorPage';
-import { EditProfilePage } from '../features/account/EditProfilePage';
-import { AccountSettingsPage } from '../features/account/AccountSettingsPage';
 import { MOBILE_ADMIN_NAV } from './data/mobileAdminNavigation';
 import { MobileAdminDashboardPage } from './admin/dashboard/MobileAdminDashboardPage';
 import { MobileAdminEvacuationPage } from './admin/evacuation/MobileAdminEvacuationPage';
@@ -40,7 +41,12 @@ export function createMobileRouter() {
     {
       // Admin screens: the public mobile shell with the admin menu. Shared pages read the /admin base.
       path: ADMIN_ROUTES.root,
-      element: <MobileLayout nav={MOBILE_ADMIN_NAV} routeBase={ADMIN_ROUTES.root} />,
+      // Admin only, as on desktop: logged out it opens Sign In and comes back here afterwards.
+      element: (
+        <RequireSession roles={['ADMIN']}>
+          <MobileLayout nav={MOBILE_ADMIN_NAV} routeBase={ADMIN_ROUTES.root} />
+        </RequireSession>
+      ),
       children: [
         { index: true, element: <Navigate to={ADMIN_ROUTES.dashboard} replace /> },
         { path: `${ADMIN_ROUTES.dashboard}/*`, element: <MobileAdminDashboardPage /> },
@@ -74,12 +80,31 @@ export function createMobileRouter() {
             { path: '*', element: <Navigate to={ADMIN_ROUTES.inventoryDashboard} replace /> },
           ],
         },
-        { path: ADMIN_ROUTES.accounts, element: <RequireSession roles={['ADMIN']}><AccountEditorPage /></RequireSession> },
-        { path: ADMIN_ROUTES.editProfile, element: <RequireSession><EditProfilePage /></RequireSession> },
-        { path: ADMIN_ROUTES.accountSettings, element: <RequireSession><AccountSettingsPage /></RequireSession> },
+        // Profile menu pages (the circular icon in the top bar).
+        { path: ADMIN_ROUTES.accounts, element: <AccountEditorPage /> },
+        { path: ADMIN_ROUTES.editProfile, element: <EditProfilePage /> },
+        { path: ADMIN_ROUTES.accountSettings, element: <AccountSettingsPage /> },
         { path: '*', element: <Navigate to={ADMIN_ROUTES.dashboard} replace /> },
       ],
     },
+    {
+      // The Mayor's Command Center has no mobile screens yet: only the profile menu's account pages,
+      // under the public menu; every other Mayor page opens the public Home.
+      path: MAYOR_ROUTES.root,
+      element: (
+        <RequireSession roles={['ADMIN', 'MAYOR']}>
+          <MobileLayout routeBase={MAYOR_ROUTES.root} />
+        </RequireSession>
+      ),
+      children: [
+        { path: MAYOR_ROUTES.editProfile, element: <EditProfilePage /> },
+        { path: MAYOR_ROUTES.accountSettings, element: <AccountSettingsPage /> },
+        { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },
+      ],
+    },
+    // Sign In and Registration: full screen, outside the top-bar layout, with the desktop forms.
+    { path: ROUTES.signIn, element: <MobileAuthPage mode="sign-in" /> },
+    { path: ROUTES.register, element: <MobileAuthPage mode="register" /> },
     {
       element: <MobileLayout />,
       children: [
@@ -111,8 +136,22 @@ export function createMobileRouter() {
           ],
         },
         { path: ROUTES.queue, element: <MobileQueuePage /> },
-        { path: ROUTES.editProfile, element: <RequireSession><EditProfilePage /></RequireSession> },
-        { path: ROUTES.accountSettings, element: <RequireSession><AccountSettingsPage /></RequireSession> },
+        {
+          path: ROUTES.editProfile,
+          element: (
+            <RequireSession>
+              <EditProfilePage />
+            </RequireSession>
+          ),
+        },
+        {
+          path: ROUTES.accountSettings,
+          element: (
+            <RequireSession>
+              <AccountSettingsPage />
+            </RequireSession>
+          ),
+        },
         { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },
       ],
     },

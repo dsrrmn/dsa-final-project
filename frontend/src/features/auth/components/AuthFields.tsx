@@ -3,6 +3,7 @@ import calendarIcon from '../../../assets/auth/calendar.svg';
 import checkboxIcon from '../../../assets/auth/checkbox.svg';
 import chevronDownIcon from '../../../assets/auth/chevron-down.svg';
 import eyeIcon from '../../../assets/auth/eye.svg';
+import { formatPhLocal, formatPhMobile } from '../validation';
 import uploadIcon from '../../../assets/auth/upload.svg';
 import { autoCategoryLabel } from '../age';
 import { DISABILITY_TYPES } from '../disability';
@@ -44,9 +45,11 @@ interface TextInputProps {
   autoComplete?: string;
   error?: string;
   className?: string;
+  /** Checks the field when it is left, so a typo shows before Submit. */
+  onBlur?: () => void;
 }
 
-export function TextInput({ label, value, onChange, placeholder, type = 'text', autoComplete, error, className }: TextInputProps) {
+export function TextInput({ label, value, onChange, placeholder, type = 'text', autoComplete, error, className, onBlur }: TextInputProps) {
   return (
     <Field label={label} error={error} className={className}>
       {(id) => (
@@ -59,6 +62,7 @@ export function TextInput({ label, value, onChange, placeholder, type = 'text', 
             autoComplete={autoComplete}
             aria-invalid={error ? true : undefined}
             onChange={(event) => onChange(event.target.value)}
+            onBlur={onBlur}
             className={CONTROL}
           />
         </div>
@@ -103,6 +107,31 @@ export function PasswordInput({
               <span aria-hidden className="absolute top-1/2 left-0 h-[1.5px] w-5 -translate-y-1/2 -rotate-45 bg-auth-muted" />
             )}
           </button>
+        </div>
+      )}
+    </Field>
+  );
+}
+
+/** PH mobile number: a fixed +63 prefix and the rest typed as xxx-xxx-xxxx, formatted while typing. */
+export function PhoneInput({ label, value, onChange, error, className, onBlur }: Omit<TextInputProps, 'type' | 'placeholder' | 'autoComplete'>) {
+  return (
+    <Field label={label} error={error} className={className}>
+      {(id) => (
+        <div className={`${BOX} ${boxBorder(error)}`}>
+          <span className="shrink-0 border-r border-auth-line pr-2 text-auth-muted">+63</span>
+          <input
+            id={id}
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            placeholder="912-345-6789"
+            value={formatPhLocal(value)}
+            aria-invalid={error ? true : undefined}
+            onChange={(event) => onChange(formatPhMobile(event.target.value))}
+            onBlur={onBlur}
+            className={CONTROL}
+          />
         </div>
       )}
     </Field>
@@ -343,8 +372,9 @@ export function IdUpload({ title, hint = 'JPG or PNG, up to 5 MB', file, onChang
 /** Only what can't be told from a birthday is ticked. Child and Senior follow from the birthday. */
 export type VulnerableSector = 'pwd' | 'pregnant';
 
+/** Sectors ticked by hand. Child and Senior citizen are worked out from the birthday (see AgeGroupBadge). */
 const SECTORS: readonly { id: VulnerableSector; label: string }[] = [
-  { id: 'pwd', label: 'PWD' },
+  { id: 'pwd', label: 'PWD (Person with disability)' },
   { id: 'pregnant', label: 'Pregnant' },
 ];
 
@@ -386,7 +416,10 @@ export function DisabilityFields({
   );
 }
 
-/** Auth/Vulnerable sectors: "Check all that apply" grid of checkboxes. */
+/**
+ * Auth/Vulnerable sectors: PWD and Pregnant to tick. Child and Senior are not options: they come from the
+ * birthday (see AutoCategoryNote). Ticking PWD asks for the type of disability (DisabilityFields).
+ */
 export function VulnerableSectors({
   value,
   onChange,

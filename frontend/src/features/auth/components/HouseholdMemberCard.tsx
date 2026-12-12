@@ -1,7 +1,6 @@
-import { AutoCategoryNote, DateInput, DisabilityFields, IdUpload, SelectInput, TextInput, VulnerableSectors } from './AuthFields';
+import { AutoCategoryNote, DateInput, DisabilityFields, IdUpload, PhoneInput, SelectInput, TextInput, VulnerableSectors } from './AuthFields';
 import { SEX_OPTIONS } from '../disability';
 import { requiredMemberId, type HouseholdMember, type MemberErrors } from '../household';
-import { cleanMobileInput } from '../validation';
 
 const RELATIONSHIPS = ['Spouse', 'Partner', 'Child', 'Parent', 'Sibling', 'Grandparent', 'Grandchild', 'Other relative', 'Non-relative'].map(
   (label) => ({ value: label, label }),
@@ -14,10 +13,17 @@ interface HouseholdMemberCardProps {
   onChange: (member: HouseholdMember) => void;
   /** Edit Profile: name of the ID already on file, shown until a new one is picked. */
   savedIdName?: string;
+  /**
+   * Edit Profile's version of the card: a Middle name field, the date format in the Birthday
+   * label.
+   */
+  forProfile?: boolean;
+  /** Checks the contact number when the field is left. */
+  onBlurContact?: () => void;
 }
 
 /** Auth/Household member (Figma 261:2400): numbered card with one member's details and ID. */
-export function HouseholdMemberCard({ number, member, errors = {}, onChange, savedIdName }: HouseholdMemberCardProps) {
+export function HouseholdMemberCard({ number, member, errors = {}, onChange, savedIdName, onBlurContact }: HouseholdMemberCardProps) {
   const set = <K extends keyof HouseholdMember>(key: K) => (value: HouseholdMember[K]) => onChange({ ...member, [key]: value });
   const idRequired = requiredMemberId(member);
   const onSectors = (sectors: HouseholdMember['sectors']) =>
@@ -43,12 +49,11 @@ export function HouseholdMemberCard({ number, member, errors = {}, onChange, sav
       <div className="flex flex-col gap-1">
         <div className="flex gap-form-col">
           <DateInput label="Birthday" value={member.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
-          <TextInput
+          <PhoneInput
             label="Contact number (optional)"
-            type="tel"
-            placeholder="+63 9XX XXX XXXX"
             value={member.contact}
-            onChange={(value) => set('contact')(cleanMobileInput(value))}
+            onChange={(contact) => onChange({ ...member, contact })}
+            onBlur={() => onBlurContact?.()}
             error={errors.contact}
             className="flex-1"
           />

@@ -41,7 +41,7 @@ export const updateDemographicRecord = (id: number, input: DemographicInput) =>
 export interface RegistrationPerson {
   /** yyyy-mm-dd */
   birthday: string;
-  /** Ticked sector ids: child, senior, pwd, pregnant. */
+  /** Sector ids: child and senior (from the birthday), pwd, pregnant. */
   sectors: string[];
   /** A disability type name, read by the server only when pwd is ticked. */
   disabilityType?: string;
