@@ -10,10 +10,10 @@ export function FirstAidPanel() {
       title="First Aid Procedures"
       variant="info"
       icon={<img src={firstAidIcon} alt="" className="h-5.5 w-6.25" />}
-      className="h-first-aid"
-      bodyClassName="pt-5 pr-6.75 pl-7.75"
+      className="min-h-first-aid"
+      bodyClassName="flex flex-col pt-5 pr-6.75 pb-5 pl-7.75"
     >
-      <ul className="flex flex-col gap-5">
+      <ul className="flex flex-1 flex-col justify-between gap-5">
         {FIRST_AID_PROCEDURES.map((procedure) => (
           <li key={procedure.id}>
             <FirstAidButton procedure={procedure} />
