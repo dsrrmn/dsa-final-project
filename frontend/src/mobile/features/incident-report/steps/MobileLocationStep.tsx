@@ -36,13 +36,13 @@ export function MobileLocationStep() {
       onContinue={handleContinue}
     >
       <div className="mt-1.5 flex items-center justify-between gap-2 px-1">
-        <h2 className="text-mobile-section font-bold text-navy">Location</h2>
+        <h2 className="text-navy m-type-card-title">Location</h2>
         <div className="flex items-center gap-2">
           <span className="text-2xs font-semibold text-placeholder">{gpsSummary}</span>
           <button
             type="button"
             onClick={repinGps}
-            className="cursor-pointer rounded-pill border border-primary/40 bg-white px-2.5 py-0.5 text-2xs font-bold text-primary"
+            className="m-btn-compact cursor-pointer border border-primary/40 bg-white text-primary"
           >
             {gpsStatus === 'locating' ? 'Pinning...' : 'Re-pin GPS'}
           </button>

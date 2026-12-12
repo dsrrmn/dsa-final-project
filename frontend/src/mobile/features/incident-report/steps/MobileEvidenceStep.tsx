@@ -110,7 +110,7 @@ export function MobileEvidenceStep() {
       >
         <div className="mt-3.5 flex items-baseline justify-between px-1">
           <div>
-            <h2 className="text-mobile-section font-bold text-navy">Photo / Video Evidence</h2>
+            <h2 className="text-navy m-type-card-title">Photo / Video Evidence</h2>
             <span className="text-xs text-placeholder">(Optional)</span>
           </div>
           <button

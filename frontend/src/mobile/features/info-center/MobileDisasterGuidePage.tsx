@@ -42,7 +42,7 @@ function MobileDisasterGuidePage({ guide }: { guide: DisasterGuide }) {
     <div className="flex flex-col px-4.5 pt-4 pb-14">
       <article className="flex flex-col rounded-info bg-white pb-4 shadow-raised">
         <header className="flex h-10 items-center border-b border-navy px-4">
-          <h1 className="font-display text-base leading-none font-extrabold tracking-heading text-navy uppercase">
+          <h1 className="text-navy uppercase m-type-page-title uppercase">
             {guide.title}
           </h1>
         </header>
@@ -97,7 +97,7 @@ function MobileDisasterGuidePage({ guide }: { guide: DisasterGuide }) {
           disabled={downloading}
           onClick={() => void handleDownload()}
           aria-label={`Download ${guide.title} as PDF`}
-          className="mx-4 mt-5 flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold text-white shadow-raised hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          className="m-btn mx-4 mt-5 cursor-pointer bg-primary text-white shadow-raised hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <img src={downloadIcon} alt="" className="size-5.5" />
           {downloading ? 'Preparing PDF...' : 'Download PDF'}

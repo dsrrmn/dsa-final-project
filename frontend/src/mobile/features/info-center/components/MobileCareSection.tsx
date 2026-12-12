@@ -16,10 +16,10 @@ interface MobileCareSectionProps {
 
 /** Grey inset box in the first-aid popup (Figma stepbystep / do's / dont). */
 export function MobileCareSection({ title, icon, items, boldLabels = true, text, ordered = false }: MobileCareSectionProps) {
-  let heading: ReactNode = <h3 className="text-xl leading-8.75 font-bold">{title}</h3>;
+  let heading: ReactNode = <h3 className="m-type-card-title">{title}</h3>;
   if (icon) {
     heading = (
-      <h3 className="flex items-center gap-2.5 text-xl leading-8.75 font-extrabold">
+      <h3 className="flex items-center gap-2.5 m-type-card-title">
         <img src={icon} alt="" className="size-8.25" />
         {title}
       </h3>

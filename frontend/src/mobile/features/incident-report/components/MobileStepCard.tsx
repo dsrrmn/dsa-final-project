@@ -18,7 +18,7 @@ export function MobileStepCard({ stage, title, description, children, footer }: 
       className="flex min-h-mobile-report-card flex-col rounded-mobile-report bg-card px-4 pt-3.5 pb-8 shadow-raised"
     >
       <p className="text-mobile-step-eyebrow font-bold text-primary">STEP {stage} OF 3</p>
-      <h1 id="mobile-report-step-title" className="mt-1.5 text-mobile-step-title font-bold text-navy">
+      <h1 id="mobile-report-step-title" className="mt-1.5 text-navy m-type-card-title">
         {title}
       </h1>
       <p className="mt-6 text-mobile-field text-placeholder">{description}</p>

@@ -8,7 +8,7 @@ export function MobileSuggestedHotlines() {
     <section aria-labelledby="mobile-suggested-hotlines">
       <div className="flex gap-1">
         <span className="mt-1 size-2.5 shrink-0 rounded-full bg-success" />
-        <h2 id="mobile-suggested-hotlines" className="text-mobile-hotline-name font-bold text-navy">
+        <h2 id="mobile-suggested-hotlines" className="text-navy m-type-card-title">
           SUGGESTED EMERGENCY HOTLINES (BACACAY &amp; NATIONAL)
         </h2>
       </div>
