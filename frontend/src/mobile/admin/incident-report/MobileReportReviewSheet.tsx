@@ -22,8 +22,10 @@ interface MobileReportReviewSheetProps {
   responseUnitOptions?: readonly string[];
   saving?: boolean;
   saveError?: string | null;
-  onFinish: (values: ReviewDecisionValues) => Promise<void> | void;
+  onFinish?: (values: ReviewDecisionValues) => Promise<void> | void;
   onClose: () => void;
+  /** Replaces the editable decision footer (Mayor view: the saved decision as text and Download Report). */
+  readOnlyFooter?: ReactNode;
 }
 
 const TITLE_ID = 'mobile-report-review-title';
@@ -75,6 +77,7 @@ export function MobileReportReviewSheet({
   saveError = null,
   onFinish,
   onClose,
+  readOnlyFooter,
 }: MobileReportReviewSheetProps) {
   const category = INCIDENT_CATEGORIES.find((choice) => choice.value === detail.category);
   const priority = INCIDENT_PRIORITIES.find((choice) => choice.value === ticket.priority);
@@ -98,7 +101,7 @@ export function MobileReportReviewSheet({
     <MobileBottomSheet labelledBy={TITLE_ID} onClose={onClose} className="h-[calc(100dvh-24px)]">
       {(close) => {
         const handleFinish = () => {
-          if (saving) return;
+          if (saving || !onFinish) return;
           void onFinish({
             decision: status,
             responseUnit,
@@ -279,6 +282,7 @@ export function MobileReportReviewSheet({
               </Section>
             </div>
 
+            {readOnlyFooter ?? (
             <footer className="shrink-0 border-t border-black/25 bg-white px-4 pt-3 pb-4">
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="flex flex-col gap-1.5">
@@ -378,6 +382,7 @@ export function MobileReportReviewSheet({
                 </button>
               </div>
             </footer>
+            )}
             {fullEvidenceOpen && detail.evidence && (
               <div
                 role="dialog"

@@ -38,8 +38,15 @@ function readCategory(value: string | null): ItemGroupFilter {
   return CATEGORY_CHIPS.find((chip) => chip.key === value)?.key ?? 'all';
 }
 
+interface MobileInventoryItemsPageProps {
+  /** Mayor view: no Add and no Edit Details, only search, sort, export and the list. */
+  readOnly?: boolean;
+  /** Path of this page, for the category chips ("/admin/inventory/items" or "/mayor/inventory/items"). */
+  itemsPath?: string;
+}
+
 /** Inventory - Items on mobile, wired to Spring Boot API + Trie search + Excel export. */
-export function MobileInventoryItemsPage() {
+export function MobileInventoryItemsPage({ readOnly = false, itemsPath = ADMIN_ROUTES.inventoryItems }: MobileInventoryItemsPageProps) {
   const [params] = useSearchParams();
   const category = readCategory(params.get('category'));
   const [items, setItems] = useState<EditableItem[]>([]);
@@ -99,6 +106,7 @@ export function MobileInventoryItemsPage() {
       <MobileScreenHeading
         title="Inventory Items"
         action={
+          !readOnly && (
           <button
             type="button"
             onClick={() => setForm('add')}
@@ -107,6 +115,7 @@ export function MobileInventoryItemsPage() {
             <img src={plusIcon} alt="" className="h-4 w-3.5" />
             Add
           </button>
+          )
         }
       />
       <div className="flex flex-col gap-2">
@@ -150,7 +159,7 @@ export function MobileInventoryItemsPage() {
             return (
               <Link
                 key={chip.key}
-                to={chip.key === 'all' ? ADMIN_ROUTES.inventoryItems : `${ADMIN_ROUTES.inventoryItems}?category=${chip.key}`}
+                to={chip.key === 'all' ? itemsPath : `${itemsPath}?category=${chip.key}`}
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-11 items-center rounded-[20px] px-2.25 text-inv-2xs font-semibold ${
                   active ? 'bg-navy text-white' : 'border border-mobile-tab-border bg-white text-navy'
@@ -176,7 +185,7 @@ export function MobileInventoryItemsPage() {
         <ul className="flex flex-col gap-2.25">
           {visibleItems.map((item) => (
             <li key={item.id}>
-              <MobileItemCard item={item} onEdit={() => setForm(item)} />
+              <MobileItemCard item={item} onEdit={readOnly ? undefined : () => setForm(item)} />
             </li>
           ))}
         </ul>
@@ -196,7 +205,7 @@ export function MobileInventoryItemsPage() {
           )}
         </div>
       )}
-      {form && (
+      {form && !readOnly && (
         <ItemFormModal
           item={form === 'add' ? undefined : form}
           onClose={() => setForm(null)}
