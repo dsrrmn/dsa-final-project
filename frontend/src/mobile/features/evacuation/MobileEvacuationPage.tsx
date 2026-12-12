@@ -1,5 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import {
+  DEFAULT_EVAC_LAYERS,
+  type EvacLayerKey,
+  type EvacLayerVisibility,
+} from '../../../features/evacuation/components/EvacMapLayersControl';
 import { useEvacuationRouting } from '../../../features/evacuation/useEvacuationRouting';
 import { useHazardZones } from '../../../lib/hazardZones';
 import { useWithBase } from '../../../lib/routeBase';
@@ -16,8 +21,11 @@ export function MobileEvacuationPage() {
   const withBase = useWithBase();
   const { centers, selectedId, select, userLocation, setUserLocation, locate, focus } = useEvacuationRouting();
   const hazardZones = useHazardZones();
+  const [layers, setLayers] = useState<EvacLayerVisibility>(DEFAULT_EVAC_LAYERS);
   const [showHazards, setShowHazards] = useState(true);
   const [officialMapsOpen, setOfficialMapsOpen] = useState(false);
+
+  const toggleLayer = (key: EvacLayerKey) => setLayers((curr) => ({ ...curr, [key]: !curr[key] }));
 
   return (
     <>
@@ -31,6 +39,8 @@ export function MobileEvacuationPage() {
             focus={focus}
             onPickLocation={setUserLocation}
             hazardZones={hazardZones}
+            layers={layers}
+            onToggleLayer={toggleLayer}
             showHazards={showHazards}
           />
           <div className="absolute top-3 right-3 z-500 flex items-center gap-1.5">
