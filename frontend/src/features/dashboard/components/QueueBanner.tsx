@@ -32,34 +32,34 @@ export function QueueBanner({ status, loading = false, queueTo = ROUTES.queue }:
       aria-busy={loading}
       className="flex h-weather items-stretch overflow-hidden rounded-card bg-white shadow-card"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-10 px-12">
-        <div className="flex min-w-0 flex-3 flex-col gap-2">
-          <p className="flex items-center gap-2 type-section-header text-navy uppercase">
-            <span aria-hidden className="size-2.25 rounded-full bg-success" />
+      <div className="flex min-w-0 flex-1 items-center gap-12 px-12">
+        <div className="flex min-w-0 max-w-[55%] shrink-0 flex-col gap-1.5">
+          <p className="flex items-center gap-2.5 font-heading text-body font-bold tracking-[0.05em] text-navy uppercase">
+            <span aria-hidden className="size-3 rounded-full bg-success" />
             Now serving
           </p>
           {status ? (
             <>
               <p className="flex items-center gap-3">
-                <span className="type-page-title text-navy tabular-nums">{status.line}</span>
-                <span className={`rounded-full px-3 py-1 type-button font-semibold ${priorityPillClass(status.priority)}`}>
+                <span className="font-heading text-display text-navy tabular-nums">{status.line}</span>
+                <span className={`rounded-full px-3.5 py-1 font-heading text-body font-bold ${priorityPillClass(status.priority)}`}>
                   {status.priority}
                 </span>
               </p>
-              <p className="truncate font-heading text-kpi-value text-black" title={status.nowServing}>
+              <p className="truncate font-heading text-[40px] leading-12 font-bold tracking-[-0.02em] text-black" title={status.nowServing}>
                 {status.nowServing}
               </p>
             </>
           ) : (
-            <p className="font-heading text-kpi-value text-navy">{loading ? 'Loading…' : 'No one in line yet'}</p>
+            <p className="font-heading text-[40px] leading-12 font-bold text-navy">{loading ? 'Loading…' : 'No one in line yet'}</p>
           )}
         </div>
 
-        <span aria-hidden className="h-28 w-1 shrink-0 rounded-full bg-navy/80" />
+        <span aria-hidden className="h-32 w-1.5 shrink-0 rounded-full bg-navy/80" />
 
-        <div className="flex min-w-0 flex-2 flex-col gap-2">
-          <p className="type-section-header text-queue-muted uppercase">Up next</p>
-          <p className="truncate font-heading text-display text-queue-muted" title={status?.upNext}>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <p className="font-heading text-body font-bold tracking-[0.05em] text-queue-muted uppercase">Up next</p>
+          <p className="truncate font-heading text-kpi-value text-queue-muted" title={status?.upNext}>
             {status ? status.upNext : '—'}
           </p>
         </div>
