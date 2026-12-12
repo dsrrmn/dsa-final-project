@@ -73,8 +73,8 @@ export function SectionCard({ className = '', children, label }: { className?: s
 /** Section title and subtitle ("WHAT'S LACKING IN THE INVENTORY" / its note), with an optional action. */
 export function SectionHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <header className="flex items-center gap-3">
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+    <header className="flex flex-wrap items-center gap-3">
+      <div className="flex min-w-60 flex-1 flex-col gap-1">
         <h2 className="font-heading text-card-title font-bold text-mayor-title uppercase">{title}</h2>
         {subtitle && <p className="font-heading text-subtitle font-medium text-mayor-subtitle">{subtitle}</p>}
       </div>

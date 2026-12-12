@@ -43,7 +43,7 @@ export function ReliefRecipientsCard() {
         title="Relief bundle recipients"
         subtitle="Households on the relief distribution list, their bundle and claim status"
         action={
-          <div role="group" aria-label="Filter recipients" className="flex gap-1.5">
+          <div role="group" aria-label="Filter recipients" className="flex shrink-0 flex-wrap gap-2">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
@@ -53,7 +53,7 @@ export function ReliefRecipientsCard() {
                   setFilter(tab.key);
                   setPage(0);
                 }}
-                className={`cursor-pointer rounded-tab px-3 py-1 font-heading text-caption font-semibold whitespace-nowrap transition-colors ${
+                className={`cursor-pointer rounded-tab px-4 py-1.5 font-heading text-button font-semibold whitespace-nowrap transition-colors ${
                   filter === tab.key ? 'bg-primary text-white' : 'bg-mayor-tile text-navy hover:bg-mayor-close'
                 }`}
               >
@@ -64,7 +64,7 @@ export function ReliefRecipientsCard() {
         }
       />
       <div role="table" aria-label="Relief bundle recipients" className="overflow-hidden rounded-card border border-surface">
-        <div role="row" className={`${COLS} bg-mayor-tile px-4 py-2 font-heading text-caption font-semibold text-mayor-title`}>
+        <div role="row" className={`${COLS} bg-mayor-tile px-5 py-2.5 type-section-header text-mayor-title`}>
           <span role="columnheader">RECIPIENT</span>
           <span role="columnheader">BUNDLE</span>
           <span role="columnheader">BATCH</span>
@@ -72,34 +72,34 @@ export function ReliefRecipientsCard() {
           <span role="columnheader">STATUS</span>
         </div>
         {visible.length === 0 ? (
-          <p role="status" className="border-t border-surface px-4 py-3 type-body text-muted">
+          <p role="status" className="border-t border-surface px-5 py-4 type-body text-muted">
             {empty}
           </p>
         ) : (
           visible.map((row) => (
-            <div key={row.id} role="row" className={`${COLS} border-t border-surface px-4 py-2.5 font-heading`}>
+            <div key={row.id} role="row" className={`${COLS} border-t border-surface px-5 py-3 font-heading`}>
               <span role="cell" className="flex min-w-0 flex-col">
-                <span className="truncate text-subtitle font-semibold text-navy">{row.representative}</span>
-                <span className="text-caption font-medium text-muted tabular-nums">{row.referenceNo}</span>
+                <span className="truncate text-body font-semibold text-navy">{row.representative}</span>
+                <span className="text-subtitle font-medium text-muted tabular-nums">{row.referenceNo}</span>
               </span>
               <span role="cell" className="flex min-w-0 flex-col">
-                <span className="truncate text-subtitle font-semibold text-navy">{bundleLabel(row)}</span>
+                <span className="truncate text-body font-semibold text-navy">{bundleLabel(row)}</span>
                 {row.packageContents && (
-                  <span className="truncate text-caption font-medium text-muted" title={row.packageContents}>
+                  <span className="truncate text-subtitle font-medium text-muted" title={row.packageContents}>
                     {row.packageContents}
                   </span>
                 )}
               </span>
-              <span role="cell" className="text-caption font-medium text-muted tabular-nums">
+              <span role="cell" className="text-subtitle font-medium text-muted tabular-nums">
                 {batchText(row)}
               </span>
-              <span role="cell" className="flex flex-col text-caption font-medium text-muted tabular-nums">
+              <span role="cell" className="flex flex-col text-subtitle font-medium text-muted tabular-nums">
                 <span>{row.distributionDate}</span>
                 {row.distributionSlot && <span>{row.distributionSlot}</span>}
               </span>
               <span role="cell" className="flex">
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-caption font-semibold whitespace-nowrap ${
+                  className={`rounded-full px-3 py-1 text-label font-semibold whitespace-nowrap ${
                     row.status === 'claimed' ? 'bg-success/15 text-success' : 'bg-danger/15 text-danger'
                   }`}
                 >
@@ -112,14 +112,14 @@ export function ReliefRecipientsCard() {
       </div>
       {filtered.length > PAGE_SIZE && (
         <div className="flex items-center justify-end gap-3">
-          <span className="font-heading text-caption font-medium text-muted tabular-nums" aria-live="polite">
+          <span className="font-heading text-subtitle font-medium text-muted tabular-nums" aria-live="polite">
             {first}–{last} of {filtered.length} · Page {current + 1} of {pages}
           </span>
           <button
             type="button"
             onClick={() => setPage(current - 1)}
             disabled={current === 0}
-            className="cursor-pointer rounded-tab bg-mayor-tile px-3.5 py-1.5 font-heading text-caption font-semibold text-navy transition-colors hover:bg-mayor-close disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer rounded-tab bg-mayor-tile px-4 py-2 font-heading text-button font-semibold text-navy transition-colors hover:bg-mayor-close disabled:cursor-not-allowed disabled:opacity-40"
           >
             ‹ Back
           </button>
@@ -127,7 +127,7 @@ export function ReliefRecipientsCard() {
             type="button"
             onClick={() => setPage(current + 1)}
             disabled={current >= pages - 1}
-            className="cursor-pointer rounded-tab bg-primary px-3.5 py-1.5 font-heading text-caption font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer rounded-tab bg-primary px-4 py-2 font-heading text-button font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next ›
           </button>

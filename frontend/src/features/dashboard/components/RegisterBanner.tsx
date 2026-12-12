@@ -20,9 +20,10 @@ export function RegisterBanner({ queueTo = ROUTES.queue }: RegisterBannerProps) 
     >
       <img src={heroPhoto} alt="" className="absolute inset-0 size-full object-cover object-[50%_27%]" />
       <div aria-hidden className="absolute inset-0 bg-navy/80" />
-      <div className="relative flex min-w-0 flex-1 flex-col justify-center pl-14.75 pr-8">
-        <h2 className="text-ready-title font-medium">Relief Goods is Now Ready</h2>
-        <p className="text-ready-sub">Distribution for Barangay 1 Residents has begun - check schedule and pick up points</p>
+      <div className="relative flex min-w-0 flex-1 flex-col justify-center gap-2 px-12">
+        <p className="type-section-header text-white/70 uppercase">Relief goods distribution</p>
+        <h2 className="font-heading text-ready-title font-bold tracking-[-0.02em]">Relief Goods is Now Ready</h2>
+        <p className="type-body text-white/85">Distribution for Barangay 1 residents has begun. Check the schedule and pick-up points.</p>
       </div>
       <Link
         to={queueTo}

@@ -61,7 +61,7 @@ export function DistributionQueueTable({ requests, batches, viewBatch, onViewBat
                 role="tab"
                 aria-selected={tab === id}
                 onClick={() => setTab(id)}
-                className={`h-6.5 cursor-pointer rounded-[7px] px-3 font-body text-caption font-bold transition-colors ${
+                className={`h-8 cursor-pointer rounded-lg px-3.5 font-body text-button font-semibold transition-colors ${
                   tab === id ? 'bg-white text-black' : 'text-rq-tab-ink hover:bg-white/60 hover:text-black'
                 }`}
               >

@@ -99,7 +99,7 @@ export function NowServingCard({
 
       <hr className="mt-6.5 border-t border-rq-tile-border" />
 
-      <div className="mt-5 flex items-center justify-between gap-4 pl-2">
+      <div className="mt-5 flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="type-section-header text-rq-label">Up Next</p>
           <p className="truncate font-body text-card-title font-normal text-rq-up-next tabular-nums">

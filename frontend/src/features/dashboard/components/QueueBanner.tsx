@@ -15,7 +15,11 @@ interface QueueBannerProps {
 
 const ARROW_CLASS = 'flex h-full w-queue-link shrink-0 items-center justify-center bg-navy hover:brightness-125';
 
-/** "Now Serving" relief-goods queue banner (Figma 413:568). Takes the weather card's slot after a typhoon. */
+/**
+ * "Now Serving" relief-goods queue banner (Figma 413:568). Takes the weather card's slot after a typhoon.
+ * Two equal columns on the standard type scale: Now serving (line, priority and household) and Up next,
+ * each with a small uppercase label, so long names fit instead of being cut off.
+ */
 export function QueueBanner({ status, loading = false, queueTo = ROUTES.queue }: QueueBannerProps) {
   const handleUnconnected = () => {
     // TODO(unconnected): no admin Queue screen yet.
@@ -26,42 +30,39 @@ export function QueueBanner({ status, loading = false, queueTo = ROUTES.queue }:
       aria-label="Relief goods queue"
       aria-live="polite"
       aria-busy={loading}
-      className="flex h-weather items-center overflow-hidden rounded-card bg-white font-display shadow-card"
+      className="flex h-weather items-stretch overflow-hidden rounded-card bg-white shadow-card"
     >
-      <p className="ml-15 w-50.5 shrink-0 text-right text-5xl leading-13.75 font-bold text-black uppercase">
-        Now serving
-      </p>
+      <div className="flex min-w-0 flex-1 items-center gap-10 px-12">
+        <div className="flex min-w-0 flex-3 flex-col gap-2">
+          <p className="flex items-center gap-2 type-section-header text-navy uppercase">
+            <span aria-hidden className="size-2.25 rounded-full bg-success" />
+            Now serving
+          </p>
+          {status ? (
+            <>
+              <p className="flex items-center gap-3">
+                <span className="type-page-title text-navy tabular-nums">{status.line}</span>
+                <span className={`rounded-full px-3 py-1 type-button font-semibold ${priorityPillClass(status.priority)}`}>
+                  {status.priority}
+                </span>
+              </p>
+              <p className="truncate font-heading text-kpi-value text-black" title={status.nowServing}>
+                {status.nowServing}
+              </p>
+            </>
+          ) : (
+            <p className="font-heading text-kpi-value text-navy">{loading ? 'Loading…' : 'No one in line yet'}</p>
+          )}
+        </div>
 
-      <div className="ml-12.25 flex w-105 shrink-0 flex-col">
-        {status ? (
-          <>
-            <p className="flex items-center gap-5">
-              <span className="text-display leading-none text-navy">{status.line}</span>
-              <span
-                className={`flex h-8.75 w-40 items-center justify-center rounded-card text-kpi-value leading-none ${priorityPillClass(status.priority)}`}
-              >
-                {status.priority}
-              </span>
-            </p>
-            <p className="mt-2 truncate text-ticket leading-tight text-black" title={status.nowServing}>
-              {status.nowServing}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-display leading-none text-navy">{loading ? 'Loading…' : 'No one in line yet'}</p>
-            <p className="mt-2 text-ticket leading-tight text-black/30">—</p>
-          </>
-        )}
-      </div>
+        <span aria-hidden className="h-28 w-1 shrink-0 rounded-full bg-navy/80" />
 
-      <span aria-hidden className="h-34.75 w-1.75 shrink-0 rounded-card bg-navy" />
-
-      <div className="ml-8 flex min-w-0 flex-1 flex-col pr-6 text-kpi-value leading-tight text-queue-muted">
-        <span>Up next</span>
-        <span className="truncate" title={status?.upNext}>
-          {status ? status.upNext : '—'}
-        </span>
+        <div className="flex min-w-0 flex-2 flex-col gap-2">
+          <p className="type-section-header text-queue-muted uppercase">Up next</p>
+          <p className="truncate font-heading text-display text-queue-muted" title={status?.upNext}>
+            {status ? status.upNext : '—'}
+          </p>
+        </div>
       </div>
 
       {queueTo === null ? (

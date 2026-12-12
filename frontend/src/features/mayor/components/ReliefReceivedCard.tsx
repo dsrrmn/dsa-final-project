@@ -16,36 +16,36 @@ export function ReliefReceivedCard({ centers, onOpenCenter }: ReliefReceivedCard
   return (
     <SectionCard label="Relief received">
       <SectionHeader title="Relief received" subtitle="People who have received relief goods" />
-      <div className="flex flex-col gap-4">
-        <p className="flex items-baseline gap-2.5">
-          <span className="font-heading text-[56px] leading-none font-bold text-navy tabular-nums">{formatNumber(served)}</span>
+      <div className="flex flex-col gap-3">
+        <p className="flex items-baseline gap-3">
+          <span className="font-heading text-[48px] leading-none font-bold text-navy tabular-nums">{formatNumber(served)}</span>
           <span className="font-heading text-card-title font-semibold text-muted">of {formatNumber(registered)} evacuees</span>
         </p>
         <ProgressBar percent={percent} fill="bg-mayor-served" height="h-3.5" label="Evacuees served" />
-        <p className="font-heading text-subtitle font-semibold text-mayor-served">
+        <p className="font-heading text-body font-semibold text-mayor-served">
           {percent}% served · {formatNumber(registered - served)} still waiting · {formatNumber(FAMILIES_REACHED)} families reached
         </p>
       </div>
       {/* The four groups in one row of equal tiles, directly below the evacuee figures. */}
       <ul aria-label="Served by group" className="grid grid-cols-4 gap-card-gap">
         {GROUPS_SERVED.map((group) => (
-          <li key={group.key} className={`flex flex-col gap-0.5 rounded-card px-4 py-3 ${group.tone}`}>
-            <span className="font-heading text-label font-semibold text-card">{group.label}</span>
-            <span className="font-heading text-[26px] leading-tight font-bold text-white tabular-nums">{formatNumber(group.value)}</span>
+          <li key={group.key} className={`flex items-center justify-between gap-3 rounded-card px-5 py-4 ${group.tone}`}>
+            <span className="font-heading text-body font-semibold text-card">{group.label}</span>
+            <span className="font-heading text-kpi-value text-white tabular-nums">{formatNumber(group.value)}</span>
           </li>
         ))}
       </ul>
-      <h3 className="font-heading text-body font-bold text-mayor-title">By purok</h3>
+      <h3 className="mt-1 font-heading text-card-title text-mayor-title">By purok</h3>
       <ul className="grid grid-cols-3 gap-card-gap">
         {centers.map((center) => (
           <li key={center.id}>
             <button
               type="button"
               onClick={() => onOpenCenter(center)}
-              className="flex w-full cursor-pointer flex-col gap-2 rounded-card bg-mayor-tile px-4 py-3 text-left transition-colors hover:bg-mayor-close focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex w-full cursor-pointer flex-col gap-3 rounded-card bg-mayor-tile px-5 py-4 text-left transition-colors hover:bg-mayor-close focus-visible:outline-2 focus-visible:outline-primary"
             >
-              <span className="flex w-full items-start justify-between whitespace-nowrap">
-                <span className="font-heading text-body font-bold text-navy">{center.barangay}</span>
+              <span className="flex w-full items-baseline justify-between gap-3 whitespace-nowrap">
+                <span className="font-heading text-card-title text-navy">{center.barangay}</span>
                 <span className="font-heading text-subtitle font-semibold text-mayor-meta">
                   {formatNumber(center.served)} / {formatNumber(center.registered)} served
                 </span>

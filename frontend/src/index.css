@@ -755,8 +755,8 @@
   --text-register: 64px;
   --text-register--line-height: 55px;
   /* Relief Goods is Now Ready banner (Figma 413:568). */
-  --text-ready-title: 48px;
-  --text-ready-title--line-height: 56px;
+  --text-ready-title: 40px;
+  --text-ready-title--line-height: 48px;
   --text-ready-sub: 20px;
   --text-ready-sub--line-height: 24px;
   --text-mobile-register: 48px;
