@@ -24,7 +24,7 @@ import {
 } from '../../../services/api';
 import { MobileTicketCard } from '../../features/incident-report/track/MobileTicketCard';
 import { MobileReportFilterSheet } from './MobileReportFilterSheet';
-import { MobileReportReviewSheet } from './MobileReportReviewSheet';
+import { MobileReportReviewPopup } from './MobileReportReviewPopup';
 import { MobileMayorDecisionFooter } from '../../mayor/MobileMayorDecisionFooter';
 
 const NO_FILTERS: ReportFilters = { search: '', status: 'all', priority: 'all', date: 'all' };
@@ -239,7 +239,7 @@ export function MobileAdminIncidentReportPage({ readOnly = false }: { readOnly?:
         const ticket = mapIncidentDtoToTicket(activeSheetReport);
         const detail = mapIncidentDtoToDetail(activeSheetReport, buildApiAssetUrl);
         return (
-          <MobileReportReviewSheet
+          <MobileReportReviewPopup
             key={`${activeSheetReport.referenceNumber}-${activeSheetReport.updatedAt}`}
             ticket={ticket}
             detail={detail}
