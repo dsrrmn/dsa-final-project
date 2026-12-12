@@ -31,7 +31,7 @@ export function AccountShell({
   return (
     <>
       {/* On mobile the sticky page header from MobileLayout shows the title instead. */}
-      <div className="max-md:hidden">
+      <div className="max-md:hidden md:contents">
         <PageHeader title={title} subtitle={subtitle} />
       </div>
       <div className="relative isolate">
