@@ -13,6 +13,10 @@ export const DISABILITY_TYPES = [
 
 export const disabilityLabel = (value: string) => DISABILITY_TYPES.find((type) => type.value === value)?.label ?? value;
 
+/** How a person takes part. Officials, tanods and responders also give a position or unit. */
+export const AFFILIATIONS = ['Barangay Resident', 'Barangay Official', 'Barangay Tanod', 'Responder', 'Passerby'].map((label) => ({ value: label, label }));
+export const NEEDS_POSITION: readonly string[] = ['Barangay Official', 'Barangay Tanod', 'Responder'];
+
 export const SEX_OPTIONS = [
   { value: 'FEMALE', label: 'Female' },
   { value: 'MALE', label: 'Male' },

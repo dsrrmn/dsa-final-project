@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { addressText, personName, thingName, settle, titleCaseName } from '../../lib/fieldRules';
 import { useNavigate } from 'react-router';
-import { AFFILIATION_OPTIONS } from '../../data/incidentTriage';
 import { ROUTES } from '../../routes';
 import { describeApiError } from '../../services/api';
 import { composeAddress, PUROK_OPTIONS } from '../../services/auth';
 import { AuthHeading } from './components/AuthChrome';
-import { disabilityErrors, SEX_OPTIONS } from './disability';
+import { AFFILIATIONS, disabilityErrors, NEEDS_POSITION, SEX_OPTIONS } from './disability';
 import {
   AuthCheckbox,
   AutoCategoryNote,
@@ -25,10 +24,6 @@ import {
 import { priorityIdFor, requiredMemberId, savedDisabilityType } from './household';
 import { registerUser } from './session';
 import { emailError, phoneError } from './validation';
-
-const AFFILIATIONS = AFFILIATION_OPTIONS.map((label) => ({ value: label, label }));
-/** These roles also say their position or unit (for example Kagawad or Fire Station). */
-const NEEDS_POSITION: readonly string[] = ['Barangay Official', 'Barangay Tanod', 'Responder'];
 
 const ID_TYPES = [
   'PhilSys National ID',

@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { addressText, personName, titleCaseName } from '../../lib/fieldRules';
+import { addressText, personName, thingName, titleCaseName } from '../../lib/fieldRules';
 import { AuthHeading } from '../auth/components/AuthChrome';
 import { AutoCategoryNote, DateInput, DisabilityFields, Field, FormSection, NumberInput, PhoneInput, PrimaryButton, SelectInput, TextInput, VulnerableSectors } from '../auth/components/AuthFields';
-import { SEX_OPTIONS } from '../auth/disability';
+import { AFFILIATIONS, NEEDS_POSITION, SEX_OPTIONS } from '../auth/disability';
 import { composeAddress, PUROK_OPTIONS, splitAddress } from '../../services/auth';
 import { HouseholdMemberCard } from '../auth/components/HouseholdMemberCard';
 import { emptyMember, memberErrors, savedDisabilityType, type HouseholdMember, type MemberErrors } from '../auth/household';
@@ -21,7 +21,7 @@ const toFormMembers = (saved: readonly SavedMember[]): HouseholdMember[] =>
   saved.map((member) => ({ ...emptyMember(), ...member, contact: formatPhMobile(member.contact ?? ''), idFile: null }));
 
 /** Same rules as the Registration form's personal information. */
-function profileErrors(profile: Profile, streetAddress: string, purok: string): ProfileErrors {
+function profileErrors(profile: Profile, streetAddress: string, purok: string, byAdmin: boolean): ProfileErrors {
   const errors: ProfileErrors = {};
   const found = {
     firstName: personName('First name').error(profile.firstName, { required: true }),
@@ -34,6 +34,13 @@ function profileErrors(profile: Profile, streetAddress: string, purok: string): 
   if (email) errors.email = email;
   if (!profile.birthday) errors.birthday = 'Enter your birthday.';
   if (!profile.sex) errors.sex = 'Choose your sex.';
+  if (byAdmin) {
+    if (!profile.affiliation) errors.affiliation = 'Choose an affiliation.';
+    else if (NEEDS_POSITION.includes(profile.affiliation)) {
+      const position = thingName('Position or unit').error(profile.affiliationDetail, { required: true, max: 80 });
+      if (position) errors.affiliationDetail = position;
+    }
+  }
   const contact = phoneError(profile.contact);
   if (contact) errors.contact = contact;
   if (!streetAddress.trim()) errors.streetAddress = 'Enter your street address.';
@@ -106,7 +113,7 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
   const [submitted, setSubmitted] = useState(false);
   const [left, setLeft] = useState<ReadonlySet<string>>(() => new Set());
   const leave = (field: string) => () => setLeft((prev) => new Set(prev).add(field));
-  const allErrors = profileErrors(profile, streetAddress, purok);
+  const allErrors = profileErrors(profile, streetAddress, purok, standalone);
   const errors: ProfileErrors = submitted
     ? allErrors
     : Object.fromEntries(Object.entries(allErrors).filter(([field]) => left.has(field)));
@@ -219,6 +226,14 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
           <p className="type-caption text-auth-muted">You sign in with this email.</p>
         </div>
         <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={profile.sex} disabled={!standalone && Boolean(saved.sex)} onChange={set('sex')} error={errors.sex} />
+        {standalone && (
+          <>
+            <SelectInput label="Affiliation" placeholder="Select" options={AFFILIATIONS} value={profile.affiliation} onChange={set('affiliation')} error={errors.affiliation} />
+            {NEEDS_POSITION.includes(profile.affiliation) && (
+              <TextInput label="Position or unit" placeholder="e.g. Kagawad, Fire Station" value={profile.affiliationDetail} onChange={(v) => set('affiliationDetail')(thingName().format(v).slice(0, 80))} error={errors.affiliationDetail} />
+            )}
+          </>
+        )}
         <div className="flex flex-col gap-1">
           <div className="flex gap-form-col">
             <DateInput label="Birthday" value={profile.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
