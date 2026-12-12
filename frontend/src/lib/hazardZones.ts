@@ -8,21 +8,46 @@ import { sharedStore } from './sharedStore';
  * Seeded with default Barangay 1 zones from the official maps. Admin edits are saved on the server
  * (localStorage keeps an offline copy) and show on admin, public dashboard, evacuation, and mobile maps.
  */
-const STORAGE_KEY = 'hazard-zones-v1';
+const STORAGE_KEY = 'hazard-zones-v3';
+const LEGACY_STORAGE_KEY = 'hazard-zones-v2';
 const CHANGE_EVENT = 'hazard-zones-change';
 const shared = sharedStore(STORAGE_KEY, CHANGE_EVENT);
 
 let cachedRaw: string | null | undefined;
 let cachedSnapshot: readonly HazardLandZone[] = DEFAULT_HAZARD_ZONES;
 
+function isSupportedHazardZone(zone: unknown): zone is HazardLandZone {
+  return (
+    typeof zone === 'object' &&
+    zone !== null &&
+    'hazardType' in zone &&
+    (zone.hazardType === 'lahar' || zone.hazardType === 'flood' || zone.hazardType === 'storm-surge')
+  );
+}
+
 function readStored(): { raw: string | null; zones: readonly HazardLandZone[] } {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { raw: null, zones: DEFAULT_HAZARD_ZONES };
-    const parsed = JSON.parse(raw) as unknown;
-    if (Array.isArray(parsed)) {
-      return { raw, zones: parsed as HazardLandZone[] };
+    if (raw) {
+      const parsed = JSON.parse(raw) as unknown;
+      if (Array.isArray(parsed)) {
+        return { raw, zones: parsed.filter(isSupportedHazardZone) };
+      }
     }
+
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    let customZones: HazardLandZone[] = [];
+    if (legacyRaw) {
+      const legacyParsed = JSON.parse(legacyRaw) as unknown;
+      if (Array.isArray(legacyParsed)) {
+        customZones = legacyParsed.filter(
+          (zone): zone is HazardLandZone => isSupportedHazardZone(zone) && zone.isDefault === false,
+        );
+      }
+    }
+    const migrated = [...DEFAULT_HAZARD_ZONES, ...customZones];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return { raw: JSON.stringify(migrated), zones: migrated };
   } catch {
     // Ignore malformed storage or private mode restrictions.
   }

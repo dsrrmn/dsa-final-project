@@ -136,11 +136,7 @@ export interface HotlineEntry {
 export type DisasterHazardType =
   | 'lahar'
   | 'flood'
-  | 'storm-surge'
-  | 'landslide'
-  | 'typhoon'
-  | 'earthquake'
-  | 'fire';
+  | 'storm-surge';
 
 export type HazardRiskLevel = 'very-high' | 'high' | 'moderate' | 'low';
 

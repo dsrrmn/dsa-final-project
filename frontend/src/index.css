@@ -1268,8 +1268,8 @@ input, select, textarea, button {
   fill-opacity: 0.34;
 }
 .map-zone--low {
-  stroke: #18794e;
-  fill: #84cc16;
+  stroke: #0284c7;
+  fill: #38bdf8;
   fill-opacity: 0.32;
 }
 .map-zone--draft {

@@ -22,10 +22,6 @@ const ZONES_VISIBLE = {
   'hazard-lahar': false,
   'hazard-flood': false,
   'hazard-storm-surge': false,
-  'hazard-landslide': false,
-  'hazard-typhoon': false,
-  'hazard-earthquake': false,
-  'hazard-fire': false,
   evacuation: false,
 } as const;
 
