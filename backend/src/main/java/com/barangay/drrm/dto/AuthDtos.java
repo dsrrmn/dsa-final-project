@@ -50,7 +50,9 @@ public final class AuthDtos {
             List<VulnerabilityCategory> categories,
             String sex,
             String disabilityType,
-            String disabilityOther) {
+            String disabilityOther,
+            String affiliation,
+            String affiliationDetail) {
     }
 
     public record LoginRequest(
@@ -82,7 +84,9 @@ public final class AuthDtos {
             List<VulnerabilityCategory> categories,
             String sex,
             String disabilityType,
-            String disabilityOther) {
+            String disabilityOther,
+            String affiliation,
+            String affiliationDetail) {
     }
 
     public record ChangePasswordRequest(
@@ -196,6 +200,8 @@ public final class AuthDtos {
             boolean active,
             boolean familyHead,
             java.util.UUID householdHeadId,
+            String affiliation,
+            String affiliationDetail,
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt) {
 
@@ -228,6 +234,8 @@ public final class AuthDtos {
                     user.isActive(),
                     user.isFamilyHead(),
                     user.getHouseholdHeadId(),
+                    user.getAffiliation(),
+                    user.getAffiliationDetail(),
                     user.getCreatedAt(),
                     user.getUpdatedAt()
             );

@@ -76,7 +76,7 @@ class AuthAndSecurityIntegrationTest {
                 "age", 34,
                 "address", rawAddress,
                 "contactNumber", rawContact,
-                "sex", "FEMALE",
+                "sex", "FEMALE", "affiliation", "Barangay Resident",
                 "primaryCategory", "PREGNANT"
         );
 
@@ -274,7 +274,7 @@ class AuthAndSecurityIntegrationTest {
                                 "fullName", fullName,
                                 "address", "Purok 1, Barangay Bacacay",
                                 "contactNumber", "09181112222",
-                                "sex", "MALE",
+                                "sex", "MALE", "affiliation", "Barangay Resident",
                                 "primaryCategory", "REGULAR"))))
                 .andExpect(status().isCreated())
                 .andReturn();
@@ -331,7 +331,7 @@ class AuthAndSecurityIntegrationTest {
         String body = mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"v-" + id + "@barangay.ph\",\"password\":\"Password123!\","
                                 + "\"firstName\":\"Vina\",\"lastName\":\"Relief\",\"birthday\":\""
-                                + java.time.LocalDate.now().minusYears(65) + "\",\"sex\":\"FEMALE\","
+                                + java.time.LocalDate.now().minusYears(65) + "\",\"sex\":\"FEMALE\",\"affiliation\":\"Barangay Resident\","
                                 + "\"contactNumber\":\"09181234567\",\"address\":\"" + id + " Luna St, Purok 1\","
                                 + "\"primaryCategory\":\"PWD\",\"categories\":[\"PWD\"],\"disabilityType\":\"VISUAL\"}"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
@@ -352,7 +352,7 @@ class AuthAndSecurityIntegrationTest {
     private String register() throws Exception {
         String body = mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"r-" + UUID.randomUUID() + "@barangay.ph\",\"password\":\"Password123!\","
-                                + "\"firstName\":\"Ana\",\"lastName\":\"Cruz\",\"sex\":\"FEMALE\",\"contactNumber\":\"09171234567\",\"address\":\"Purok 1\",\"age\":30}"))
+                                + "\"firstName\":\"Ana\",\"lastName\":\"Cruz\",\"sex\":\"FEMALE\",\"affiliation\":\"Barangay Resident\",\"contactNumber\":\"09171234567\",\"address\":\"Purok 1\",\"age\":30}"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         return com.jayway.jsonpath.JsonPath.read(body, "$.token");
     }

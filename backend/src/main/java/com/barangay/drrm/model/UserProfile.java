@@ -95,6 +95,14 @@ public class UserProfile {
     @Column(name = "household_head_id")
     private java.util.UUID householdHeadId;
 
+    /** How the person takes part: Barangay Resident, Barangay Official, Tanod, Responder or Passerby. Admins can change it. */
+    @Column(name = "affiliation", nullable = false, length = 40, columnDefinition = "varchar(40) not null default 'Barangay Resident'")
+    private String affiliation = "Barangay Resident";
+
+    /** The position or unit for officials, tanods and responders (for example Kagawad or Fire Station). */
+    @Column(name = "affiliation_detail", length = 80)
+    private String affiliationDetail;
+
     public String getSex() {
         return sex;
     }
@@ -125,6 +133,22 @@ public class UserProfile {
 
     public void setHouseholdHeadId(java.util.UUID householdHeadId) {
         this.householdHeadId = householdHeadId;
+    }
+
+    public String getAffiliation() {
+        return affiliation;
+    }
+
+    public void setAffiliation(String affiliation) {
+        this.affiliation = affiliation;
+    }
+
+    public String getAffiliationDetail() {
+        return affiliationDetail;
+    }
+
+    public void setAffiliationDetail(String affiliationDetail) {
+        this.affiliationDetail = affiliationDetail;
     }
 
     public boolean isFamilyHead() {

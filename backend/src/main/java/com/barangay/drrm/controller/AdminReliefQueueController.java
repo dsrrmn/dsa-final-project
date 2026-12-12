@@ -144,7 +144,8 @@ public class AdminReliefQueueController {
             List<String> vulnerabilities, // pwd, senior, single-parent, pregnant, children
             List<DocumentView> documents,
             String packageName,          // the inventory bundle of the household's batch
-            String packageContents) {
+            String packageContents,
+            OffsetDateTime claimedAt) {
     }
 
     // ---------------------------------------------------------------- endpoints
@@ -345,6 +346,7 @@ public class AdminReliefQueueController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
         }
         request.setClaimStatus("CLAIMED");
+        request.setClaimedAt(java.time.OffsetDateTime.now());
         reliefRequestRepository.save(request);
         return ResponseEntity.noContent().build();
     }
@@ -426,7 +428,7 @@ public class AdminReliefQueueController {
                 r.getPriorityLevel(), queueNumber,
                 r.getSubmittedAt(), schedule.date(), schedule.time(), schedule.site(), r.getClaimStatus(),
                 r.getContactNumber(), r.getAddress(), r.getAge(), r.getHouseholdSize(), vulnerabilities, documents,
-                pack == null ? null : pack.name(), pack == null ? null : pack.contents());
+                pack == null ? null : pack.name(), pack == null ? null : pack.contents(), r.getClaimedAt());
     }
 
     private void addDocument(List<DocumentView> out, ReliefRequest r, String kind, String label, String storedName) {

@@ -115,6 +115,39 @@ class DuplicateRegistrationIntegrationTest {
         assertThat(JsonPath.<Boolean>read(profile, "$.familyHead")).isTrue();
     }
 
+    @Test
+    void affiliationIsRequiredAndOnlyAnAdminCanChangeItOrSex() throws Exception {
+        String email = "aff-" + UUID.randomUUID() + "@barangay.ph";
+        Map<String, Object> form = body(email, "Rosa", "Diaz", "1991-01-01", List.of());
+        form.remove("affiliation");
+        mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(form)))
+                .andExpect(status().isBadRequest());
+        form.put("affiliation", "Barangay Official");
+        mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(form)))
+                .andExpect(status().isBadRequest());
+        form.put("affiliationDetail", "Kagawad");
+        String created = mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(form)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<String>read(created, "$.user.affiliation")).isEqualTo("Barangay Official");
+        assertThat(JsonPath.<String>read(created, "$.user.affiliationDetail")).isEqualTo("Kagawad");
+        String id = JsonPath.read(created, "$.user.id");
+        String token = JsonPath.read(created, "$.token");
+
+        Map<String, Object> change = new HashMap<>(Map.of("firstName", "Rosa", "lastName", "Diaz", "address", "Purok 2",
+                "contactNumber", "09171234567", "sex", "FEMALE", "affiliation", "Passerby"));
+        String own = mockMvc.perform(put("/api/profile").header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(change)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<String>read(own, "$.sex")).isEqualTo("MALE");
+        assertThat(JsonPath.<String>read(own, "$.affiliation")).isEqualTo("Barangay Official");
+
+        String byAdmin = mockMvc.perform(put("/api/admin/users/" + id).header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken())
+                        .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(change)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<String>read(byAdmin, "$.sex")).isEqualTo("FEMALE");
+        assertThat(JsonPath.<String>read(byAdmin, "$.affiliation")).isEqualTo("Passerby");
+    }
+
     private ResultActions adminCreate(String adminToken, String email, String first, String last, String birthday,
                                       List<Map<String, Object>> members) throws Exception {
         return mockMvc.perform(post("/api/admin/users").param("role", "CITIZEN")
@@ -137,6 +170,7 @@ class DuplicateRegistrationIntegrationTest {
         body.put("lastName", last);
         body.put("birthday", birthday);
         body.put("sex", "MALE");
+        body.put("affiliation", "Barangay Resident");
         body.put("contactNumber", "09171234567");
         body.put("address", "Purok 2");
         body.put("familyMembers", members);

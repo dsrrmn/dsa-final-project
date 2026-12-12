@@ -315,7 +315,7 @@ public class IncidentService {
         incident.setReporterMiddleName(nameParts.middleName());
         incident.setReporterLastName(nameParts.lastName());
         incident.setReporterSuffix(nameParts.suffix());
-        incident.setReporterAffiliation(trimToNull(request.reporterAffiliation()));
+        incident.setReporterAffiliation(owner != null && owner.getAffiliation() != null ? owner.getAffiliation() : trimToNull(request.reporterAffiliation()));
         incident.setReporterContact(normalizedContact);
         incident.setKeepConfidential(Boolean.TRUE.equals(request.keepConfidential()));
         incident.setStatus("PENDING");

@@ -85,7 +85,7 @@ public class AdminUserController {
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserProfileResponse> updateUser(@PathVariable UUID id, @RequestBody ProfileUpdateRequest request) {
-        UserProfileResponse saved = userProfileService.updateProfile(id, request);
+        UserProfileResponse saved = userProfileService.updateProfile(id, request, true);
         enrolment.sync();
         actionLog.record("Updated", ACCOUNT, id.toString(), "Edited the profile of " + saved.fullName() + " (" + saved.email() + ")");
         return ResponseEntity.ok(saved);

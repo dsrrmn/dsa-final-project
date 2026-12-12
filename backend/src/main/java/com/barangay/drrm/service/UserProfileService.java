@@ -163,6 +163,27 @@ public class UserProfileService {
         return UserProfileResponse.from(saved);
     }
 
+    private static final java.util.List<String> AFFILIATIONS =
+            java.util.List.of("Barangay Resident", "Barangay Official", "Barangay Tanod", "Responder", "Passerby");
+    private static final java.util.Set<String> NEEDS_POSITION = java.util.Set.of("Barangay Official", "Barangay Tanod", "Responder");
+
+    /** Sets affiliation and its position/unit. A missing affiliation is an error only when it is required. */
+    private static void applyAffiliation(UserProfile user, String affiliation, String detail, boolean required) {
+        String chosen = trimToNull(affiliation);
+        if (chosen == null) {
+            if (required) {
+                throw badRequest("Choose your role or affiliation.");
+            }
+            return;
+        }
+        String match = AFFILIATIONS.stream().filter(a -> a.equalsIgnoreCase(chosen)).findFirst()
+                .orElseThrow(() -> badRequest("Choose your role or affiliation from the list."));
+        user.setAffiliation(match);
+        user.setAffiliationDetail(NEEDS_POSITION.contains(match)
+                ? FieldRules.thingName("Position or unit", detail, true, 80)
+                : null);
+    }
+
     /** Only a family head adds, edits or removes the members of a household. */
     @Transactional(readOnly = true)
     public void requireFamilyHead(UUID userId) {
@@ -254,6 +275,7 @@ public class UserProfileService {
         user.setContactNumber(contact);
         applyDemographics(user, request.birthday(), request.sex(), true, request.categories(),
                 request.primaryCategory(), request.disabilityType(), request.disabilityOther());
+        applyAffiliation(user, request.affiliation(), request.affiliationDetail(), !byAdmin);
         user.setRole(role);
         user.setUrn(generateUniqueUrn(resolvePurokCode(request.purok(), address)));
         java.util.Set<String> seen = new java.util.HashSet<>();
@@ -313,6 +335,12 @@ public class UserProfileService {
 
     @Transactional
     public UserProfileResponse updateProfile(UUID userId, ProfileUpdateRequest request) {
+        return updateProfile(userId, request, false);
+    }
+
+    /** Residents cannot change their affiliation or sex once set; an admin can (byAdmin). */
+    @Transactional
+    public UserProfileResponse updateProfile(UUID userId, ProfileUpdateRequest request, boolean byAdmin) {
         if (request == null) {
             throw badRequest("Profile update payload is required.");
         }
@@ -349,10 +377,14 @@ public class UserProfileService {
         user.setContactNumber(normalizeAndValidatePhone(request.contactNumber()));
         List<VulnerabilityCategory> requested = request.categories() != null || request.primaryCategory() != null
                 ? request.categories() : user.getCategories();
-        applyDemographics(user, user.getBirthday(), request.sex() != null ? request.sex() : user.getSex(), false,
+        applyDemographics(user, user.getBirthday(),
+                byAdmin ? (request.sex() != null ? request.sex() : user.getSex()) : (user.getSex() != null ? user.getSex() : request.sex()), false,
                 requested, request.primaryCategory() != null ? request.primaryCategory() : user.getPrimaryCategory(),
                 request.disabilityType(), request.disabilityOther());
         // Citizens cannot elevate or modify their role via profile update.
+        if (byAdmin) {
+            applyAffiliation(user, request.affiliation(), request.affiliationDetail(), false);
+        }
 
         UserProfile saved = userProfileRepository.saveAndFlush(user);
         return UserProfileResponse.from(saved);
