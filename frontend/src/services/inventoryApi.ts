@@ -11,7 +11,7 @@ import {
   type ReliefBundle as UiReliefBundle,
 } from '../data/admin/inventory';
 import { formatDate } from '../lib/dates';
-import { apiFetch, apiUrl } from './api';
+import { apiFetch, apiUrl, getAuthToken } from './api';
 
 export type BackendItemCategory = BackendCategoryKey;
 

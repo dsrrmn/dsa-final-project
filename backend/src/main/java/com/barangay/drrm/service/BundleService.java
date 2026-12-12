@@ -15,6 +15,8 @@ import com.barangay.drrm.repository.InventoryItemRepository;
 import com.barangay.drrm.repository.StockTransactionRepository;
 import com.barangay.drrm.util.NameFormatter;
 import com.barangay.drrm.util.FieldRules;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
