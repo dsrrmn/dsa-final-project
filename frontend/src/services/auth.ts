@@ -118,6 +118,8 @@ export interface UserProfileDto {
   active?: boolean;
   /** Only family heads join relief distribution; an admin sets it. */
   familyHead?: boolean;
+  affiliation?: string | null;
+  affiliationDetail?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -145,6 +147,8 @@ export interface RegisterPayload {
   sex?: string;
   disabilityType?: string;
   disabilityOther?: string;
+  affiliation?: string;
+  affiliationDetail?: string;
 }
 
 export interface LoginPayload {
@@ -166,6 +170,8 @@ export interface ProfileUpdatePayload {
   sex?: string;
   disabilityType?: string;
   disabilityOther?: string;
+  affiliation?: string;
+  affiliationDetail?: string;
 }
 
 export interface ChangePasswordPayload {

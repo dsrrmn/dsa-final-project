@@ -43,6 +43,10 @@ export interface Profile {
   /** A disability type name when PWD is ticked; the free text only when it is OTHER. */
   disabilityType: string;
   disabilityOther: string;
+  /** Barangay Resident, Barangay Official, Barangay Tanod, Responder or Passerby. Only an admin changes it after registering. */
+  affiliation: string;
+  /** The position or unit for officials, tanods and responders. */
+  affiliationDetail: string;
   /** Household members besides the account holder. */
   household: SavedMember[];
   /** False only when an admin marked this account as not the family head (treated as true when missing). */
@@ -69,6 +73,8 @@ export const emptyProfile = (email = ''): Profile => ({
   address: '',
   sectors: [],
   disabilityType: '',
+  affiliation: '',
+  affiliationDetail: '',
   disabilityOther: '',
   household: [],
 });
@@ -116,6 +122,8 @@ function fromVulnerabilityCategory(category: VulnerabilityCategory): VulnerableS
 /** Sex and disability detail of the account holder, as the server's register and profile payloads take them. */
 export const demographicFields = (profile: Profile) => ({
   sex: profile.sex || undefined,
+  affiliation: profile.affiliation || undefined,
+  affiliationDetail: profile.affiliationDetail.trim() || undefined,
   disabilityType: profile.sectors.includes('pwd') ? profile.disabilityType || undefined : undefined,
   disabilityOther: profile.sectors.includes('pwd') && profile.disabilityType === 'OTHER' ? profile.disabilityOther.trim() || undefined : undefined,
 });
@@ -170,6 +178,8 @@ export function dtoToProfile(dto: UserProfileDto, cached?: Profile): Profile {
     disabilityType: dto.disabilityType ?? '',
     disabilityOther: dto.disabilityOther ?? '',
     familyHead: dto.familyHead ?? true,
+    affiliation: dto.affiliation ?? 'Barangay Resident',
+    affiliationDetail: dto.affiliationDetail ?? '',
     household: dto.familyMembers.map((member, index) => {
       const prev = cachedMembers.find((m) => m.id && m.id === member.id) ?? cachedMembers[index];
       return dtoMemberToSaved(member, prev);

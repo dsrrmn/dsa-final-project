@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { addressText, personName, settle, titleCaseName } from '../../lib/fieldRules';
+import { addressText, personName, thingName, settle, titleCaseName } from '../../lib/fieldRules';
 import { useNavigate } from 'react-router';
+import { AFFILIATION_OPTIONS } from '../../data/incidentTriage';
 import { ROUTES } from '../../routes';
 import { describeApiError } from '../../services/api';
 import { composeAddress, PUROK_OPTIONS } from '../../services/auth';
@@ -25,6 +26,10 @@ import { priorityIdFor, requiredMemberId, savedDisabilityType } from './househol
 import { registerUser } from './session';
 import { emailError, phoneError } from './validation';
 
+const AFFILIATIONS = AFFILIATION_OPTIONS.map((label) => ({ value: label, label }));
+/** These roles also say their position or unit (for example Kagawad or Fire Station). */
+const NEEDS_POSITION: readonly string[] = ['Barangay Official', 'Barangay Tanod', 'Responder'];
+
 const ID_TYPES = [
   'PhilSys National ID',
   "Driver's License",
@@ -43,6 +48,7 @@ interface Account {
   middleName: string;
   lastName: string;
   affiliation: string;
+  affiliationDetail: string;
   email: string;
   password: string;
   birthday: string;
@@ -67,6 +73,7 @@ const EMPTY_ACCOUNT: Account = {
   middleName: '',
   lastName: '',
   affiliation: '',
+  affiliationDetail: '',
   email: '',
   password: '',
   birthday: '',
@@ -104,6 +111,11 @@ function accountErrors(account: Account, consent: boolean): AccountErrors {
   if (!account.idFront) errors.idFront = 'Upload the front of your ID.';
   if (!account.idBack) errors.idBack = 'Upload the back of your ID.';
   if (!account.sex) errors.sex = 'Select your sex.';
+  if (!account.affiliation) errors.affiliation = 'Choose your role or affiliation.';
+  else if (NEEDS_POSITION.includes(account.affiliation)) {
+    const position = thingName('Position or unit').error(account.affiliationDetail, { required: true, max: 80 });
+    if (position) errors.affiliationDetail = position;
+  }
   Object.assign(errors, disabilityErrors(account.sectors.includes('pwd'), account.disabilityType, account.disabilityOther));
   const special = requiredMemberId(account);
   if (special && !account.specialId) errors.specialId = `Upload your ${special}.`;
@@ -157,6 +169,8 @@ export function RegisterForm() {
             address: composeAddress(settle(account.streetAddress), account.purok),
             sectors: account.sectors,
             sex: account.sex,
+            affiliation: account.affiliation,
+            affiliationDetail: NEEDS_POSITION.includes(account.affiliation) ? account.affiliationDetail.trim() : '',
             disabilityType: savedDisabilityType(account.sectors, account.disabilityType),
             disabilityOther: account.sectors.includes('pwd') ? account.disabilityOther : '',
             household: [],
@@ -194,6 +208,23 @@ export function RegisterForm() {
         <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={account.lastName} onChange={(v) => set('lastName')(personName().format(v))} error={errors.lastName} className="flex-1" />
       </div>
       <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={account.sex} onChange={set('sex')} error={errors.sex} />
+      <SelectInput
+        label="Role / Affiliation"
+        placeholder="Choose your affiliation"
+        options={AFFILIATIONS}
+        value={account.affiliation}
+        onChange={set('affiliation')}
+        error={errors.affiliation}
+      />
+      {NEEDS_POSITION.includes(account.affiliation) && (
+        <TextInput
+          label="Position or unit"
+          placeholder="e.g. Kagawad, Fire Station"
+          value={account.affiliationDetail}
+          onChange={(v) => set('affiliationDetail')(thingName().format(v).slice(0, 80))}
+          error={errors.affiliationDetail}
+        />
+      )}
       <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={account.email} onChange={set('email')} onBlur={leave('email')} error={errors.email} />
       <PasswordInput label="Password" autoComplete="new-password" placeholder="At least 8 characters" value={account.password} onChange={set('password')} error={errors.password} />
       <div className="flex flex-col gap-1">
