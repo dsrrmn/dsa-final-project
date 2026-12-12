@@ -39,15 +39,15 @@ export function ItemsToolbar({ onAdd, onArchive, searchQuery, onSearch, sortMode
       />
       <div className="flex items-center gap-1.5">
         <SortMenu value={sortMode} onChange={onSortChange} />
-        <ToolbarButton label="Archive" icon={archiveIcon} iconClass="size-6" onClick={onArchive} />
+        <ToolbarButton label="Archive" icon={archiveIcon} iconClass="size-icon-lg" onClick={onArchive} />
         <ToolbarButton
           label={exporting ? 'Exporting...' : 'Export Excel'}
           icon={exportIcon}
-          iconClass="h-6.25 w-7.25"
+          iconClass="size-icon-lg"
           onClick={exportExcel}
           className="pl-3"
         />
-        <ToolbarButton label="Add" icon={addIcon} iconClass="h-5.5 w-4.75" onClick={onAdd} />
+        <ToolbarButton label="Add" icon={addIcon} iconClass="size-icon-md" onClick={onAdd} />
       </div>
     </div>
   );
@@ -84,7 +84,7 @@ function SortMenu({ value, onChange }: { value: ItemSortMode; onChange: (mode: I
         onClick={() => setOpen((prev) => !prev)}
         className="btn-filter cursor-pointer bg-navy text-white hover:brightness-125"
       >
-        <img src={filterIcon} alt="" className="h-5 w-6.25" />
+        <img src={filterIcon} alt="" className="size-icon-lg object-contain" />
         Sort: {current.label}
       </button>
       {open && (

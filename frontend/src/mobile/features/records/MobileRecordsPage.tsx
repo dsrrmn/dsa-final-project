@@ -35,7 +35,7 @@ export function MobileRecordsPage() {
       <section aria-label="Historical disaster records" className="flex flex-1 flex-col rounded-sheet bg-card px-4 pt-6 pb-6 shadow-raised">
         <div className="flex gap-2.5">
           <label className="flex h-mobile-records-search min-w-0 flex-1 items-center gap-2.5 rounded-mobile-record bg-surface px-3 shadow-inset">
-            <img src={searchIcon} alt="" className="size-4.5" />
+            <img src={searchIcon} alt="" className="size-mobile-icon-md" />
             <input
               type="search"
               value={query}
@@ -54,7 +54,7 @@ export function MobileRecordsPage() {
               className="m-btn-compact w-mobile-year-filter shrink-0 cursor-pointer justify-between border border-outline bg-card pr-2 text-filter-ink shadow-chip"
             >
               {selectedYear ?? 'All years'}
-              <img src={arrowDownIcon} alt="" className="size-4" />
+              <img src={arrowDownIcon} alt="" className="size-mobile-icon-sm" />
             </button>
             {yearOpen && (
               <div role="listbox" aria-label="Filter by year" className="absolute top-full right-0 z-50 mt-1 max-h-48 w-28 overflow-y-auto rounded-card border border-outline bg-card py-1 shadow-raised">
