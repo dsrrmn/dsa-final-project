@@ -12,8 +12,8 @@ import { SORT_OPTIONS, type ItemSortMode } from './sortOptions';
 export type { ItemSortMode };
 
 interface ItemsToolbarProps {
-  /** Opens the Add new item popup. */
-  onAdd: () => void;
+  /** Opens the Add new item popup. Left out in the Mayor view, which hides Add. */
+  onAdd?: () => void;
   /** Opens the Item Archive popup. */
   onArchive: () => void;
   /** Current search text (kept here so "Clear search" can empty the box). */
@@ -47,7 +47,7 @@ export function ItemsToolbar({ onAdd, onArchive, searchQuery, onSearch, sortMode
           onClick={exportExcel}
           className="pl-3"
         />
-        <ToolbarButton label="Add" icon={addIcon} iconClass="size-icon-md" onClick={onAdd} />
+        {onAdd && <ToolbarButton label="Add" icon={addIcon} iconClass="size-icon-md" onClick={onAdd} className="text-body" />}
       </div>
     </div>
   );
@@ -82,7 +82,7 @@ function SortMenu({ value, onChange }: { value: ItemSortMode; onChange: (mode: I
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="btn-filter cursor-pointer bg-navy text-white hover:brightness-125"
+        className="flex h-11.25 cursor-pointer items-center gap-2.5 rounded-full bg-navy pr-4 pl-4 text-body whitespace-nowrap text-white hover:brightness-125"
       >
         <img src={filterIcon} alt="" className="size-icon-lg object-contain" />
         Sort: {current.label}

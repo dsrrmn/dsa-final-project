@@ -3,14 +3,14 @@ import archiveIcon from '../../../../assets/admin/inventory/archive-navy.svg';
 
 interface ReadyBundlesHeroProps {
   total: number;
-  /** Opens the Add bundle popup. */
-  onAdd: () => void;
+  /** Opens the Add bundle popup. Left out in the Mayor view, which hides Add. */
+  onAdd?: () => void;
   /** Opens the Bundle Archive popup. */
   onArchive: () => void;
 }
 
 const ACTION =
-  'btn-compact cursor-pointer bg-white px-4 text-navy hover:brightness-95';
+  'flex h-10.5 cursor-pointer items-center gap-3 rounded-card bg-white px-4.5 type-button text-navy hover:brightness-95';
 
 /** Navy summary card at the top of the Bundles tab (Figma 2370:6465): ready-bundle total, Archive and Add. */
 export function ReadyBundlesHero({ total, onAdd, onArchive }: ReadyBundlesHeroProps) {
@@ -25,10 +25,12 @@ export function ReadyBundlesHero({ total, onAdd, onArchive }: ReadyBundlesHeroPr
           <img src={archiveIcon} alt="" className="size-6" />
           Archive
         </button>
-        <button type="button" onClick={onAdd} className={ACTION}>
-          <img src={addIcon} alt="" className="h-4.5 w-4.25" />
-          Add
-        </button>
+        {onAdd && (
+          <button type="button" onClick={onAdd} className={`${ACTION} w-30.25 gap-4.5`}>
+            <img src={addIcon} alt="" className="h-4.5 w-4.25" />
+            Add
+          </button>
+        )}
       </div>
     </section>
   );

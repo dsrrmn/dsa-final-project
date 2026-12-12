@@ -14,7 +14,6 @@ import {
 } from '../../../services/inventoryApi';
 import { CategoryChips } from '../../admin/inventory/components/CategoryChips';
 import { ItemArchiveModal } from '../../admin/inventory/components/ItemArchiveModal';
-import { ItemFormModal, type EditableItem } from '../../admin/inventory/components/ItemFormModal';
 import { ItemRow } from '../../admin/inventory/components/ItemRow';
 import { ItemsHeader } from '../../admin/inventory/components/ItemsHeader';
 import { ItemsTableHeader } from '../../admin/inventory/components/ItemsTableHeader';
@@ -28,7 +27,7 @@ function readCategory(value: string | null): ItemGroupFilter {
 
 /**
  * Inventory - Items tab (Figma 2370:6267): live items from Spring Boot, Trie prefix search, category chips,
- * Excel export, the Add new item / Edit Item popups and the Item Archive.
+ * Excel export and the Item Archive. Read-only for the Mayor: no Add or Edit Details.
  */
 export function MayorInventoryItemsPage() {
   const [params] = useSearchParams();
@@ -37,7 +36,6 @@ export function MayorInventoryItemsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   // The Mayor opens Items on the lowest stock first (Dec 12 testing).
   const [sortMode, setSortMode] = useState<ItemSortMode>('qty-asc');
-  const [form, setForm] = useState<'add' | EditableItem | null>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -87,7 +85,6 @@ export function MayorInventoryItemsPage() {
       <div className="flex flex-col page-canvas">
         <div>
           <ItemsToolbar
-            onAdd={() => setForm('add')}
             onArchive={() => setArchiveOpen(true)}
             searchQuery={searchQuery}
             onSearch={setSearchQuery}
@@ -110,7 +107,7 @@ export function MayorInventoryItemsPage() {
         </div>
         {visibleItems.length === 0 ? (
           <p className="mt-6 text-subtitle font-medium text-legend-ink/60">
-            No items found. Click &ldquo;+ Add&rdquo; to register relief supplies.
+            No items found.
           </p>
         ) : (
           <ul className="flex flex-col gap-5.75">
@@ -123,13 +120,6 @@ export function MayorInventoryItemsPage() {
         )}
         {archiveOpen && (
           <ItemArchiveModal onClose={() => setArchiveOpen(false)} onRecovered={() => void loadItems(searchQuery)} />
-        )}
-        {form && (
-          <ItemFormModal
-            item={form === 'add' ? undefined : form}
-            onClose={() => setForm(null)}
-            onSaved={() => void loadItems(searchQuery)}
-          />
         )}
       </div>
     </>
