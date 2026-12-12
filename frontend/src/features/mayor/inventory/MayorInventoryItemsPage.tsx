@@ -35,7 +35,8 @@ export function MayorInventoryItemsPage() {
   const category = readCategory(params.get('category'));
   const [items, setItems] = useState<LoadedUiItem[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortMode, setSortMode] = useState<ItemSortMode>('default');
+  // The Mayor opens Items on the lowest stock first (Dec 12 testing).
+  const [sortMode, setSortMode] = useState<ItemSortMode>('qty-asc');
   const [form, setForm] = useState<'add' | EditableItem | null>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -115,7 +116,7 @@ export function MayorInventoryItemsPage() {
           <ul className="flex flex-col gap-5.75">
             {visibleItems.map((item) => (
               <li key={item.id}>
-                <ItemRow item={item} onEdit={() => setForm(item)} />
+                <ItemRow item={item} />
               </li>
             ))}
           </ul>

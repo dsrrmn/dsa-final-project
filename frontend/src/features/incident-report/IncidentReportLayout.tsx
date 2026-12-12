@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { Outlet, useLocation } from 'react-router';
 import { PageHeader } from '../../components/PageHeader';
 import { getIncidentSummary, subscribeToIncidentChanges } from '../../services/api';
-import { getReporterAccountPrefill } from '../auth/accountSession';
+import { getAccountAffiliation, getReporterAccountPrefill } from '../auth/accountSession';
 import type { IncidentFormState } from './types';
 
 function currentDateString(): string {
@@ -29,7 +29,7 @@ function createInitialFormState(): IncidentFormState {
     lastName: prefill?.lastName ?? '',
     suffix: 'None',
     reporterName: prefill?.reporterName ?? '',
-    reporterAffiliation: '',
+    reporterAffiliation: getAccountAffiliation() ?? '',
     reporterContact: prefill?.reporterContact ?? '',
     keepConfidential: false,
     category: null,

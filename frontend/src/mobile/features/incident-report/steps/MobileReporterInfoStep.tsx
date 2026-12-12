@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AFFILIATION_OPTIONS, SUFFIX_OPTIONS } from '../../../../data/incidentTriage';
-import { getReporterAccountPrefill } from '../../../../features/auth/accountSession';
+import { getAccountAffiliation, getReporterAccountPrefill } from '../../../../features/auth/accountSession';
 import { useIncidentReportForm } from '../../../../features/incident-report/IncidentReportLayout';
 import { reportStepPath } from '../../../../features/incident-report/steps';
 import { formatMobileNumber, fullReporterName } from '../../../../features/incident-report/reportFormat';
@@ -18,6 +18,14 @@ export function MobileReporterInfoStep() {
   const { form, updateForm } = useIncidentReportForm();
   const [error, setError] = useState<string | null>(null);
   const prefilledOnMount = useRef(false);
+  /** Signed-in reporters get their Affiliation / Role from their account, and cannot change it. */
+  const [accountAffiliation] = useState(getAccountAffiliation);
+
+  useEffect(() => {
+    if (accountAffiliation && form.reporterAffiliation !== accountAffiliation) {
+      updateForm({ reporterAffiliation: accountAffiliation });
+    }
+  }, [accountAffiliation, form.reporterAffiliation, updateForm]);
 
   useEffect(() => {
     if (prefilledOnMount.current) return;
@@ -108,6 +116,7 @@ export function MobileReporterInfoStep() {
             options={toOptions(AFFILIATION_OPTIONS)}
             placeholder="Choose your Affiliation"
             onChange={(reporterAffiliation) => update({ reporterAffiliation })}
+            disabled={accountAffiliation !== null}
           />
         </MobileFormField>
         <MobileFormField label="Mobile Number" htmlFor="mobile-report-mobile" required>

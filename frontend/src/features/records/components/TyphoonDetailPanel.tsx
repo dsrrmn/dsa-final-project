@@ -33,14 +33,14 @@ export function TyphoonDetailPanel({ record }: TyphoonDetailPanelProps) {
         </div>
       )}
       <div className="mt-4.75 flex w-full justify-center gap-4.5 px-5">
-        <RecordMeta icon={calendarIcon} iconClass="h-5.75 w-6.25">
+        <RecordMeta icon={calendarIcon} iconClass="size-icon-lg">
           {record.date}
         </RecordMeta>
-        <RecordMeta icon={locationIcon} iconClass="size-5.75">
+        <RecordMeta icon={locationIcon} iconClass="size-icon-lg">
           {record.affectedAreas}
         </RecordMeta>
         {record.hazards && (
-          <RecordMeta icon={hazardIcon} iconClass="size-5.75">
+          <RecordMeta icon={hazardIcon} iconClass="size-icon-lg">
             {record.hazards}
           </RecordMeta>
         )}
@@ -48,7 +48,7 @@ export function TyphoonDetailPanel({ record }: TyphoonDetailPanelProps) {
       <hr className="mt-2.75 w-full border-divider" />
       <img
         src={record.image}
-        alt={`Satellite image of ${record.name}`}
+        alt={`${record.disasterType === 'earthquake' ? 'Shaking intensity map' : 'Satellite image'} of ${record.name}`}
         className="mt-7.25 h-81.25 w-records-photo rounded-feature object-cover"
       />
       {record.description && (
@@ -62,7 +62,7 @@ export function TyphoonDetailPanel({ record }: TyphoonDetailPanelProps) {
         onClick={handleViewAreas}
         className="mt-auto flex h-10.75 w-62.75 cursor-pointer items-center justify-center gap-1 rounded-tab bg-primary text-body font-bold text-white shadow-raised hover:brightness-110"
       >
-        <img src={locationWhiteIcon} alt="" className="h-7 w-7.25" />
+        <img src={locationWhiteIcon} alt="" className="size-icon-xl object-contain" />
         View affected areas
       </button>
     </section>

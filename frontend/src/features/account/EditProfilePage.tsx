@@ -200,7 +200,8 @@ function EditProfileForm({ saved }: { saved: Profile }) {
         </div>
         <div className="flex gap-form-col">
           <DateInput label="Birthday (MM/DD/YYYY)" value={profile.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
-          <SelectInput label="Sex" placeholder="Select" options={SEXES} value={profile.sex} onChange={set('sex')} error={errors.sex} className="flex-1" />
+          {/* Sex cannot change once it is on the account; an account saved without one picks it once. */}
+          <SelectInput label="Sex" placeholder="Select" options={SEXES} value={profile.sex} onChange={set('sex')} error={errors.sex} disabled={Boolean(saved.sex)} className="flex-1" />
         </div>
         <PhoneInput label="Contact number" value={profile.contact} onChange={set('contact')} onBlur={leave('contact')} error={errors.contact} />
         <div className="flex gap-form-col">

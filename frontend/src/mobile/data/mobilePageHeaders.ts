@@ -39,7 +39,7 @@ const HEADERS: readonly HeaderEntry[] = [
     match: ['/dashboard'],
     views: ['mayor'],
     title: "MAYOR'S COMMAND CENTER",
-    description: 'Relief inventory, dispatch and distribution for Barangay 1, Bacacay.',
+    description: 'Relief inventory, dispatch and distribution for Barangay 1 (Poblacion), Bacacay, Albay.',
   },
   {
     match: ['/dashboard/*', '/dashboard'],

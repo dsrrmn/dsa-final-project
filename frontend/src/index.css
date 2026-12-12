@@ -504,6 +504,13 @@
   --spacing-row-gap: 10px;
   --spacing-cell-x: 16px;
   --spacing-cell-y: 12px;
+  /* Icons: one size per step of the spacing scale (size-icon-sm, size-icon-md, ...), so an icon
+     matches the control or row padding it sits in instead of a one-off width and height. */
+  --spacing-icon-xs: 12px;
+  --spacing-icon-sm: 16px;
+  --spacing-icon-md: 20px;
+  --spacing-icon-lg: 24px;
+  --spacing-icon-xl: 28px;
 
   /* ------------------------------------------------------------------
    * Standard typography scale (standardd.md): Inter for headings, display
@@ -778,6 +785,11 @@
   --spacing-mobile-nav-row: 52px;
   --spacing-mobile-nav-sub: 44px;
   --spacing-mobile-nav-icon: 26px;
+  /* Mobile icons (size-mobile-icon-*), the mobile steps of the icon scale above. */
+  --spacing-mobile-icon-xs: 12px;
+  --spacing-mobile-icon-sm: 16px;
+  --spacing-mobile-icon-md: 20px;
+  --spacing-mobile-icon-lg: 24px;
   --spacing-mobile-nav-x: 27px;
   --spacing-mobile-nav-sub-x: 85px;
   --spacing-mobile-nav-top: 100px;

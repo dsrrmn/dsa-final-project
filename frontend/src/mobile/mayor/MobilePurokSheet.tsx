@@ -127,7 +127,7 @@ export function MobilePurokSheet({ center, inTransit, onClose }: MobilePurokShee
               </p>
             </div>
             <button type="button" onClick={close} aria-label="Close" className="m-btn-icon shrink-0 cursor-pointer bg-mayor-close">
-              <img src={closeIcon} alt="" className="size-3.5" />
+              <img src={closeIcon} alt="" className="size-mobile-icon-sm" />
             </button>
           </header>
 

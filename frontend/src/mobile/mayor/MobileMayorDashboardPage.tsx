@@ -8,6 +8,7 @@ import { formatNumber } from '../../features/mayor/format';
 import { useMayorDashboard } from '../../features/mayor/useMayorDashboard';
 import { MobilePurokSheet } from './MobilePurokSheet';
 import { MobileReliefReceivedCard } from './MobileReliefReceivedCard';
+import { MobileReliefRecipientsCard } from './MobileReliefRecipientsCard';
 import { MobileShortfallsCard } from './MobileShortfallsCard';
 
 /**
@@ -58,6 +59,8 @@ export function MobileMayorDashboardPage() {
         <MobileShortfallsCard rows={data.shortfalls} totalEvacuees={evacuees} />
 
         <MobileReliefReceivedCard centers={centers} onOpenCenter={setOpenCenter} />
+
+        <MobileReliefRecipientsCard />
       </div>
 
       {openCenter && (

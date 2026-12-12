@@ -5,7 +5,7 @@ import { ITEMS_GRID, ITEMS_GRID_READ_ONLY } from './itemsGrid';
 
 interface ItemRowProps {
   item: InventoryItem & { groupLabel: string; addedAt: string; containers?: string };
-  /** Opens the Edit Item popup for this row. */
+  /** Opens the Edit Item popup for this row. Left out in the Mayor's read-only view, which hides Edit Details. */
   onEdit?: () => void;
 }
 
@@ -38,16 +38,18 @@ export function ItemRow({ item, onEdit }: ItemRowProps) {
         <span className="type-kpi-label font-semibold text-black/70">EXPIRATION DATE</span>
         <span className="type-row-title font-semibold text-black/78 tabular-nums">{item.expiration}</span>
       </div>
-      <button
-        type="button"
-        onClick={onEdit}
-        className="flex cursor-pointer items-center gap-1.5 justify-self-end type-button font-bold text-primary hover:underline"
-      >
-        Edit Details
-        <span aria-hidden className="text-page-title leading-none font-normal">
-          &gt;
-        </span>
-      </button>
+      {onEdit && (
+        <button
+          type="button"
+          onClick={onEdit}
+          className="flex cursor-pointer items-center gap-1.5 justify-self-end type-button font-bold text-primary hover:underline"
+        >
+          Edit Details
+          <span aria-hidden className="text-page-title leading-none font-normal">
+            &gt;
+          </span>
+        </button>
+      )}
     </article>
   );
 }

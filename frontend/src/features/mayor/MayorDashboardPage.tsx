@@ -9,6 +9,7 @@ import { EVACUATION_CENTERS, type EvacuationCenterRelief } from '../../data/mayo
 import { OverviewStatCard } from '../admin/inventory/components/OverviewStatCard';
 import { EvacuationCenterModal } from './components/MayorPopups';
 import { ReliefReceivedCard } from './components/ReliefReceivedCard';
+import { ReliefRecipientsCard } from './components/ReliefRecipientsCard';
 import { ShortfallsCard } from './components/ShortfallsCard';
 import { useMayorDashboard } from './useMayorDashboard';
 
@@ -70,7 +71,7 @@ export function MayorDashboardPage() {
     <div className="flex min-h-full flex-col bg-white">
       <PageHeader
         title="MAYOR'S COMMAND CENTER"
-        subtitle="Relief inventory, dispatch and distribution for Barangay 1, Bacacay."
+        subtitle="Relief inventory, dispatch and distribution for Barangay 1 (Poblacion), Bacacay, Albay."
       />
 
       <div className="flex flex-col gap-section page-canvas">
@@ -90,6 +91,8 @@ export function MayorDashboardPage() {
         <ShortfallsCard rows={data.shortfalls} totalEvacuees={evacuees} />
 
         <ReliefReceivedCard centers={centers} onOpenCenter={setOpenCenter} />
+
+        <ReliefRecipientsCard />
       </div>
 
       {openCenter && (

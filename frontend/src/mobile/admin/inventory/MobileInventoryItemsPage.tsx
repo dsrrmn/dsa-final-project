@@ -51,7 +51,7 @@ export function MobileInventoryItemsPage({ readOnly = false, itemsPath = ADMIN_R
   const category = readCategory(params.get('category'));
   const [items, setItems] = useState<EditableItem[]>([]);
   const [query, setQuery] = useState('');
-  const [sortMode, setSortMode] = useState<ItemSortMode>('default');
+  const [sortMode, setSortMode] = useState<ItemSortMode>(readOnly ? 'qty-asc' : 'default');
   const [form, setForm] = useState<'add' | EditableItem | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

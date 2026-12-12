@@ -165,3 +165,26 @@ export function getReporterAccountPrefill(): {
     reporterContact: profile.contact,
   };
 }
+
+const ROLE_AFFILIATION: Record<string, string> = {
+  CITIZEN: 'Barangay Resident',
+  ADMIN: 'Barangay Official',
+  MAYOR: 'Barangay Official',
+};
+
+/**
+ * The signed-in account's Affiliation / Role for Incident Report Step 01, from the session's role.
+ * Null for guests, who still pick one themselves.
+ */
+export function getAccountAffiliation(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem('sinag.session') ?? window.sessionStorage.getItem('sinag.session');
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { user?: unknown; role?: string } | null;
+    if (!parsed?.user) return null;
+    return ROLE_AFFILIATION[parsed.role ?? 'CITIZEN'] ?? 'Barangay Resident';
+  } catch {
+    return null;
+  }
+}

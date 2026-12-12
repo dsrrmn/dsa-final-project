@@ -36,7 +36,7 @@ export function YearFilter({ years, selectedYear, onChange }: YearFilterProps) {
         className="btn-filter w-records-filter cursor-pointer border border-outline bg-card text-filter-ink shadow-chip hover:bg-white"
       >
         {selectedYear ?? 'All years'}
-        <img src={arrowDownIcon} alt="" className="size-4.75" />
+        <img src={arrowDownIcon} alt="" className="size-icon-md" />
       </button>
       {open && (
         <div

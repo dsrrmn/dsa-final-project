@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AFFILIATION_OPTIONS, SUFFIX_OPTIONS } from '../../../data/incidentTriage';
 import { useWithBase } from '../../../lib/routeBase';
-import { getReporterAccountPrefill } from '../../auth/accountSession';
+import { getAccountAffiliation, getReporterAccountPrefill } from '../../auth/accountSession';
 import { useIncidentReportForm } from '../IncidentReportLayout';
 import { ReportField } from '../components/ReportField';
 import { ReportInput } from '../components/ReportInput';
@@ -22,6 +22,14 @@ export function ReporterInfoStep() {
   const { form, updateForm } = useIncidentReportForm();
   const [error, setError] = useState<string | null>(null);
   const prefilledOnMount = useRef(false);
+  /** Signed-in reporters get their Affiliation / Role from their account, and cannot change it. */
+  const [accountAffiliation] = useState(getAccountAffiliation);
+
+  useEffect(() => {
+    if (accountAffiliation && form.reporterAffiliation !== accountAffiliation) {
+      updateForm({ reporterAffiliation: accountAffiliation });
+    }
+  }, [accountAffiliation, form.reporterAffiliation, updateForm]);
 
   useEffect(() => {
     if (prefilledOnMount.current) return;
@@ -114,6 +122,7 @@ export function ReporterInfoStep() {
             options={toOptions(AFFILIATION_OPTIONS)}
             placeholder="Choose your Affiliation"
             onChange={(reporterAffiliation) => update({ reporterAffiliation })}
+            disabled={accountAffiliation !== null}
           />
         </ReportField>
         <ReportField label="Mobile Number" htmlFor="report-mobile" required>

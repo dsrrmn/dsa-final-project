@@ -171,10 +171,12 @@ interface SelectInputProps {
   placeholder?: string;
   error?: string;
   className?: string;
+  /** Shows the value but cannot be changed (Edit Profile's Sex once it is on file). */
+  disabled?: boolean;
 }
 
 /** Dropdown field with the Figma chevron. */
-export function SelectInput({ label, value, onChange, options, placeholder, error, className }: SelectInputProps) {
+export function SelectInput({ label, value, onChange, options, placeholder, error, className, disabled = false }: SelectInputProps) {
   return (
     <Field label={label} error={error} className={className}>
       {(id) => (
@@ -182,9 +184,10 @@ export function SelectInput({ label, value, onChange, options, placeholder, erro
           <select
             id={id}
             value={value}
+            disabled={disabled}
             aria-invalid={error ? true : undefined}
             onChange={(event) => onChange(event.target.value)}
-            className={`${CONTROL} h-full cursor-pointer appearance-none pr-7 ${value === '' ? 'text-input-placeholder' : ''}`}
+            className={`${CONTROL} h-full cursor-pointer appearance-none pr-7 disabled:cursor-not-allowed disabled:opacity-60 ${value === '' ? 'text-input-placeholder' : ''}`}
           >
             {placeholder !== undefined && (
               <option value="" disabled>
@@ -197,7 +200,7 @@ export function SelectInput({ label, value, onChange, options, placeholder, erro
               </option>
             ))}
           </select>
-          <img src={chevronDownIcon} alt="" className="pointer-events-none absolute right-3.5 size-5" />
+          <img src={chevronDownIcon} alt="" className={`pointer-events-none absolute right-3.5 size-5 ${disabled ? 'opacity-40' : ''}`} />
         </div>
       )}
     </Field>

@@ -1,5 +1,6 @@
 import cycloneImage from '../assets/dashboard/news-cyclone.jpg';
 import mayonImage from '../assets/weather/mayon-photo.jpg';
+import earthquakeImage from '../assets/info-center/facts/earthquake.jpg';
 import type { DisasterType, ImpactLevel, TyphoonRecord } from '../types/dashboard';
 
 export const IMPACT_LABELS: Record<ImpactLevel, string> = {
@@ -214,7 +215,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'earthquake',
     date: 'Jun 5, 2026',
     affectedAreas: 'Bacacay, Albay',
-    image: cycloneImage,
+    image: earthquakeImage,
     hazards: 'Ground shaking, Structural damage',
     description: 'Bombo Radyo reported damage to Bacacay Rural Health Unit and Cagraray District Hospital buildings.',
     sourceLabel: 'Bombo Radyo Legazpi report',
