@@ -2,6 +2,7 @@
 node_modules/
 dist/
 target/
+backend/data/
 *.jar
 .hallmark/
 
@@ -9,30 +10,24 @@ target/
 .env
 .env.*
 !.env.example
+!**/.env.example
 
 # Build Tooling
-.mvn/
+# Keep .mvn/wrapper/maven-wrapper.properties: mvnw / mvnw.cmd can't run without it.
+**/.mvn/*
+!**/.mvn/wrapper/
+**/.mvn/wrapper/*.jar
 
 # IDE & Editor Configurations
+# .vscode/tasks.json is shared: it gives VS Code / Antigravity a one-click "Run app".
 .idea/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 
 # OS Metadata
 .DS_Store
-jdk-*/
-*.tar.gz
-*.zip
-node_modules/
-target/
-.env
-.env.*
 
 # Ignore JDK, archives, build artifacts, and secrets everywhere
 **/jdk-*/
-jdk-*/
 *.tar.gz
 *.zip
-**/node_modules/
-**/target/
-.env
-.env.*

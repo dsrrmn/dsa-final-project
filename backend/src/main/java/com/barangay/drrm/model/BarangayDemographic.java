@@ -33,6 +33,10 @@ public class BarangayDemographic {
     @Column(name = "infants_toddlers", nullable = false)
     private Integer infantsToddlers;
 
+    // The default lets ddl-auto add this column to a table that already has rows.
+    @Column(name = "pregnant_women", nullable = false, columnDefinition = "integer not null default 0")
+    private Integer pregnantWomen = 0;
+
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
@@ -52,9 +56,8 @@ public class BarangayDemographic {
     @PrePersist
     @PreUpdate
     protected void onPersistOrUpdate() {
-        if (this.updatedAt == null) {
-            this.updatedAt = OffsetDateTime.now();
-        }
+        // Always stamp the save time, so an edit moves "as of" forward.
+        this.updatedAt = OffsetDateTime.now();
     }
 
     public Long getId() {
@@ -103,6 +106,14 @@ public class BarangayDemographic {
 
     public void setInfantsToddlers(Integer infantsToddlers) {
         this.infantsToddlers = infantsToddlers;
+    }
+
+    public Integer getPregnantWomen() {
+        return pregnantWomen;
+    }
+
+    public void setPregnantWomen(Integer pregnantWomen) {
+        this.pregnantWomen = pregnantWomen;
     }
 
     public OffsetDateTime getUpdatedAt() {

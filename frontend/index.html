@@ -2,17 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Data Structures &amp; Algorithm</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+    <script>
+      // Tablets (touch screens at least 768px on the short side, e.g. iPads) get the desktop design
+      // at its 1440px width and let the browser shrink the page itself. Safari mis-sizes text and
+      // images under the CSS zoom the desktop layout otherwise uses. Phones keep device-width.
+      if (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= 768) {
+        document.querySelector('meta[name=viewport]').content = 'width=1440';
+      }
+    </script>
+    <title>SINAG · Barangay DRRM</title>
+    <meta
+      name="description"
+      content="Disaster risk reduction and management for Barangay 1 (Poblacion), Bacacay, Albay: weather, evacuation plans, hotlines, incident reports and relief distribution."
     />
+    <meta name="theme-color" content="#0b2a4a" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SINAG" />
+    <meta property="og:title" content="SINAG · Barangay DRRM" />
+    <meta
+      property="og:description"
+      content="Weather, evacuation plans, hotlines, incident reports and relief distribution for Barangay 1, Bacacay, Albay."
+    />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
+    <noscript>SINAG needs JavaScript to run.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
