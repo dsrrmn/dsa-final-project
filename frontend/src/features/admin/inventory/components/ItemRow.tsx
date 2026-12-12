@@ -6,7 +6,7 @@ import { ITEMS_GRID, ITEMS_GRID_READ_ONLY } from './itemsGrid';
 interface ItemRowProps {
   item: InventoryItem & { groupLabel: string; addedAt: string; containers?: string };
   /** Opens the Edit Item popup for this row. */
-  onEdit: () => void;
+  onEdit?: () => void;
 }
 
 /**
