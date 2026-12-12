@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import heroPhoto from '../../../assets/auth/hero.png';
 import logo from '../../../assets/auth/logo.png';
-import { AuthTabs } from '../../../features/auth/components/AuthChrome';
+import { AUTH_DESCRIPTION, AuthTabs } from '../../../features/auth/components/AuthChrome';
 import { RegisterForm } from '../../../features/auth/RegisterForm';
 import { SignInForm } from '../../../features/auth/SignInForm';
 import { ROUTES } from '../../../routes';
@@ -39,12 +39,11 @@ export function MobileAuthPage({ mode }: { mode: 'sign-in' | 'register' }) {
         </Link>
         <Link to={ROUTES.dashboard} className="flex items-center gap-2 text-white" aria-label="SINAG home">
           <img src={logo} alt="" className="size-10 object-contain" />
-          <span className="flex flex-col font-heading">
-            <span className="text-2xl leading-none font-bold">SINAG</span>
-            <span className="type-eyebrow opacity-75">DRRM</span>
-          </span>
+          <span className="font-heading text-2xl leading-none font-bold">SINAG</span>
         </Link>
       </div>
+      {/* Replaces the old "DRRM" line under SINAG: what the portal is and whose it is. */}
+      <p className="px-4 pb-4 type-caption text-white/85">{AUTH_DESCRIPTION}</p>
       <div className="px-4 pb-8">
         <div className="flex flex-col gap-form-row rounded-2xl bg-white p-5 shadow-raised">
           <AuthTabs />
