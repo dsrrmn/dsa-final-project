@@ -42,6 +42,7 @@ interface Account {
   firstName: string;
   middleName: string;
   lastName: string;
+  affiliation: string;
   email: string;
   password: string;
   birthday: string;
@@ -65,6 +66,7 @@ const EMPTY_ACCOUNT: Account = {
   firstName: '',
   middleName: '',
   lastName: '',
+  affiliation: '',
   email: '',
   password: '',
   birthday: '',
