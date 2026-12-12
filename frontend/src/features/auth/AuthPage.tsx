@@ -12,6 +12,10 @@ import { SignInForm } from './SignInForm';
  */
 export function AuthPage({ mode }: { mode: 'sign-in' | 'register' }) {
   const scale = useFitScale();
+  // The hero takes 60% and the form panel 40%. The form grows with the panel so it fills it
+  // on wide screens: about 70% of the panel's width, never smaller than the Figma size.
+  const panelWidth = (0.4 * window.innerWidth) / scale;
+  const formZoom = Math.min(1.4, Math.max(1, (panelWidth * 0.7) / 440));
   const panel = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const registered = (location.state as { registered?: string } | null)?.registered;
@@ -28,9 +32,12 @@ export function AuthPage({ mode }: { mode: 'sign-in' | 'register' }) {
         style={{ zoom: scale, width: `calc(100dvw / ${scale})`, height: `calc(100dvh / ${scale})` }}
       >
         <AuthHero about={mode === 'register'} />
-        <div ref={panel} className="h-full w-145 shrink-0 overflow-y-auto bg-white">
+        <div ref={panel} className="h-full w-[40%] shrink-0 overflow-y-auto bg-white">
           <div className="flex min-h-full flex-col items-center justify-center p-auth">
-            <div className={`flex w-full flex-col gap-form-row ${mode === 'sign-in' ? 'max-w-auth-login' : 'max-w-auth-signup'}`}>
+            <div
+              className={`flex w-full flex-col gap-form-row ${mode === 'sign-in' ? 'max-w-auth-login' : 'max-w-auth-signup'}`}
+              style={{ zoom: formZoom }}
+            >
               <AuthTabs />
               {mode === 'sign-in' ? (
                 <SignInForm
