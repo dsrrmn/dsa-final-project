@@ -212,6 +212,9 @@ interface MobileTicketCardProps {
 /** Ticket summary on mobile Track Status with timeline, follow-up, evidence, or admin View Report action. */
 export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCardProps) {
   const longPlace = ticket.location.length > LONG_PLACE;
+  // "Utility • Burst Water Main / Major Pipe Leak": the chip keeps the category, the specific incident goes under the row.
+  const [mainCategory, ...rest] = ticket.category.split(' • ');
+  const subCategory = rest.join(' • ');
   return (
     <article
       aria-labelledby={`mobile-ticket-${ticket.id}`}
@@ -224,17 +227,18 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
         {ticket.location}
       </p>
       {ticket.weatherSummary && (
-        <p className="mt-1 ml-1.5 w-fit rounded-pill bg-surface px-2.5 py-0.5 text-2xs font-semibold text-primary">
+        <p className="mt-1 ml-1.5 w-fit max-w-[calc(100%-6px)] rounded-search bg-surface px-2.5 py-0.5 text-2xs font-semibold break-words text-primary">
           Weather Linked: {ticket.weatherSummary}
         </p>
       )}
       {/* Priority, category and status share one line; on narrow phones the category and status shrink. */}
       <div className="mt-2.5 flex items-center gap-1.5 pl-1.5">
         <MobileTicketPriority priority={ticket.priority} />
-        <MobileTicketCategory label={ticket.category} width="min-w-0 max-w-mobile-ticket-chip flex-[87_1_0]" />
+        <MobileTicketCategory label={mainCategory} width="min-w-0 max-w-mobile-ticket-chip flex-[87_1_0]" />
         <span aria-hidden className="flex-1" />
         <MobileTicketStatus status={ticket.status} width="min-w-0 max-w-mobile-ticket-status flex-[118_1_0]" />
       </div>
+      {subCategory && <p className="mt-2 pl-1.5 text-xs font-semibold break-words text-primary">{subCategory}</p>}
       <hr className="mt-2.5 border-ticket-rule" />
       <p className="mt-3.5 px-0.5 text-sm tracking-tight text-ticket-ink">{ticket.summary}</p>
       <hr className="mt-3 border-ticket-rule" />
