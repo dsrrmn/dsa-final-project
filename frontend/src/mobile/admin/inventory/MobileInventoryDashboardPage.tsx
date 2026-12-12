@@ -28,8 +28,8 @@ const MOBILE_NOTE: Record<OverviewStat['key'], string> = {
   'stock-units': 'text-inv-link',
 };
 
-/** Inventory - Dashboard on mobile, wired to Spring Boot API. */
-export function MobileInventoryDashboardPage() {
+/** Inventory - Dashboard on mobile, wired to Spring Boot API. The Mayor view greets the Mayor. */
+export function MobileInventoryDashboardPage({ greetName = 'Admin' }: { greetName?: string }) {
   const [stats, setStats] = useState<OverviewStat[]>([
     {
       key: 'total',
@@ -113,7 +113,7 @@ export function MobileInventoryDashboardPage() {
 
   return (
     <>
-      <MobileScreenHeading eyebrow="OVERVIEW" title="Good day, Admin!" subtitle="Status of relief supplies" />
+      <MobileScreenHeading eyebrow="OVERVIEW" title={`Good day, ${greetName}!`} subtitle="Status of relief supplies" />
       {error && (
         <div className="rounded-[12px] border border-red-300 bg-red-50 px-3 py-2 text-inv-xs font-medium text-red-700">
           Could not load the latest numbers: {error}

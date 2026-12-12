@@ -5,7 +5,8 @@ import { MobileInvBadge } from './MobileInvBadge';
 interface MobileItemCardProps {
   /** groupLabel: the main category (Food, Equipment, ...) from the backend item. */
   item: InventoryItem & { groupLabel: string };
-  onEdit: () => void;
+  /** Left out in the Mayor view, which has no Edit Details. */
+  onEdit?: () => void;
 }
 
 /** One item on the mobile Items tab (Figma "Canned Goods" card, 1733:18187). Edit Details opens Edit item. */
@@ -35,6 +36,7 @@ export function MobileItemCard({ item, onEdit }: MobileItemCardProps) {
       <hr className="border-mobile-tab-border" />
       <div className="flex min-h-10 items-center gap-1.5">
         <p className="flex-1 text-inv-xs font-semibold text-mobile-tab-text">{category}</p>
+        {onEdit && (
         <button
           type="button"
           onClick={onEdit}
@@ -43,6 +45,7 @@ export function MobileItemCard({ item, onEdit }: MobileItemCardProps) {
           Edit Details
           <img src={chevronIcon} alt="" className="size-3.25 -rotate-90" />
         </button>
+        )}
       </div>
     </article>
   );
