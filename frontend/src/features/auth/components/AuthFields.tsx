@@ -472,7 +472,7 @@ export function PrimaryButton({ children }: { children: ReactNode }) {
   return (
     <button
       type="submit"
-      className="flex h-control w-full cursor-pointer items-center justify-center rounded-lg bg-navy type-button text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+      className="flex h-control w-full cursor-pointer items-center justify-center rounded-lg bg-navy type-button text-white max-md:m-btn max-md:h-auto transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
     >
       {children}
     </button>
