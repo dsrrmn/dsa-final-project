@@ -159,7 +159,7 @@ export function MobileAdminIncidentReportPage() {
 
   return (
     <section aria-labelledby="mobile-admin-tickets-title" className="flex flex-col px-6 pt-6 pb-8">
-      <h1 id="mobile-admin-tickets-title" className="text-2xl leading-tight font-bold text-navy">
+      <h1 id="mobile-admin-tickets-title" className="text-navy m-type-page-title">
         Active &amp; Recent Incident Tickets
       </h1>
       <p className="mt-0.5 text-sm text-ticket-ink">Live dispatch updates from Barangay Action Center</p>
@@ -180,7 +180,7 @@ export function MobileAdminIncidentReportPage() {
           type="button"
           onClick={() => setFilterOpen(true)}
           aria-haspopup="dialog"
-          className="flex h-9.5 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-card px-3.5 text-sm font-bold text-ink-soft shadow-raised"
+          className="m-chip shrink-0 cursor-pointer bg-card text-ink-soft shadow-raised"
         >
           <img src={filterIcon} alt="" className="h-3.25 w-4" />
           Filter
@@ -214,7 +214,7 @@ export function MobileAdminIncidentReportPage() {
                     <button
                       type="button"
                       onClick={() => open(ticket.id)}
-                      className="flex h-9.5 w-full cursor-pointer items-center justify-center rounded-card border border-chip-border bg-ink text-sm font-bold text-white shadow-raised hover:bg-navy"
+                      className="m-btn w-full cursor-pointer border border-chip-border bg-ink text-white shadow-raised hover:bg-navy"
                     >
                       View Report
                     </button>
