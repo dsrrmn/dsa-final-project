@@ -126,14 +126,14 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
       aria-labelledby={`mobile-ticket-${ticket.id}`}
       className="flex min-h-mobile-ticket flex-col rounded-mobile-report bg-card px-2.5 pt-5 pb-4 shadow-raised"
     >
-      <h2 id={`mobile-ticket-${ticket.id}`} className="pl-1.5 text-mobile-ticket-id font-bold text-ink-soft">
+      <h2 id={`mobile-ticket-${ticket.id}`} className="pl-1.5 text-ink-soft m-type-card-title">
         {ticket.id}
       </h2>
       <p className={`mt-0.5 pl-1.5 font-bold text-navy ${longPlace ? 'text-mobile-ticket-place-long' : 'text-mobile-ticket-place'}`}>
         {ticket.location}
       </p>
       {ticket.weatherSummary && (
-        <p className="mt-1 ml-1.5 w-fit rounded-pill bg-surface px-2.5 py-0.5 text-2xs font-semibold text-primary">
+        <p className="mt-1 ml-1.5 w-fit rounded-pill bg-surface px-2.5 py-0.5 text-primary m-type-pill">
           Weather Linked: {ticket.weatherSummary}
         </p>
       )}
@@ -159,7 +159,7 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="cursor-pointer rounded-pill border border-outline bg-white px-3 py-1 text-xs font-bold text-navy"
+            className="m-btn-compact cursor-pointer border border-outline bg-white text-navy"
           >
             {expanded ? 'Hide Timeline' : `Timeline (${timeline.length})`}
           </button>
@@ -169,7 +169,7 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
               setExpanded(true);
               setFollowUpOpen((prev) => !prev);
             }}
-            className="cursor-pointer rounded-pill bg-primary px-3 py-1 text-xs font-bold text-white"
+            className="m-btn-compact cursor-pointer bg-primary text-white"
           >
             Follow-up
           </button>
@@ -179,7 +179,7 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
               href={buildApiAssetUrl(item.downloadUrl)}
               target="_blank"
               rel="noreferrer"
-              className="rounded-card border border-outline bg-white px-2.5 py-1 text-xs font-semibold text-primary hover:underline"
+              className="m-btn-compact border border-outline bg-white text-primary hover:underline"
             >
               {item.fileName}
             </a>
@@ -206,7 +206,7 @@ export function MobileTicketCard({ ticket, onUpdated, action }: MobileTicketCard
             type="button"
             onClick={() => void handleFollowUpSubmit()}
             disabled={submittingFollowUp || !followUpMessage.trim()}
-            className="cursor-pointer rounded-search bg-navy px-3 text-xs font-bold text-white disabled:opacity-50"
+            className="m-btn-compact cursor-pointer bg-navy text-white disabled:opacity-50"
           >
             {submittingFollowUp ? '...' : 'Send'}
           </button>

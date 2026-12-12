@@ -117,7 +117,7 @@ export function MobileTrackStatusPage() {
               next.delete('category');
               setSearchParams(next, { replace: true });
             }}
-            className="cursor-pointer rounded-pill border border-primary/40 bg-white px-3 py-1 text-xs font-bold text-primary"
+            className="m-btn-compact cursor-pointer border border-primary/40 bg-white text-primary"
           >
             {formatCategoryLabel(categoryFilter)} ×
           </button>

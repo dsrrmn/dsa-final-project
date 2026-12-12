@@ -46,7 +46,7 @@ export function MobileFactsCarousel() {
           <div className="absolute inset-0 bg-linear-to-r from-awareness-from from-23% to-awareness-to opacity-75" />
           <div className="relative flex flex-col items-center pt-3.75">
             <img src={ideaIcon} alt="" className="size-23.5" />
-            <h2 className="-mt-0.5 px-4 text-center font-display text-base leading-8.75 font-bold text-slide-ink">
+            <h2 className="-mt-0.5 px-4 text-center text-slide-ink m-type-card-title">
               {AWARENESS_TITLE}
             </h2>
           </div>

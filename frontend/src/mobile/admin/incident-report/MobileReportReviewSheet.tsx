@@ -39,7 +39,7 @@ function Section({ number, title, aside, children }: { number: number; title: st
   return (
     <section className="flex flex-col rounded-sheet bg-card px-4 pt-4 pb-4 shadow-raised">
       <header className="flex items-start justify-between gap-2">
-        <h3 className="text-xs leading-normal font-extrabold text-review-section uppercase">
+        <h3 className="text-review-section uppercase m-type-section-header">
           {number}. {title}
         </h3>
         {aside}
@@ -113,7 +113,7 @@ export function MobileReportReviewSheet({
           <div className="flex min-h-0 flex-1 flex-col">
             <header className="relative shrink-0 border-b border-black/25 px-4 pt-8 pb-4">
               <p className="text-xs font-black text-review-label">REPORT REVIEW</p>
-              <h2 id={TITLE_ID} className="text-3xl leading-tight font-black text-ink-soft">
+              <h2 id={TITLE_ID} className="text-ink-soft m-type-page-title">
                 {ticket.id}
               </h2>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -125,7 +125,7 @@ export function MobileReportReviewSheet({
                 type="button"
                 onClick={close}
                 aria-label="Close report"
-                className="absolute top-7 right-4 flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-black/5"
+                className="m-btn-icon absolute top-7 right-4 cursor-pointer hover:bg-black/5"
               >
                 <img src={closeIcon} alt="" className="size-3.5" />
               </button>
@@ -136,7 +136,7 @@ export function MobileReportReviewSheet({
                 number={1}
                 title="Reporter Information & Submission Metadata"
                 aside={
-                  <span className="shrink-0 rounded-pill bg-review-meta px-2.5 py-1 text-inv-2xs font-bold text-review-meta-ink">
+                  <span className="shrink-0 rounded-pill bg-review-meta px-2.5 py-1 text-review-meta-ink m-type-pill">
                     Submitted: {detail.submittedAt}
                   </span>
                 }
@@ -149,7 +149,7 @@ export function MobileReportReviewSheet({
                 <hr className="mt-4 border-ticket-rule" />
                 <div className="mt-2.5 flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-review-muted">Public Log Privacy Preference:</p>
-                  <span className="rounded-pill bg-review-meta px-2.5 py-1 text-xs font-bold text-review-pill-ink">{detail.privacy}</span>
+                  <span className="rounded-pill bg-review-meta px-2.5 py-1 text-review-pill-ink m-type-pill">{detail.privacy}</span>
                 </div>
               </Section>
 
@@ -242,7 +242,7 @@ export function MobileReportReviewSheet({
                       <button
                         type="button"
                         onClick={() => setFullEvidenceOpen(true)}
-                        className="absolute right-2.5 bottom-2.5 flex h-8 cursor-pointer items-center gap-1.5 rounded-search border border-inspect-border bg-ink/60 px-3 text-xs font-bold text-white shadow-raised hover:bg-ink/80"
+                        className="m-btn-compact absolute right-2.5 bottom-2.5 cursor-pointer border border-inspect-border bg-ink/60 text-white shadow-raised hover:bg-ink/80"
                       >
                         <img src={magnifierIcon} alt="" className="h-4.5 w-4" />
                         Inspect Full Size
@@ -364,7 +364,7 @@ export function MobileReportReviewSheet({
                   type="button"
                   onClick={close}
                   disabled={saving}
-                  className="h-11 min-w-0 flex-1 basis-0 cursor-pointer rounded-search border border-cancel-border bg-white text-base font-bold text-review-caption hover:bg-notes disabled:opacity-60"
+                  className="m-btn min-w-0 flex-1 basis-0 cursor-pointer border border-cancel-border bg-white text-review-caption hover:bg-notes disabled:opacity-60"
                 >
                   Cancel
                 </button>
@@ -372,7 +372,7 @@ export function MobileReportReviewSheet({
                   type="button"
                   onClick={handleFinish}
                   disabled={saving}
-                  className="h-11 min-w-0 flex-1 basis-0 cursor-pointer rounded-search bg-finish text-base font-bold text-white hover:brightness-125 disabled:opacity-60"
+                  className="m-btn min-w-0 flex-1 basis-0 cursor-pointer bg-finish text-white hover:brightness-125 disabled:opacity-60"
                 >
                   {saving ? 'Saving...' : 'Finish'}
                 </button>
@@ -395,7 +395,7 @@ export function MobileReportReviewSheet({
                     <button
                       type="button"
                       onClick={() => setFullEvidenceOpen(false)}
-                      className="cursor-pointer rounded-pill border border-outline px-3 py-0.5 text-xs font-bold text-navy"
+                      className="m-btn-compact cursor-pointer border border-outline text-navy"
                     >
                       Close
                     </button>

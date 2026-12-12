@@ -32,7 +32,7 @@ export function MobileDetailsStep() {
       onBack={() => void navigate(reportStepPath('3-2'))}
       onContinue={handleContinue}
     >
-      <h2 className="mt-1 px-1 text-mobile-section font-bold text-navy">Incident Details &amp; Hazards</h2>
+      <h2 className="mt-1 px-1 text-navy m-type-card-title">Incident Details &amp; Hazards</h2>
       <p className="px-1 text-xs text-placeholder">Tap tags to quick-add</p>
       <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2.5">
         {HAZARD_TAGS.map((tag) => {

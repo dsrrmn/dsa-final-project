@@ -25,7 +25,7 @@ export function MobileFactsPopup({ facts, onClose }: MobileFactsPopupProps) {
         <div className="mt-5.25 mb-7.75 ml-4 min-h-0 flex-1 overflow-y-auto pr-3.25 text-xl leading-8.75 text-ink">
           {facts.articles.map((article, index) => (
             <section key={article.url} className={index > 0 ? 'mt-8.75' : undefined}>
-              <h3 className="text-2xl leading-8.75 font-bold">{article.title}</h3>
+              <h3 className="m-type-page-title">{article.title}</h3>
               <a href={article.url} target="_blank" rel="noreferrer" className="underline">
                 <BreakableUrl url={article.url} />
               </a>

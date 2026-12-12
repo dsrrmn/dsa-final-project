@@ -14,7 +14,7 @@ export function MobileFirstAidCard() {
         <img src={firstAidIcon} alt="" className="h-5 w-auto" />
         <h2
           id="mobile-first-aid-title"
-          className="font-display text-base leading-none font-extrabold tracking-heading text-navy uppercase"
+          className="text-navy uppercase m-type-section-header"
         >
           First Aid Procedures
         </h2>

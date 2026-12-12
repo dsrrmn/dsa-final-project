@@ -77,11 +77,11 @@ export function MobileEvacuationMap({
           <Polygon key={zone.id} positions={[...zone.polygon]} className={riskMeta.zoneClass}>
             <Tooltip sticky>
               <div className="max-w-48 space-y-0.5">
-                <div className="text-[11px] font-extrabold uppercase">
+                <div className="m-type-section-header">
                   {typeMeta.label} · {riskMeta.label}
                 </div>
                 <div className="text-xs font-bold">{zone.name}</div>
-                {zone.description && <div className="text-[11px] leading-snug">{zone.description}</div>}
+                {zone.description && <div className="m-type-caption">{zone.description}</div>}
               </div>
             </Tooltip>
           </Polygon>

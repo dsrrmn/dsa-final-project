@@ -15,7 +15,7 @@ export function MobileItemCard({ item, onEdit }: MobileItemCardProps) {
     <article aria-label={item.name} className="flex flex-col gap-2.25 rounded-[14px] border border-mobile-tab-border bg-white p-3">
       <div className="flex items-start gap-1.5">
         <div className="flex min-w-0 flex-1 flex-col gap-0.75">
-          <h3 className="text-inv-name font-bold text-inv-ink">{item.name}</h3>
+          <h3 className="text-inv-ink m-type-row-title font-bold">{item.name}</h3>
           <p className="text-inv-2xs font-medium text-mobile-tab-text">{item.sku}</p>
         </div>
         <MobileInvBadge status={item.status} />
