@@ -13,11 +13,16 @@ const TONE: Record<StatusTone, string> = {
 interface MobileStatusBadgeProps {
   label: string;
   tone: StatusTone;
+  /** Small leading icon (16px), e.g. the check on Claimed. */
+  icon?: string;
 }
 
-/** Status pill: caption size at Medium, fully rounded. */
-export function MobileStatusBadge({ label, tone }: MobileStatusBadgeProps) {
+/** Status pill: caption size at Medium, fully rounded, text centered when stretched. */
+export function MobileStatusBadge({ label, tone, icon }: MobileStatusBadgeProps) {
   return (
-    <span className={`inline-flex h-6 shrink-0 items-center rounded-full px-2.5 m-type-pill ${TONE[tone]}`}>{label}</span>
+    <span className={`inline-flex h-6 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 m-type-pill ${TONE[tone]}`}>
+      {icon && <img src={icon} alt="" className="size-3.5" />}
+      {label}
+    </span>
   );
 }
