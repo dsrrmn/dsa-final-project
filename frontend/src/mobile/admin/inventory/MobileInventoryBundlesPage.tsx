@@ -7,8 +7,8 @@ import { MobileInvBadge } from './components/MobileInvBadge';
 
 type LoadedBundle = ReturnType<typeof toUiBundle>;
 
-/** Inventory - Bundles on mobile, wired to Spring Boot API. */
-export function MobileInventoryBundlesPage() {
+/** Inventory - Bundles on mobile, wired to Spring Boot API. readOnly (Mayor view) leaves out Add and View / Edit. */
+export function MobileInventoryBundlesPage({ readOnly = false }: { readOnly?: boolean }) {
   const [bundles, setBundles] = useState<LoadedBundle[]>([]);
   const [formBundle, setFormBundle] = useState<'add' | LoadedBundle | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +36,7 @@ export function MobileInventoryBundlesPage() {
     <>
       <section aria-labelledby="ready-bundles-title" className="relative flex flex-col rounded-[14px] bg-navy px-4 pt-6 pb-4 text-white">
         <p className="text-inv-2xs font-bold tracking-[1.05px] text-white/85">PRE - PACKED RESPONSE KITS</p>
+        {!readOnly && (
         <button
           type="button"
           onClick={() => setFormBundle('add')}
@@ -44,6 +45,7 @@ export function MobileInventoryBundlesPage() {
           <img src={plusIcon} alt="" className="h-4 w-3.5" />
           Add
         </button>
+        )}
         <h2 id="ready-bundles-title" className="mt-5 m-type-section-header">
           READY BUNDLES
         </h2>
@@ -65,7 +67,7 @@ export function MobileInventoryBundlesPage() {
           </p>
         ) : bundles.length === 0 ? (
           <p className="py-2 text-inv-xs font-medium text-mobile-tab-text">
-            No bundles available yet. Tap &ldquo;Add&rdquo; to assemble relief bundles.
+            {readOnly ? 'No bundles available yet.' : <>No bundles available yet. Tap &ldquo;Add&rdquo; to assemble relief bundles.</>}
           </p>
         ) : (
           <ul className="flex flex-col gap-2.5">
@@ -81,6 +83,7 @@ export function MobileInventoryBundlesPage() {
                   <span className="text-inv-2xs text-mobile-tab-text">
                     Stock can make {bundle.maxProducibleKits} more
                   </span>
+                  {!readOnly && (
                   <button
                     type="button"
                     onClick={() => setFormBundle(bundle)}
@@ -88,13 +91,14 @@ export function MobileInventoryBundlesPage() {
                   >
                     View / Edit &gt;
                   </button>
+                  )}
                 </div>
               </li>
             ))}
           </ul>
         )}
       </section>
-      {formBundle && (
+      {formBundle && !readOnly && (
         <MobileAddBundle
           bundle={formBundle === 'add' ? undefined : formBundle}
           onClose={() => setFormBundle(null)}

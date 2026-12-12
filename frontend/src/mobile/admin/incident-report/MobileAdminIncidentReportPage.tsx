@@ -25,13 +25,16 @@ import {
 import { MobileTicketCard } from '../../features/incident-report/track/MobileTicketCard';
 import { MobileReportFilterSheet } from './MobileReportFilterSheet';
 import { MobileReportReviewSheet } from './MobileReportReviewSheet';
+import { MobileMayorDecisionFooter } from '../../mayor/MobileMayorDecisionFooter';
 
 const NO_FILTERS: ReportFilters = { search: '', status: 'all', priority: 'all', date: 'all' };
 
 /**
  * Admin Incident Report on mobile (Figma Incident Report 1733:16614), live-connected to /api/incidents?view=admin.
+ * readOnly is the Mayor's copy: the same tickets, and View Report shows the admin's decision as text with
+ * Download Report instead of Cancel and Finish, as on the desktop Mayor page.
  */
-export function MobileAdminIncidentReportPage() {
+export function MobileAdminIncidentReportPage({ readOnly = false }: { readOnly?: boolean }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [filters, setFilters] = useState(NO_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -232,18 +235,23 @@ export function MobileAdminIncidentReportPage() {
       </div>
 
       {filterOpen && <MobileReportFilterSheet filters={filters} onChange={setFilters} onClose={() => setFilterOpen(false)} />}
-      {activeSheetReport && (
-        <MobileReportReviewSheet
-          key={`${activeSheetReport.referenceNumber}-${activeSheetReport.updatedAt}`}
-          ticket={mapIncidentDtoToTicket(activeSheetReport)}
-          detail={mapIncidentDtoToDetail(activeSheetReport, buildApiAssetUrl)}
-          responseUnitOptions={responseUnits}
-          saving={saving}
-          saveError={saveError}
-          onFinish={handleFinishReview}
-          onClose={close}
-        />
-      )}
+      {activeSheetReport && (() => {
+        const ticket = mapIncidentDtoToTicket(activeSheetReport);
+        const detail = mapIncidentDtoToDetail(activeSheetReport, buildApiAssetUrl);
+        return (
+          <MobileReportReviewSheet
+            key={`${activeSheetReport.referenceNumber}-${activeSheetReport.updatedAt}`}
+            ticket={ticket}
+            detail={detail}
+            responseUnitOptions={responseUnits}
+            saving={saving}
+            saveError={saveError}
+            onFinish={readOnly ? undefined : handleFinishReview}
+            onClose={close}
+            readOnlyFooter={readOnly ? <MobileMayorDecisionFooter ticket={ticket} detail={detail} /> : undefined}
+          />
+        );
+      })()}
     </section>
   );
 }
