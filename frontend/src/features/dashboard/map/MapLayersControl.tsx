@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import layersIcon from '../../../assets/dashboard/layers.png';
 import dropdownIcon from '../../../assets/dashboard/dropdown.png';
 import { MAP_LAYERS } from '../../../data/barangayMap';
@@ -31,19 +32,26 @@ export function MapLayersControl({ open, onToggleOpen, visible, onToggleLayer, s
       </button>
       {open && (
         <ul className="overflow-hidden rounded-b-control bg-card shadow-inset">
-          {MAP_LAYERS.map((layer) => (
-            <li key={layer.key} className="border-t border-ink/56 first:border-t-0">
-              <label className="flex h-5.75 cursor-pointer items-center gap-1 pr-2 pl-2.5 text-caption font-semibold">
-                <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${layer.dotClass}`} />
-                <span className="flex-1 whitespace-nowrap">{layer.label}</span>
-                <input
-                  type="checkbox"
-                  checked={visible[layer.key]}
-                  onChange={() => onToggleLayer(layer.key)}
-                  className="size-3.5 cursor-pointer appearance-none rounded-xs border border-ink bg-card checked:bg-ink checked:shadow-checkbox"
-                />
-              </label>
-            </li>
+          {MAP_LAYERS.map((layer, index) => (
+            <Fragment key={layer.key}>
+              {index === 0 || layer.group !== MAP_LAYERS[index - 1]?.group ? (
+                <li className="border-t border-ink/56 px-2.5 pt-1.5 text-[10px] font-bold uppercase tracking-wide text-placeholder first:border-t-0">
+                  {layer.group}
+                </li>
+              ) : null}
+              <li className="border-t border-ink/10">
+                <label className="flex h-5.75 cursor-pointer items-center gap-1 pr-2 pl-2.5 text-caption font-semibold">
+                  <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${layer.dotClass}`} />
+                  <span className="flex-1 whitespace-nowrap">{layer.label}</span>
+                  <input
+                    type="checkbox"
+                    checked={visible[layer.key]}
+                    onChange={() => onToggleLayer(layer.key)}
+                    className="size-3.5 cursor-pointer appearance-none rounded-xs border border-ink bg-card checked:bg-ink checked:shadow-checkbox"
+                  />
+                </label>
+              </li>
+            </Fragment>
           ))}
         </ul>
       )}

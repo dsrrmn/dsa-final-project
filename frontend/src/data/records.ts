@@ -1,4 +1,8 @@
 import cycloneImage from '../assets/dashboard/news-cyclone.jpg';
+import typhoonSatelliteImage from '../assets/info-center/facts/typhoon.jpg';
+import typhoonWeatherImage from '../assets/info-center/weather-cyclone.jpg';
+import floodImage from '../assets/info-center/facts/flood.jpg';
+import earthquakeImage from '../assets/info-center/facts/earthquake.jpg';
 import mayonImage from '../assets/weather/mayon-photo.jpg';
 import type { DisasterType, ImpactLevel, TyphoonRecord } from '../types/dashboard';
 
@@ -46,7 +50,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Nov 2007',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonSatelliteImage,
     hazards: 'Typhoon',
     description: 'Listed in the study’s Northern Albay disaster-event chronology for 2007.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -58,7 +62,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'flood',
     date: 'Feb 2008',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: floodImage,
     hazards: 'Heavy rain, Flood risk',
     description: 'The study chronology records a tail-end of cold front and monsoon-rain event in 2008.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -70,7 +74,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Apr 2009',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonWeatherImage,
     hazards: 'Typhoon',
     description: 'The study chronology notes that Typhoon Dante affected Albay in April 2009.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -94,7 +98,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Jul 2011',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonSatelliteImage,
     hazards: 'Heavy rain',
     description: 'The study reports significant Albay damage from Juaning in 2011.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -106,7 +110,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'May 2012',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonWeatherImage,
     hazards: 'Heavy rain',
     description: 'The study chronology notes heavy rain associated with Typhoon Ambo in 2012.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -130,7 +134,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Jul 2014',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonSatelliteImage,
     hazards: 'Typhoon',
     description: 'The study reports that Glenda damaged homes in Albay District 1.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -142,7 +146,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Dec 2015',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonWeatherImage,
     hazards: 'Typhoon',
     description: 'Listed in the study’s Northern Albay disaster-event chronology for 2015.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -166,7 +170,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Nov 2017',
     affectedAreas: 'Tabaco, Albay (near Bacacay)',
-    image: cycloneImage,
+    image: typhoonSatelliteImage,
     hazards: 'Typhoon',
     description: 'The study chronology notes boat damage in Tabaco in 2017; it does not report Bacacay-specific impacts.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -190,7 +194,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'typhoon',
     date: 'Dec 2019',
     affectedAreas: NORTHERN_ALBAY_SCOPE,
-    image: cycloneImage,
+    image: typhoonWeatherImage,
     hazards: 'Typhoon',
     description: 'Listed in the study’s Northern Albay disaster-event chronology for 2019.',
     sourceLabel: NORTHERN_ALBAY_SOURCE_LABEL,
@@ -214,7 +218,7 @@ export const TYPHOON_RECORDS: readonly TyphoonRecord[] = ([
     disasterType: 'earthquake',
     date: 'Jun 5, 2026',
     affectedAreas: 'Bacacay, Albay',
-    image: cycloneImage,
+    image: earthquakeImage,
     hazards: 'Ground shaking, Structural damage',
     description: 'Bombo Radyo reported damage to Bacacay Rural Health Unit and Cagraray District Hospital buildings.',
     sourceLabel: 'Bombo Radyo Legazpi report',

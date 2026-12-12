@@ -49,7 +49,7 @@ export interface EvacuationCenterNearby {
   distanceKm: number;
 }
 
-export type MapLayerKey = 'safe' | 'danger' | 'evacuation';
+export type MapLayerKey = 'safe' | `hazard-${DisasterHazardType}` | 'evacuation';
 
 export type LatLng = [number, number];
 

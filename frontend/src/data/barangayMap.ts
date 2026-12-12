@@ -14,11 +14,36 @@ import { EVACUATION_CENTERS } from './evacuation';
 export const MAP_CENTER: LatLng = [13.2938, 123.7932];
 export const MAP_ZOOM = 15;
 
-export const MAP_LAYERS: readonly { key: MapLayerKey; label: string; dotClass: string }[] = [
-  { key: 'safe', label: 'Low-risk upland areas', dotClass: 'bg-zone-safe' },
-  { key: 'danger', label: 'Hazard zones (Flood / Lahar / Surge)', dotClass: 'bg-zone-danger' },
-  { key: 'evacuation', label: 'Evacuation centers', dotClass: 'bg-primary' },
+export const MAP_LAYERS: readonly {
+  key: MapLayerKey;
+  label: string;
+  dotClass: string;
+  group: 'Planning areas' | 'Hazard zones' | 'Response';
+}[] = [
+  { key: 'safe', label: 'Upland areas', dotClass: 'bg-zone-safe', group: 'Planning areas' },
+  { key: 'hazard-flood', label: 'Flood', dotClass: 'bg-sky-500', group: 'Hazard zones' },
+  { key: 'hazard-lahar', label: 'Lahar', dotClass: 'bg-orange-500', group: 'Hazard zones' },
+  { key: 'hazard-storm-surge', label: 'Storm surge', dotClass: 'bg-purple-600', group: 'Hazard zones' },
+  { key: 'hazard-landslide', label: 'Landslide', dotClass: 'bg-amber-600', group: 'Hazard zones' },
+  { key: 'hazard-typhoon', label: 'Typhoon', dotClass: 'bg-sky-700', group: 'Hazard zones' },
+  { key: 'hazard-earthquake', label: 'Earthquake', dotClass: 'bg-orange-700', group: 'Hazard zones' },
+  { key: 'hazard-fire', label: 'Fire', dotClass: 'bg-red-600', group: 'Hazard zones' },
+  { key: 'evacuation', label: 'Evacuation centers', dotClass: 'bg-primary', group: 'Response' },
 ];
+
+export const DEFAULT_MAP_LAYER_VISIBILITY: Readonly<Record<MapLayerKey, boolean>> = {
+  safe: true,
+  'hazard-flood': true,
+  'hazard-lahar': true,
+  'hazard-storm-surge': true,
+  'hazard-landslide': true,
+  'hazard-typhoon': true,
+  'hazard-earthquake': true,
+  'hazard-fire': true,
+  evacuation: true,
+};
+
+export const hazardLayerKey = (hazardType: DisasterHazardType): MapLayerKey => `hazard-${hazardType}`;
 
 export const SAFE_ZONES: readonly MapZone[] = [
   {

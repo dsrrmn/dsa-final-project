@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import L from 'leaflet';
 import { CircleMarker, MapContainer, Marker, Polygon, TileLayer, Tooltip } from 'react-leaflet';
 import evacMarkerIcon from '../../../assets/dashboard/evac-marker.png';
@@ -18,7 +18,17 @@ const EVAC_ICON = L.icon({ iconUrl: evacMarkerIcon, iconSize: [36, 32], iconAnch
 const USER_STYLE = { className: 'map-user' };
 const DRAFT_PIN_STYLE = { color: '#1f5fa8', fillColor: '#1f5fa8', fillOpacity: 0.9, weight: 2 };
 const DRAFT_VERTEX_STYLE = { color: '#1f5fa8', fillColor: '#ffffff', fillOpacity: 1, weight: 2 };
-const ZONES_VISIBLE = { safe: true, danger: false, evacuation: false } as const;
+const ZONES_VISIBLE = {
+  safe: true,
+  'hazard-lahar': false,
+  'hazard-flood': false,
+  'hazard-storm-surge': false,
+  'hazard-landslide': false,
+  'hazard-typhoon': false,
+  'hazard-earthquake': false,
+  'hazard-fire': false,
+  evacuation: false,
+} as const;
 
 interface EvacuationMapProps {
   centers: readonly (EvacuationCenter | RoutedCenter)[];
@@ -123,23 +133,25 @@ export function EvacuationMap({
         )}
 
         {centers.map((center) => (
-          <Marker
-            key={center.id}
-            position={center.position}
-            icon={EVAC_ICON}
-            eventHandlers={{ click: () => onSelect(center.id) }}
-          >
-            <Tooltip
-              permanent
-              direction="right"
-              offset={[14, -10]}
-              className={`evac-label ${center.id === selectedId ? 'evac-label--selected' : ''} ${
-                center.isFull ? 'evac-label--full' : ''
-              }`}
+          <Fragment key={center.id}>
+            <Polygon positions={[...center.coveragePolygon]} className="map-evacuation-perimeter" interactive={false} />
+            <Marker
+              position={center.position}
+              icon={EVAC_ICON}
+              eventHandlers={{ click: () => onSelect(center.id) }}
             >
-              {center.name} {center.isFull ? `(FULL · ${center.evacuees}/${center.capacity})` : `(${center.evacuees}/${center.capacity})`}
-            </Tooltip>
-          </Marker>
+              <Tooltip
+                permanent
+                direction="right"
+                offset={[14, -10]}
+                className={`evac-label ${center.id === selectedId ? 'evac-label--selected' : ''} ${
+                  center.isFull ? 'evac-label--full' : ''
+                }`}
+              >
+                {center.name} {center.isFull ? `(FULL · ${center.evacuees}/${center.capacity})` : `(${center.evacuees}/${center.capacity})`}
+              </Tooltip>
+            </Marker>
+          </Fragment>
         ))}
 
         {onPickLocation && <PickLocationOnClick onPick={onPickLocation} />}

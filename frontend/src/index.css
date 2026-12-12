@@ -1279,6 +1279,14 @@ input, select, textarea, button {
   fill: var(--color-primary);
   fill-opacity: 0.22;
 }
+/* Evacuation center coverage boundaries are distinct from hazard and planning zones. */
+.map-evacuation-perimeter {
+  stroke: #1f5fa8;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  fill: #1f5fa8;
+  fill-opacity: 0.08;
+}
 /* Evacuation Plans planning areas (Figma 2334:5414, 2245:10392): dashed outlines over a 25% fill. */
 .map-zone--coastal {
   stroke: var(--color-zone-coastal);

@@ -1,5 +1,5 @@
 import L from 'leaflet';
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { CircleMarker, MapContainer, Marker, Polygon, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import evacMarkerIcon from '../../../../assets/dashboard/evac-marker.png';
 import { HAZARD_RISK_META, HAZARD_TYPE_META } from '../../../../data/barangayMap';
@@ -17,7 +17,17 @@ const EVAC_ICON = L.icon({ iconUrl: evacMarkerIcon, iconSize: [36, 32], iconAnch
 const USER_STYLE = { className: 'map-user' };
 const DRAFT_PIN_STYLE = { color: '#1f5fa8', fillColor: '#1f5fa8', fillOpacity: 0.9, weight: 2 };
 const DRAFT_VERTEX_STYLE = { color: '#1f5fa8', fillColor: '#ffffff', fillOpacity: 1, weight: 2 };
-const ZONES_VISIBLE = { safe: true, danger: false, evacuation: false } as const;
+const ZONES_VISIBLE = {
+  safe: true,
+  'hazard-lahar': false,
+  'hazard-flood': false,
+  'hazard-storm-surge': false,
+  'hazard-landslide': false,
+  'hazard-typhoon': false,
+  'hazard-earthquake': false,
+  'hazard-fire': false,
+  evacuation: false,
+} as const;
 
 /** Leaflet only re-measures itself on window resizes. This also re-measures when the map's own box changes (sheet opened or closed). */
 function InvalidateOnResize() {
@@ -112,17 +122,23 @@ export function MobileEvacuationMap({
       {centers.map((center) => {
         const selected = center.id === selectedId;
         return (
-          <Marker key={center.id} position={center.position} icon={EVAC_ICON} eventHandlers={{ click: () => onSelect(center.id) }}>
-            <Tooltip
-              key={selected ? 'selected' : 'idle'}
-              permanent={selected}
-              direction="top"
-              offset={[0, -30]}
-              className={`evac-label ${selected ? 'evac-label--selected' : ''} ${center.isFull ? 'evac-label--full' : ''}`}
+          <Fragment key={center.id}>
+            <Polygon positions={[...center.coveragePolygon]} className="map-evacuation-perimeter" interactive={false} />
+            <Marker
+              position={center.position}
+              icon={EVAC_ICON}
+              eventHandlers={{ click: () => onSelect(center.id) }}
             >
-              {center.name} {center.isFull ? `(FULL · ${center.evacuees}/${center.capacity})` : `(${center.evacuees}/${center.capacity})`}
-            </Tooltip>
-          </Marker>
+              <Tooltip
+                permanent
+                direction="top"
+                offset={[0, -30]}
+                className={`evac-label ${selected ? 'evac-label--selected' : ''} ${center.isFull ? 'evac-label--full' : ''}`}
+              >
+                {center.name} {center.isFull ? `(FULL · ${center.evacuees}/${center.capacity})` : `(${center.evacuees}/${center.capacity})`}
+              </Tooltip>
+            </Marker>
+          </Fragment>
         );
       })}
       {onPickLocation && <PickLocationOnClick onPick={onPickLocation} />}
