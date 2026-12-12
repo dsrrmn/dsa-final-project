@@ -84,6 +84,10 @@ public class UserProfile {
     @Column(name = "active", nullable = false, columnDefinition = "boolean not null default true")
     private boolean active = true;
 
+    /** The head of the household: only family heads join relief distribution. Set by an admin. */
+    @Column(name = "family_head", nullable = false, columnDefinition = "boolean not null default true")
+    private boolean familyHead = true;
+
     public String getSex() {
         return sex;
     }
@@ -106,6 +110,14 @@ public class UserProfile {
 
     public void setDisabilityOther(String disabilityOther) {
         this.disabilityOther = disabilityOther;
+    }
+
+    public boolean isFamilyHead() {
+        return familyHead;
+    }
+
+    public void setFamilyHead(boolean familyHead) {
+        this.familyHead = familyHead;
     }
 
     public boolean isActive() {

@@ -4,8 +4,6 @@ import { useNavigate } from 'react-router';
 import { ROUTES } from '../../routes';
 import { describeApiError } from '../../services/api';
 import { composeAddress, PUROK_OPTIONS } from '../../services/auth';
-import { countRegistration } from '../../services/demographics';
-import { refreshDemographics } from '../dashboard/demographicsStore';
 import { AuthHeading } from './components/AuthChrome';
 import { disabilityErrors, SEX_OPTIONS } from './disability';
 import {
@@ -186,15 +184,7 @@ export function RegisterForm() {
           },
           account.password,
         );
-        // The disability type rides along with each PWD so the Demographics PWD count can break it down.
-        const everyone = [account, ...savedMembers].map(({ birthday, sectors, disabilityType }) => ({
-          birthday,
-          sectors,
-          disabilityType: disabilityType || undefined,
-        }));
-        void countRegistration(account.email.trim(), everyone)
-          .then(() => refreshDemographics())
-          .catch(() => undefined);
+        // Registering does not touch the Demographics counts; an admin updates those by hand.
         void navigate(ROUTES.signIn, { replace: true, state: { registered: account.email.trim() } });
       } catch (error) {
         setSubmitError(describeApiError(error));

@@ -164,6 +164,13 @@ public class UserProfileService {
     }
 
     @Transactional
+    public UserProfileResponse setFamilyHead(UUID userId, boolean familyHead) {
+        UserProfile user = getUserWithFamilyOrThrow(userId);
+        user.setFamilyHead(familyHead);
+        return UserProfileResponse.from(userProfileRepository.saveAndFlush(user));
+    }
+
+    @Transactional
     public UserProfileResponse setRole(UUID userId, UserRole role) {
         if (role == null) {
             throw badRequest("A role is required.");
@@ -241,10 +248,13 @@ public class UserProfileService {
                 request.primaryCategory(), request.disabilityType(), request.disabilityOther());
         user.setRole(role);
         user.setUrn(generateUniqueUrn(resolvePurokCode(request.purok(), address)));
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        claimPerson(user.getFirstName(), user.getLastName(), user.getBirthday(), seen);
 
         if (request.familyMembers() != null) {
             for (FamilyMemberRequest memberReq : request.familyMembers()) {
                 FamilyMember member = buildFamilyMember(memberReq);
+                claimPerson(member.getFirstName(), member.getLastName(), member.getBirthday(), seen);
                 user.addFamilyMember(member);
             }
         }
@@ -586,6 +596,24 @@ public class UserProfileService {
     }
 
     private record NameParts(String firstName, String middleName, String middleInitial, String lastName, String fullName) {
+    }
+
+    /**
+     * One person (same first name, last name and birthday) can be in the system once: as an account or as a
+     * member of a household. A repeat is refused, whether it is saved already or listed twice in this form.
+     */
+    private void claimPerson(String first, String last, java.time.LocalDate birthday, java.util.Set<String> seen) {
+        if (first == null || last == null || birthday == null) {
+            return;
+        }
+        String key = (first + "|" + last + "|" + birthday).toLowerCase(Locale.ROOT);
+        boolean taken = !seen.add(key)
+                || userProfileRepository.existsByFirstNameIgnoreCaseAndLastNameIgnoreCaseAndBirthday(first, last, birthday)
+                || familyMemberRepository.existsByFirstNameIgnoreCaseAndLastNameIgnoreCaseAndBirthday(first, last, birthday);
+        if (taken) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, first + " " + last + " (born " + birthday
+                    + ") is already registered, either with their own account or in a household. Ask your family head to manage this household.");
+        }
     }
 
     private static NameParts resolveNames(String fullName,
