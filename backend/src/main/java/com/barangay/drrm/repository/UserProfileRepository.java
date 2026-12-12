@@ -34,9 +34,14 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, UUID> 
 
     boolean existsByRole(UserRole role);
 
+    boolean existsByFirstNameIgnoreCaseAndLastNameIgnoreCaseAndBirthday(String firstName, String lastName, java.time.LocalDate birthday);
+
     boolean existsByUrnEndingWith(String suffix);
 
     List<UserProfile> findByUrnIsNullOrUrn(String empty);
+
+    /** Accounts an admin has deactivated, to refill the in-memory set at startup. */
+    List<UserProfile> findByActiveFalse();
 
     @EntityGraph(attributePaths = "familyMembers")
     List<UserProfile> findAllByOrderByCreatedAtDesc();

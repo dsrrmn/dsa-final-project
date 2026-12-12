@@ -34,7 +34,11 @@ export function MobileMayorDashboardPage() {
 
   return (
     <div className="flex flex-1 flex-col bg-inv-page">
-      <h2 className="px-4 pt-4 pb-3 text-navy m-type-page-title">Good day, Mayor!</h2>
+      <header className="px-4 flex flex-col gap-0.5 pt-5 pb-3">
+        <p className="text-mobile-tab-text m-type-section-header">MAYOR&apos;S COMMAND CENTER</p>
+        <h1 className="text-navy m-type-page-title">Good day, Mayor!</h1>
+        <p className="text-muted m-type-subtitle">Legazpi City DRRM · Relief inventory, dispatch and distribution</p>
+      </header>
 
       <div className="px-4 flex flex-col gap-4 pb-8">
         {data.error && !data.live && (

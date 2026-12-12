@@ -69,6 +69,104 @@ public class UserProfile {
     @Column(name = "age")
     private Integer age;
 
+    /** "MALE" or "FEMALE" (null on accounts made before the field existed). */
+    @Column(name = "sex", length = 10)
+    private String sex;
+
+    /** Set when PWD applies: a {@link DisabilityType} name, with free text when it is OTHER. */
+    @Column(name = "disability_type", length = 30)
+    private String disabilityType;
+
+    @Column(name = "disability_other", length = 120)
+    private String disabilityOther;
+
+    /** False once an admin deactivates the account: it can no longer sign in. */
+    @Column(name = "active", nullable = false, columnDefinition = "boolean not null default true")
+    private boolean active = true;
+
+    /**
+     * The head of the household: only family heads join relief distribution and add family members. New accounts
+     * are not heads; an admin sets it. (The column default is true so accounts that existed before keep working.)
+     */
+    @Column(name = "family_head", nullable = false, columnDefinition = "boolean not null default true")
+    private boolean familyHead = false;
+
+    /** The family head whose household listed this person; set when they registered. Null for everyone else. */
+    @Column(name = "household_head_id")
+    private java.util.UUID householdHeadId;
+
+    /** How the person takes part: Barangay Resident, Barangay Official, Tanod, Responder or Passerby. Admins can change it. */
+    @Column(name = "affiliation", nullable = false, length = 40, columnDefinition = "varchar(40) not null default 'Barangay Resident'")
+    private String affiliation = "Barangay Resident";
+
+    /** The position or unit for officials, tanods and responders (for example Kagawad or Fire Station). */
+    @Column(name = "affiliation_detail", length = 80)
+    private String affiliationDetail;
+
+    public String getSex() {
+        return sex;
+    }
+
+    public void setSex(String sex) {
+        this.sex = sex;
+    }
+
+    public String getDisabilityType() {
+        return disabilityType;
+    }
+
+    public void setDisabilityType(String disabilityType) {
+        this.disabilityType = disabilityType;
+    }
+
+    public String getDisabilityOther() {
+        return disabilityOther;
+    }
+
+    public void setDisabilityOther(String disabilityOther) {
+        this.disabilityOther = disabilityOther;
+    }
+
+    public java.util.UUID getHouseholdHeadId() {
+        return householdHeadId;
+    }
+
+    public void setHouseholdHeadId(java.util.UUID householdHeadId) {
+        this.householdHeadId = householdHeadId;
+    }
+
+    public String getAffiliation() {
+        return affiliation;
+    }
+
+    public void setAffiliation(String affiliation) {
+        this.affiliation = affiliation;
+    }
+
+    public String getAffiliationDetail() {
+        return affiliationDetail;
+    }
+
+    public void setAffiliationDetail(String affiliationDetail) {
+        this.affiliationDetail = affiliationDetail;
+    }
+
+    public boolean isFamilyHead() {
+        return familyHead;
+    }
+
+    public void setFamilyHead(boolean familyHead) {
+        this.familyHead = familyHead;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     @Convert(converter = AesGcmAttributeConverter.class)
     @Column(name = "address", nullable = false, columnDefinition = "TEXT")
     private String address;

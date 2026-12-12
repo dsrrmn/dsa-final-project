@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { personName } from '../../../lib/fieldRules';
 import { useNavigate } from 'react-router';
-import { AFFILIATION_OPTIONS, SUFFIX_OPTIONS } from '../../../data/incidentTriage';
+import { SUFFIX_OPTIONS } from '../../../data/incidentTriage';
 import { useWithBase } from '../../../lib/routeBase';
-import { getAccountAffiliation, getReporterAccountPrefill } from '../../auth/accountSession';
+import { getReporterAccountPrefill } from '../../auth/accountSession';
 import { useIncidentReportForm } from '../IncidentReportLayout';
 import { ReportField } from '../components/ReportField';
 import { ReportInput } from '../components/ReportInput';
@@ -22,29 +23,47 @@ export function ReporterInfoStep() {
   const { form, updateForm } = useIncidentReportForm();
   const [error, setError] = useState<string | null>(null);
   const prefilledOnMount = useRef(false);
-  /** Signed-in reporters get their Affiliation / Role from their account, and cannot change it. */
-  const [accountAffiliation] = useState(getAccountAffiliation);
 
-  useEffect(() => {
-    if (accountAffiliation && form.reporterAffiliation !== accountAffiliation) {
-      updateForm({ reporterAffiliation: accountAffiliation });
-    }
-  }, [accountAffiliation, form.reporterAffiliation, updateForm]);
+  const prefill = getReporterAccountPrefill();
+  const lockedAffiliation = prefill?.reporterAffiliation ?? '';
+  const affiliationLocked = Boolean(lockedAffiliation);
 
   useEffect(() => {
     if (prefilledOnMount.current) return;
     prefilledOnMount.current = true;
-    const prefill = getReporterAccountPrefill();
-    if (!prefill) return;
-    if (form.firstName || form.middleName || form.lastName || form.reporterContact) return;
+    const initialPrefill = getReporterAccountPrefill();
+    if (!initialPrefill) return;
+    const nextFirst = form.firstName || initialPrefill.firstName;
+    const nextMiddle = form.middleName || initialPrefill.middleName;
+    const nextLast = form.lastName || initialPrefill.lastName;
+    const nextAffiliation = initialPrefill.reporterAffiliation || form.reporterAffiliation;
+    const nextContact = form.reporterContact || initialPrefill.reporterContact;
+    if (
+      nextFirst === form.firstName &&
+      nextMiddle === form.middleName &&
+      nextLast === form.lastName &&
+      nextAffiliation === form.reporterAffiliation &&
+      nextContact === form.reporterContact
+    ) {
+      return;
+    }
     updateForm({
-      firstName: prefill.firstName,
-      middleName: prefill.middleName,
-      lastName: prefill.lastName,
-      reporterName: prefill.reporterName,
-      reporterContact: prefill.reporterContact,
+      firstName: nextFirst,
+      middleName: nextMiddle,
+      lastName: nextLast,
+      reporterName: fullReporterName({ firstName: nextFirst, middleName: nextMiddle, lastName: nextLast, suffix: form.suffix }),
+      reporterAffiliation: nextAffiliation,
+      reporterContact: nextContact,
     });
-  }, [form.firstName, form.lastName, form.middleName, form.reporterContact, updateForm]);
+  }, [
+    form.firstName,
+    form.lastName,
+    form.middleName,
+    form.reporterAffiliation,
+    form.reporterContact,
+    form.suffix,
+    updateForm,
+  ]);
 
   const update = (patch: Partial<IncidentFormState>) => {
     setError(null);
@@ -53,12 +72,16 @@ export function ReporterInfoStep() {
   };
 
   const handleContinue = () => {
-    if (!form.firstName.trim() || !form.lastName.trim()) {
-      setError('Please enter your first and last name.');
+    const nameProblem =
+      personName('First name').error(form.firstName, { required: true }) ??
+      personName('Middle name').error(form.middleName) ??
+      personName('Last name').error(form.lastName, { required: true });
+    if (nameProblem) {
+      setError(nameProblem);
       return;
     }
-    if (!form.reporterAffiliation) {
-      setError('Please choose your affiliation or role.');
+    if (!form.reporterAffiliation.trim()) {
+      setError('Please enter your affiliation or role.');
       return;
     }
     if (!/^09\d{2}-\d{3}-\d{4}$/.test(form.reporterContact)) {
@@ -83,7 +106,7 @@ export function ReporterInfoStep() {
             autoComplete="given-name"
             placeholder="ex. Juan"
             value={form.firstName}
-            onChange={(firstName) => update({ firstName })}
+            onChange={(firstName) => update({ firstName: personName().format(firstName) })}
           />
         </ReportField>
         <ReportField label="Middle Name" htmlFor="report-middle-name" note="(Optional)">
@@ -92,7 +115,7 @@ export function ReporterInfoStep() {
             autoComplete="additional-name"
             placeholder="Dela"
             value={form.middleName}
-            onChange={(middleName) => update({ middleName })}
+            onChange={(middleName) => update({ middleName: personName().format(middleName) })}
           />
         </ReportField>
         <ReportField label="Last Name" htmlFor="report-last-name" required>
@@ -101,7 +124,7 @@ export function ReporterInfoStep() {
             autoComplete="family-name"
             placeholder="Cruz"
             value={form.lastName}
-            onChange={(lastName) => update({ lastName })}
+            onChange={(lastName) => update({ lastName: personName().format(lastName) })}
           />
         </ReportField>
         <ReportField label="Suffix" htmlFor="report-suffix">
@@ -116,13 +139,16 @@ export function ReporterInfoStep() {
       </div>
       <div className="grid grid-cols-2 gap-x-form-col gap-y-form-row">
         <ReportField label="Affiliation / Role" htmlFor="report-affiliation" required>
-          <ReportSelect
+          <ReportInput
             id="report-affiliation"
-            value={form.reporterAffiliation || null}
-            options={toOptions(AFFILIATION_OPTIONS)}
-            placeholder="Choose your Affiliation"
-            onChange={(reporterAffiliation) => update({ reporterAffiliation })}
-            disabled={accountAffiliation !== null}
+            placeholder="ex. Barangay Resident"
+            value={lockedAffiliation || form.reporterAffiliation}
+            readOnly={affiliationLocked}
+            aria-readonly={affiliationLocked}
+            className={affiliationLocked ? 'cursor-not-allowed bg-surface text-ink-soft' : ''}
+            onChange={(reporterAffiliation) => {
+              if (!affiliationLocked) update({ reporterAffiliation });
+            }}
           />
         </ReportField>
         <ReportField label="Mobile Number" htmlFor="report-mobile" required>

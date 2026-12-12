@@ -112,6 +112,9 @@ public class ReliefRequest {
     @Column(nullable = false)
     private String claimStatus = "UNCLAIMED";
 
+    // When the household's relief goods were handed out. Null for unclaimed rows and for claims made before this was recorded.
+    private java.time.OffsetDateTime claimedAt;
+
     // Batch the household registered in (the first part of the reference number, e.g. 02-...).
     // Null on rows made before batches existed; those count as batch 1.
     private Integer batchNumber;
@@ -445,6 +448,14 @@ public class ReliefRequest {
 
     public void setQueueNumber(Integer queueNumber) {
         this.queueNumber = queueNumber;
+    }
+
+    public java.time.OffsetDateTime getClaimedAt() {
+        return claimedAt;
+    }
+
+    public void setClaimedAt(java.time.OffsetDateTime claimedAt) {
+        this.claimedAt = claimedAt;
     }
 
     public String getClaimStatus() {

@@ -3,6 +3,7 @@ import { ADMIN_ROUTES, MAYOR_ROUTES, ROUTES, hotlinesPath } from '../routes';
 import { MobileAuthPage } from './features/auth/MobileAuthPage';
 import { RequireSession } from '../features/auth/RequireSession';
 import { AccountSettingsPage } from '../features/account/AccountSettingsPage';
+import { AccountEditorPage } from '../features/admin/accounts/AccountEditorPage';
 import { EditProfilePage } from '../features/account/EditProfilePage';
 import { MobileLayout } from './layouts/MobileLayout';
 import { MobileDashboardPage } from './features/dashboard/MobileDashboardPage';
@@ -81,6 +82,7 @@ export function createMobileRouter() {
           ],
         },
         // Profile menu pages (the circular icon in the top bar).
+        { path: ADMIN_ROUTES.accounts, element: <AccountEditorPage /> },
         { path: ADMIN_ROUTES.editProfile, element: <EditProfilePage /> },
         { path: ADMIN_ROUTES.accountSettings, element: <AccountSettingsPage /> },
         { path: '*', element: <Navigate to={ADMIN_ROUTES.dashboard} replace /> },

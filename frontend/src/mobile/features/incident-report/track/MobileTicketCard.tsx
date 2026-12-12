@@ -3,6 +3,7 @@ import mediumIcon from '../../../../assets/incident-report/alert-ticket-medium.s
 import highIcon from '../../../../assets/incident-report/alert-ticket-high.svg';
 import lowIcon from '../../../../assets/incident-report/alert-low.svg';
 import { useState, type ReactNode } from 'react';
+import { formatDateTime } from '../../../../lib/dates';
 import { addIncidentFollowUp, buildApiAssetUrl } from '../../../../services/api';
 import type { IncidentTicket, TicketPriority, TicketStatus } from '../../../../types/dashboard';
 
@@ -32,12 +33,7 @@ const LONG_PLACE = 12;
 function formatTimelineDate(iso: string): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
-  return parsed.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+  return formatDateTime(parsed);
 }
 
 function Detail({ label, value, valueClass, subtext }: { label: string; value: string; valueClass: string; subtext?: string }) {

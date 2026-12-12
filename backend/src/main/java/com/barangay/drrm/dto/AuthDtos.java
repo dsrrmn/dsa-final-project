@@ -24,7 +24,10 @@ public final class AuthDtos {
             LocalDate birthday,
             Integer age,
             VulnerabilityCategory category,
-            List<VulnerabilityCategory> categories) {
+            List<VulnerabilityCategory> categories,
+            String sex,
+            String disabilityType,
+            String disabilityOther) {
     }
 
     public record RegisterRequest(
@@ -44,7 +47,12 @@ public final class AuthDtos {
             VulnerabilityCategory primaryCategory,
             String recoveryCode,
             List<FamilyMemberRequest> familyMembers,
-            List<VulnerabilityCategory> categories) {
+            List<VulnerabilityCategory> categories,
+            String sex,
+            String disabilityType,
+            String disabilityOther,
+            String affiliation,
+            String affiliationDetail) {
     }
 
     public record LoginRequest(
@@ -73,7 +81,12 @@ public final class AuthDtos {
             String purok,
             String contactNumber,
             VulnerabilityCategory primaryCategory,
-            List<VulnerabilityCategory> categories) {
+            List<VulnerabilityCategory> categories,
+            String sex,
+            String disabilityType,
+            String disabilityOther,
+            String affiliation,
+            String affiliationDetail) {
     }
 
     public record ChangePasswordRequest(
@@ -92,6 +105,9 @@ public final class AuthDtos {
             Integer age,
             VulnerabilityCategory category,
             List<VulnerabilityCategory> categories,
+            String sex,
+            String disabilityType,
+            String disabilityOther,
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt) {
 
@@ -107,6 +123,9 @@ public final class AuthDtos {
                     member.getAge(),
                     member.getCategory(),
                     member.getCategories(),
+                    member.getSex(),
+                    member.getDisabilityType(),
+                    member.getDisabilityOther(),
                     member.getCreatedAt(),
                     member.getUpdatedAt()
             );
@@ -175,6 +194,14 @@ public final class AuthDtos {
             UserRole role,
             List<FamilyMemberResponse> familyMembers,
             HouseholdSummaryDto householdSummary,
+            String sex,
+            String disabilityType,
+            String disabilityOther,
+            boolean active,
+            boolean familyHead,
+            java.util.UUID householdHeadId,
+            String affiliation,
+            String affiliationDetail,
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt) {
 
@@ -201,6 +228,14 @@ public final class AuthDtos {
                     user.getRole(),
                     members,
                     HouseholdSummaryDto.from(user),
+                    user.getSex(),
+                    user.getDisabilityType(),
+                    user.getDisabilityOther(),
+                    user.isActive(),
+                    user.isFamilyHead(),
+                    user.getHouseholdHeadId(),
+                    user.getAffiliation(),
+                    user.getAffiliationDetail(),
                     user.getCreatedAt(),
                     user.getUpdatedAt()
             );

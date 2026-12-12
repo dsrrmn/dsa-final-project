@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { useHazardZones } from '../../lib/hazardZones';
 import { PageHeader } from '../../components/PageHeader';
+import { getIncidentReturnTo } from '../incident-report/IncidentReportLayout';
+import { useHazardZones } from '../../lib/hazardZones';
 import { useWithBase } from '../../lib/routeBase';
 import { hotlinesPath } from '../../routes';
 import { DefaultHazardMapsModal } from './components/DefaultHazardMapsModal';
 import { EvacuationCenterList } from './components/EvacuationCenterList';
 import { EvacuationMap } from './components/EvacuationMap';
+import { DEFAULT_EVAC_LAYERS, type EvacLayerKey, type EvacLayerVisibility } from './components/EvacMapLayersControl';
 import { useEvacuationRouting } from './useEvacuationRouting';
 
 /**
@@ -16,17 +18,19 @@ import { useEvacuationRouting } from './useEvacuationRouting';
 export function EvacuationPage() {
   const withBase = useWithBase();
   // Set when opened from the Incident Report's "Open Disaster Safeway" button; the draft is saved, so going back restores it.
-  const returnTo = (useLocation().state as { returnTo?: string } | null)?.returnTo;
+  const returnTo = (useLocation().state as { returnTo?: string } | null)?.returnTo ?? getIncidentReturnTo();
   const { centers, selectedId, select, userLocation, setUserLocation, locate, focus } = useEvacuationRouting();
   const hazardZones = useHazardZones();
-  const [showHazards, setShowHazards] = useState(true);
+  const [layers, setLayers] = useState<EvacLayerVisibility>(DEFAULT_EVAC_LAYERS);
   const [officialMapsOpen, setOfficialMapsOpen] = useState(false);
+
+  const toggleLayer = (key: EvacLayerKey) => setLayers((curr) => ({ ...curr, [key]: !curr[key] }));
 
   return (
     <>
       <PageHeader
         title="EVACUATION PLANS"
-        subtitle="Evacuation centers, capacity and planning zones in Barangay 1, Bacacay. Find the nearest safe shelter."
+        subtitle="Evacuation centers, perimeters, capacity, and hazard layers for Barangay 1, Bacacay."
       />
       <div className={`relative flex gap-section page-gutter pb-canvas-bottom ${returnTo ? 'pt-17' : 'pt-canvas-top'}`}>
         {returnTo && (
@@ -46,14 +50,15 @@ export function EvacuationPage() {
           onPickLocation={setUserLocation}
           onLocate={locate}
           hazardZones={hazardZones}
-          showHazards={showHazards}
-          onToggleHazards={() => setShowHazards((v) => !v)}
+          layers={layers}
+          onToggleLayer={toggleLayer}
           onOpenOfficialMaps={() => setOfficialMapsOpen(true)}
         />
         <div className="flex h-evac-h w-evac-side shrink-0 flex-col gap-5">
           <EvacuationCenterList centers={centers} selectedId={selectedId} onSelect={select} />
           <Link
             to={withBase(hotlinesPath('police'))}
+            state={returnTo ? { returnTo } : undefined}
             className="flex h-15 shrink-0 items-center justify-center rounded-xl bg-primary text-body font-bold text-card hover:brightness-110"
           >
             Emergency Hotlines

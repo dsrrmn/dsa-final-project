@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { thingName } from '../../../lib/fieldRules';
 import { useNavigate } from 'react-router';
 import { Button } from '../../../components/Button';
 import { Modal } from '../../../components/Modal';
@@ -11,7 +12,7 @@ import {
 } from '../../../data/incidentTriage';
 import { ROUTES } from '../../../routes';
 import { useWithBase } from '../../../lib/routeBase';
-import { useIncidentReportForm } from '../IncidentReportLayout';
+import { saveIncidentReturnTo, useIncidentReportForm } from '../IncidentReportLayout';
 import { AutoPriorityCard } from '../components/AutoPriorityCard';
 import { CategoryOption } from '../components/CategoryOption';
 import { PriorityCriteria } from '../components/PriorityCriteria';
@@ -124,7 +125,7 @@ export function IncidentPriorityStep() {
               value={form.customIssue}
               onChange={(customIssue) => {
                 setError(null);
-                updateForm({ customIssue });
+                updateForm({ customIssue: thingName().format(customIssue).slice(0, 120) });
               }}
             />
           </ReportField>
@@ -160,8 +161,12 @@ export function IncidentPriorityStep() {
               <Button
                 variant="outline"
                 onClick={() => {
+                  const returnTo = withBase(reportStepPath('2'));
+                  saveIncidentReturnTo(returnTo);
                   setShowCriticalAlert(false);
-                  void navigate(withBase(isCallHotlineCategory ? ROUTES.hotlines : ROUTES.evacuation));
+                  void navigate(withBase(isCallHotlineCategory ? ROUTES.hotlines : ROUTES.evacuation), {
+                    state: { returnTo },
+                  });
                 }}
               >
                 {isCallHotlineCategory ? 'Open Emergency Hotlines' : 'Open Disaster Safeway'}
