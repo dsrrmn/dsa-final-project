@@ -11,7 +11,7 @@ export function ItemsHeader({ count }: ItemsHeaderProps) {
       title="INVENTORY ITEMS"
       subtitle={
         <span className="tabular-nums">
-          {count} {count === 1 ? 'item' : 'items'} found
+          {count} {count === 1 ? 'relief item' : 'relief items'} in stock for Barangay 1, Bacacay
         </span>
       }
     />

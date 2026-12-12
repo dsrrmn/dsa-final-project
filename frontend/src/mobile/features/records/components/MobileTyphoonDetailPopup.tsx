@@ -16,7 +16,7 @@ interface MobileTyphoonDetailPopupProps {
 function Meta({ icon, iconClass, children }: { icon: string; iconClass: string; children: string }) {
   return (
     <span className="flex items-center gap-1">
-      <img src={icon} alt="" className={`shrink-0 ${iconClass}`} />
+      <img src={icon} alt="" className={`shrink-0 object-contain ${iconClass}`} />
       <span className="font-display text-mobile-ticket-detail font-medium text-ink">{children}</span>
     </span>
   );
@@ -52,14 +52,14 @@ export function MobileTyphoonDetailPopup({ record, onClose }: MobileTyphoonDetai
               </div>
             )}
             <div className="mt-4 flex w-full flex-wrap justify-center gap-x-4 gap-y-1 px-4">
-              <Meta icon={calendarIcon} iconClass="h-5 w-5.5">
+              <Meta icon={calendarIcon} iconClass="size-mobile-icon-md">
                 {record.date}
               </Meta>
-              <Meta icon={locationIcon} iconClass="size-5">
+              <Meta icon={locationIcon} iconClass="size-mobile-icon-md">
                 {record.affectedAreas}
               </Meta>
               {record.hazards && (
-                <Meta icon={hazardIcon} iconClass="size-5">
+                <Meta icon={hazardIcon} iconClass="size-mobile-icon-md">
                   {record.hazards}
                 </Meta>
               )}
@@ -67,7 +67,7 @@ export function MobileTyphoonDetailPopup({ record, onClose }: MobileTyphoonDetai
             <hr className="mt-3 w-full border-divider" />
             <img
               src={record.image}
-              alt={`Satellite image of ${record.name}`}
+              alt={`${record.disasterType === 'earthquake' ? 'Shaking intensity map' : 'Satellite image'} of ${record.name}`}
               className="mt-10 size-mobile-record-hero shrink-0 rounded-feature object-cover"
             />
             {record.description && (
@@ -81,7 +81,7 @@ export function MobileTyphoonDetailPopup({ record, onClose }: MobileTyphoonDetai
               onClick={handleViewAreas}
               className="m-btn mt-10 shrink-0 cursor-pointer bg-primary text-white shadow-raised hover:brightness-110"
             >
-              <img src={locationWhiteIcon} alt="" className="h-6 w-6.25" />
+              <img src={locationWhiteIcon} alt="" className="size-mobile-icon-lg object-contain" />
               View affected areas
             </button>
           </section>

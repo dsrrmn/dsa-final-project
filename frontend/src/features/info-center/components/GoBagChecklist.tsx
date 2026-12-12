@@ -27,15 +27,15 @@ export function GoBagChecklist({ className = '' }: GoBagChecklistProps) {
       <div className="absolute inset-x-0 top-0 h-62.5 rounded-info bg-navy shadow-raised" />
       <header className="relative flex h-12 items-center gap-4.25 pl-4.5">
         <img src={goBagIcon} alt="" width={20} height={28} />
-        <h2 id="go-bag-title" className="font-display leading-4.5 font-bold text-white uppercase">
+        <h2 id="go-bag-title" className="type-section-header text-white">
           Emergency Go-Bag Checklist
         </h2>
       </header>
       {/* Shift columns left to widen column gaps while keeping the progress ring fixed and slightly further from the last column. */}
-      <div className="relative flex h-50.5 items-center rounded-info bg-white pl-4 pr-[max(1.25rem,(100%-58.75rem)/2)] min-[1400px]:pl-4.5 min-[1400px]:pr-[max(1.5rem,(100%-58.75rem)/2)] shadow-raised">
+      <div className="relative flex min-h-50.5 flex-1 items-center rounded-info bg-white pl-4 pr-[max(1.25rem,(100%-58.75rem)/2)] min-[1400px]:pl-4.5 min-[1400px]:pr-[max(1.5rem,(100%-58.75rem)/2)] shadow-raised">
         <div className="flex h-full w-full items-center justify-between gap-2">
           {GO_BAG_COLUMNS.map((column) => (
-            <ul key={column[0].id} className="flex min-w-0 flex-col self-start pt-6 font-heading">
+            <ul key={column[0].id} className="flex min-w-0 flex-col self-center font-heading">
               {column.map((item) => (
                 <li key={item.id} className="flex h-7.5 items-center">
                   <Checkbox

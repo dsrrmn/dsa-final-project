@@ -12,8 +12,8 @@ import { SORT_OPTIONS, type ItemSortMode } from './sortOptions';
 export type { ItemSortMode };
 
 interface ItemsToolbarProps {
-  /** Opens the Add new item popup. */
-  onAdd: () => void;
+  /** Opens the Add new item popup. Left out in the Mayor view, which hides Add. */
+  onAdd?: () => void;
   /** Opens the Item Archive popup. */
   onArchive: () => void;
   /** Current search text (kept here so "Clear search" can empty the box). */
@@ -39,15 +39,15 @@ export function ItemsToolbar({ onAdd, onArchive, searchQuery, onSearch, sortMode
       />
       <div className="flex items-center gap-1.5">
         <SortMenu value={sortMode} onChange={onSortChange} />
-        <ToolbarButton label="Archive" icon={archiveIcon} iconClass="size-6" onClick={onArchive} />
+        <ToolbarButton label="Archive" icon={archiveIcon} iconClass="size-icon-lg" onClick={onArchive} />
         <ToolbarButton
           label={exporting ? 'Exporting...' : 'Export Excel'}
           icon={exportIcon}
-          iconClass="h-6.25 w-7.25"
+          iconClass="size-icon-lg"
           onClick={exportExcel}
           className="pl-3"
         />
-        <ToolbarButton label="Add" icon={addIcon} iconClass="h-5.5 w-4.75" onClick={onAdd} className="text-body" />
+        {onAdd && <ToolbarButton label="Add" icon={addIcon} iconClass="size-icon-md" onClick={onAdd} className="text-body" />}
       </div>
     </div>
   );
@@ -84,7 +84,7 @@ function SortMenu({ value, onChange }: { value: ItemSortMode; onChange: (mode: I
         onClick={() => setOpen((prev) => !prev)}
         className="flex h-11.25 cursor-pointer items-center gap-2.5 rounded-full bg-navy pr-4 pl-4 text-body whitespace-nowrap text-white hover:brightness-125"
       >
-        <img src={filterIcon} alt="" className="h-5 w-6.25" />
+        <img src={filterIcon} alt="" className="size-icon-lg object-contain" />
         Sort: {current.label}
       </button>
       {open && (

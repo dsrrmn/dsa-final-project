@@ -84,11 +84,15 @@ export function AuthTabs() {
   );
 }
 
-/** Centered display title (28px Inter) and grey subtitle under the tabs. */
-export function AuthHeading({ title, subtitle }: { title: string; subtitle: string }) {
+/**
+ * Centered title and grey subtitle. On Sign In / Register it is the page's display title (28px Inter).
+ * Inside a page that already has a page header (Edit Profile, Account Settings) pass inPage: it
+ * becomes the form card's title, so it never outranks the page title above it.
+ */
+export function AuthHeading({ title, subtitle, inPage = false }: { title: string; subtitle: string; inPage?: boolean }) {
   return (
     <div className="flex flex-col items-center gap-1.5 text-center">
-      <h1 className="type-display text-heading">{title}</h1>
+      {inPage ? <h2 className="type-card-title">{title}</h2> : <h1 className="type-display text-heading">{title}</h1>}
       <p className="type-subtitle">{subtitle}</p>
     </div>
   );

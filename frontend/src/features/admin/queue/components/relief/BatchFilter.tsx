@@ -48,7 +48,7 @@ export function BatchFilter({ batches, selected, onSelect }: BatchFilterProps) {
         onClick={() => setOpen((value) => !value)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`flex h-11.25 w-45 cursor-pointer items-center gap-3 rounded-[11px] border bg-card pr-4 pl-4.25 font-body text-body font-bold text-black transition-colors ${
+        className={`btn-filter w-45 cursor-pointer border bg-card text-black transition-colors ${
           open ? 'border-rq-menu-active' : 'border-navy hover:border-rq-menu-active'
         }`}
       >

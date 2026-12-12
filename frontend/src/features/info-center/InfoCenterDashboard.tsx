@@ -7,21 +7,21 @@ import { WeatherUpdateCarousel } from './components/WeatherUpdateCarousel';
 
 /**
  * Information Center - Dashboard (Figma 776:4097, flow screen 23).
+ * Two rows on one grid, so each row's cards start and end on the same lines:
+ * the two carousels beside First Aid Procedures, then the Go-Bag Checklist beside Emergency Hotlines.
  * The Outlet renders first-aid panels on top, so the dashboard stays mounted underneath.
  */
 export function InfoCenterDashboard() {
   return (
     <>
-      <div className="flex gap-section page-canvas">
-        <div className="flex shrink-0 grow-690 basis-info-main flex-col">
+      <div className="grid grid-cols-[minmax(var(--spacing-info-main),690fr)_minmax(var(--spacing-info-side),502fr)] gap-x-section gap-y-12 page-canvas">
+        <div className="flex flex-col gap-9.75">
           <WeatherUpdateCarousel />
-          <AwarenessCarousel className="mt-9.75" />
-          <GoBagChecklist className="mt-12.25" />
+          <AwarenessCarousel />
         </div>
-        <div className="flex shrink-0 grow-502 basis-info-side flex-col">
-          <FirstAidPanel />
-          <InfoHotlinesCard className="mt-11.5 mr-1.25 ml-2.75" />
-        </div>
+        <FirstAidPanel />
+        <GoBagChecklist />
+        <InfoHotlinesCard />
       </div>
       <Outlet />
     </>

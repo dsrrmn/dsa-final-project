@@ -95,12 +95,12 @@ export function MobileAdminQueuePage() {
   const viewedReleased = viewed ? releasedLabel(viewed.openedAt) : null;
 
   return (
-    <div className="flex flex-col bg-white px-4 pt-3.75 pb-8 font-sans">
+    <div className="flex flex-col bg-white px-4 pt-4 pb-8 font-sans">
       <div className="flex flex-col gap-2">
         <button
           type="button"
           onClick={() => setManagingSponsors(true)}
-          className="m-btn-compact w-full cursor-pointer rounded-full! border border-rq-outline bg-surface font-semibold text-black transition-colors hover:bg-rq-outline-hover"
+          className="m-btn-compact w-full cursor-pointer border border-rq-outline bg-surface text-black transition-colors hover:bg-rq-outline-hover"
         >
           <img src={ribbonIcon} alt="" width={19} height={19} />
           Manage Sponsors

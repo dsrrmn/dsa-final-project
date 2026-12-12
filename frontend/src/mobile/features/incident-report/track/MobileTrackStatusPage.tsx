@@ -111,10 +111,10 @@ export function MobileTrackStatusPage() {
 
   return (
     <section aria-labelledby="mobile-track-status-title" className="flex flex-col pt-3">
-      <h2 id="mobile-track-status-title" className="font-heading text-mobile-step-title font-black text-navy">
+      <h2 id="mobile-track-status-title" className="m-type-card-title text-navy">
         Active &amp; Recent Incident Tickets
       </h2>
-      <p className="text-mobile-priority font-light text-ticket-ink">Live dispatch updates from Barangay 1 Action Center</p>
+      <p className="mt-0.5 m-type-subtitle text-ticket-ink">Live dispatch updates from Barangay 1 Action Center</p>
       <label className={`mt-3 flex items-center gap-3 px-6 ${CONTROL}`}>
         <img src={searchIcon} alt="" className="size-5 shrink-0" />
         <input
@@ -134,8 +134,8 @@ export function MobileTrackStatusPage() {
           placeholder="All Statuses"
           onChange={setStatusFilter}
           className="w-mobile-status-filter"
-          controlClass="h-mobile-status-filter-h w-full rounded-search border border-ticket-control-border bg-ticket-control px-6 text-lg text-navy outline-none"
-          optionClass="px-5 py-2 text-mobile-field text-black"
+          controlClass="min-h-[38px] w-full rounded-lg border border-ticket-control-border bg-ticket-control px-3.5 m-type-button text-navy outline-none"
+          optionClass="px-3.5 py-2 m-type-body text-black"
         />
         {categoryFilter && (
           <button

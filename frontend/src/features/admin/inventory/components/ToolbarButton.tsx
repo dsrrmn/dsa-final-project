@@ -12,9 +12,9 @@ export function ToolbarButton({ label, icon, iconClass, onClick, className = '' 
     <button
       type="button"
       onClick={onClick}
-      className={`flex h-11.25 cursor-pointer items-center gap-2.5 rounded-full bg-navy pr-4 pl-4 text-body whitespace-nowrap text-white hover:brightness-125 ${className}`}
+      className={`btn-compact cursor-pointer bg-navy px-4 text-white hover:brightness-125 ${className}`}
     >
-      <img src={icon} alt="" className={iconClass} />
+      <img src={icon} alt="" className={`object-contain ${iconClass}`} />
       {label}
     </button>
   );

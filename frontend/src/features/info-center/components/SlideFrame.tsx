@@ -9,13 +9,13 @@ interface SlideFrameProps {
   children: ReactNode;
 }
 
-/** 233px carousel card with the blue arrows centered on each side. */
+/** Carousel card (at least 233px, sharing its column's height) with the blue arrows centered on each side. */
 export function SlideFrame({ label, onPrevious, onNext, className = '', children }: SlideFrameProps) {
   return (
     <section
       aria-roledescription="carousel"
       aria-label={label}
-      className={`relative h-info-slide overflow-hidden shadow-raised ${className}`}
+      className={`relative min-h-info-slide flex-1 overflow-hidden shadow-raised ${className}`}
     >
       {children}
       <CarouselArrow direction="previous" onClick={onPrevious} className="absolute top-1/2 left-4 -translate-y-1/2" />

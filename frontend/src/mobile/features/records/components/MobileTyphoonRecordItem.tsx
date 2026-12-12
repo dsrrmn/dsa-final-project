@@ -30,7 +30,7 @@ export function MobileTyphoonRecordItem({ record, highlighted, onOpen }: MobileT
           <MobileImpactBadge impact={record.impact} />
         </span>}
       </span>
-      <img src={chevronIcon} alt="" className="size-3 shrink-0" />
+      <img src={chevronIcon} alt="" className="size-mobile-icon-xs shrink-0" />
     </button>
   );
 }

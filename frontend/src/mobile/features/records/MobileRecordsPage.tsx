@@ -31,11 +31,11 @@ export function MobileRecordsPage() {
   const open = filteredRecords.find((record) => record.id === openId) ?? null;
 
   return (
-    <div className="flex flex-1 flex-col px-3.5 pt-4 pb-4">
-      <section aria-label="Historical disaster records" className="flex flex-1 flex-col rounded-sheet bg-card px-3.5 pt-6 pb-6 shadow-raised">
-        <div className="flex gap-2.5 px-2">
-          <label className="flex h-mobile-records-search flex-1 items-center gap-2.5 rounded-mobile-record bg-surface px-3 shadow-inset">
-            <img src={searchIcon} alt="" className="size-4.5" />
+    <div className="flex flex-1 flex-col px-4 pt-4 pb-6">
+      <section aria-label="Historical disaster records" className="flex flex-1 flex-col rounded-sheet bg-card px-4 pt-6 pb-6 shadow-raised">
+        <div className="flex gap-2.5">
+          <label className="flex h-mobile-records-search min-w-0 flex-1 items-center gap-2.5 rounded-mobile-record bg-surface px-3 shadow-inset">
+            <img src={searchIcon} alt="" className="size-mobile-icon-md" />
             <input
               type="search"
               value={query}
@@ -51,10 +51,10 @@ export function MobileRecordsPage() {
               onClick={() => setYearOpen((current) => !current)}
               aria-haspopup="listbox"
               aria-expanded={yearOpen}
-              className="flex h-mobile-records-search w-mobile-year-filter shrink-0 cursor-pointer items-center justify-between rounded-mobile-record border border-outline bg-card pr-1.5 pl-4 text-xs font-semibold text-filter-ink shadow-chip"
+              className="m-btn-compact w-mobile-year-filter shrink-0 cursor-pointer justify-between border border-outline bg-card pr-2 text-filter-ink shadow-chip"
             >
               {selectedYear ?? 'All years'}
-              <img src={arrowDownIcon} alt="" className="size-4" />
+              <img src={arrowDownIcon} alt="" className="size-mobile-icon-sm" />
             </button>
             {yearOpen && (
               <div role="listbox" aria-label="Filter by year" className="absolute top-full right-0 z-50 mt-1 max-h-48 w-28 overflow-y-auto rounded-card border border-outline bg-card py-1 shadow-raised">
@@ -70,7 +70,7 @@ export function MobileRecordsPage() {
             )}
           </div>
         </div>
-        <p className="mt-2 px-2 m-type-caption text-placeholder">
+        <p className="mt-2 m-type-caption text-placeholder">
           Some sources document Northern Albay events, not Bacacay-specific impacts.
         </p>
         <ul className="mt-6 flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto pb-4">

@@ -41,7 +41,7 @@ export function CategoryTag({ children }: { children: ReactNode }) {
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'navy' | 'danger' };
 
-const BUTTON = 'inline-flex h-control-compact shrink-0 cursor-pointer items-center justify-center rounded-feature px-5 font-heading text-body font-semibold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const BUTTON = 'btn-compact shrink-0 cursor-pointer px-5 transition disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
 /** Pill Button (Figma 283:2860): navy, or red for Recall. */
 export function PillButton({ tone = 'navy', className = '', type = 'button', ...props }: ButtonProps) {

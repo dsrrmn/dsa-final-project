@@ -26,7 +26,7 @@ export function MobileGoBagCard() {
     <section aria-labelledby="mobile-go-bag-title" className="shrink-0 overflow-hidden rounded-info bg-white shadow-raised">
       <header className="flex h-10.25 items-center gap-2.5 bg-navy pl-3.25">
         <img src={schoolBagIcon} alt="" className="size-5.5" />
-        <h2 id="mobile-go-bag-title" className="text-white font-body text-mobile-info-header font-extrabold tracking-mobile-info uppercase">
+        <h2 id="mobile-go-bag-title" className="text-white m-type-section-header">
           Emergency Go-Bag Checklist
         </h2>
       </header>

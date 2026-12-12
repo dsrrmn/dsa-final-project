@@ -18,12 +18,12 @@ export function MobileInfoHotlinesCard() {
         <img src={phoneIcon} alt="" className="size-8.25" />
         <h2
           id="mobile-info-hotlines-title"
-          className="text-navy font-body text-mobile-info-header font-extrabold tracking-mobile-info uppercase"
+          className="text-navy m-type-section-header"
         >
           Emergency Hotlines
         </h2>
       </header>
-      <ul className="mt-3.75 flex flex-col gap-2.5 px-4.25">
+      <ul className="mt-4 flex flex-col gap-2.5 px-4">
         {barangayHotlines.map((hotline) => (
           <li key={hotline.id}>
             <MobileHotlineItem hotline={hotline} tone="dark" compact />
@@ -32,7 +32,7 @@ export function MobileInfoHotlinesCard() {
       </ul>
       <Link
         to={withBase(hotlinesPath('police'))}
-        className="m-btn mx-3.25 mt-2.5 flex rounded-mobile-info-pill bg-ink font-heading font-bold text-white shadow-raised"
+        className="m-btn mx-4 mt-3 flex bg-ink text-white shadow-raised"
       >
         See More Hotlines →
       </Link>

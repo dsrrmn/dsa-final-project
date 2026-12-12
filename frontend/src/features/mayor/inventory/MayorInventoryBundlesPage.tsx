@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchBundles, toUiBundle } from '../../../services/inventoryApi';
 import { archiveBundle } from '../../../services/inventoryArchive';
-import { AddBundleModal } from '../../admin/inventory/components/AddBundleModal';
 import { BundleArchiveModal } from '../../admin/inventory/components/BundleArchiveModal';
 import { BundleCard } from '../../admin/inventory/components/BundleCard';
 import { ReadyBundlesHero } from '../../admin/inventory/components/ReadyBundlesHero';
@@ -10,10 +9,9 @@ import { BundlesHeader } from '../../admin/inventory/components/BundlesHeader';
 
 type LoadedBundle = ReturnType<typeof toUiBundle>;
 
-/** Inventory - Bundles tab (Figma 2370:6465): assembled bundles ready for deployment, with Add, View, Edit, Archive. */
+/** Inventory - Bundles tab (Figma 2370:6465) for the Mayor: View and Archive, without Add or Edit bundle. */
 export function MayorInventoryBundlesPage() {
   const [bundles, setBundles] = useState<LoadedBundle[]>([]);
-  const [formBundle, setFormBundle] = useState<'add' | LoadedBundle | null>(null);
   const [viewingBundle, setViewingBundle] = useState<LoadedBundle | null>(null);
   const [archivingId, setArchivingId] = useState<number | null>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
@@ -52,7 +50,7 @@ export function MayorInventoryBundlesPage() {
     <>
       <BundlesHeader />
       <div className="flex flex-col page-canvas">
-        <ReadyBundlesHero total={totalReady} onAdd={() => setFormBundle('add')} onArchive={() => setArchiveOpen(true)} />
+        <ReadyBundlesHero total={totalReady} onArchive={() => setArchiveOpen(true)} />
         {error && (
           <div className="mt-4 rounded-info border border-red-300 bg-red-50 px-4 py-2.5 text-subtitle font-medium text-red-700">
             {error}
@@ -60,7 +58,7 @@ export function MayorInventoryBundlesPage() {
         )}
         {bundles.length === 0 ? (
           <p className="mt-6 text-subtitle font-medium text-legend-ink/60">
-            No bundles available yet. Click &ldquo;Add&rdquo; to assemble relief bundles.
+            No bundles available yet.
           </p>
         ) : (
           <ul aria-label="Available bundles" className="mt-6 flex flex-col gap-5 px-1">
@@ -76,19 +74,7 @@ export function MayorInventoryBundlesPage() {
             bundle={viewingBundle}
             archiving={archivingId === viewingBundle.backendId}
             onClose={() => setViewingBundle(null)}
-            onEdit={() => {
-              const target = viewingBundle;
-              setViewingBundle(null);
-              setFormBundle(target);
-            }}
             onArchive={() => void handleArchive(viewingBundle)}
-          />
-        )}
-        {formBundle && (
-          <AddBundleModal
-            bundle={formBundle === 'add' ? undefined : formBundle}
-            onClose={() => setFormBundle(null)}
-            onSaved={() => void loadBundles()}
           />
         )}
         {archiveOpen && (

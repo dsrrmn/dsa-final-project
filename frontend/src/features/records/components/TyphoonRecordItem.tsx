@@ -34,7 +34,7 @@ export function TyphoonRecordItem({ record, selected, onSelect }: TyphoonRecordI
           <ImpactBadge impact={record.impact} />
         </span>}
       </span>
-      <img src={chevronIcon} alt="" className={`size-5 shrink-0 ${selected ? '' : 'opacity-70'}`} />
+      <img src={chevronIcon} alt="" className={`size-icon-md shrink-0 ${selected ? '' : 'opacity-70'}`} />
     </button>
   );
 }

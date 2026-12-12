@@ -12,7 +12,7 @@ function MobileFactSlide({ fact, onOpen }: { fact: FactSlide; onOpen: (facts: Mo
     <>
       <img src={fact.image} alt="" className="absolute inset-0 size-full object-cover" />
       <span className="absolute inset-0 bg-linear-to-b from-mobile-facts-from to-mobile-facts-to" />
-      <span className="relative px-8 pb-2 text-center font-heading text-base leading-8.75 font-bold text-white">{fact.title}</span>
+      <span className="relative px-8 pb-6 text-center m-type-card-title text-white">{fact.title}</span>
     </>
   );
   const { facts } = fact;
@@ -44,9 +44,9 @@ export function MobileFactsCarousel() {
         <>
           <img src={awarenessMap} alt="" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-linear-to-r from-awareness-from from-23% to-awareness-to opacity-75" />
-          <div className="relative flex flex-col items-center pt-3.75">
-            <img src={ideaIcon} alt="" className="size-23.5" />
-            <h2 className="-mt-0.5 px-2 text-center font-body text-base leading-8.75 font-bold text-slide-ink">
+          <div className="relative flex flex-col items-center px-6 pt-3">
+            <img src={ideaIcon} alt="" className="size-20" />
+            <h2 className="mt-1 text-center m-type-card-title text-slide-ink">
               {AWARENESS_TITLE}
             </h2>
           </div>

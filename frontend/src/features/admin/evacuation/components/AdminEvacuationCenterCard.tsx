@@ -205,7 +205,7 @@ export function AdminEvacuationCenterCard({
         role="switch"
         aria-checked={center.isFull}
         onClick={() => toggleEvacuationCenterFull(center.id)}
-        className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+        className={`btn-compact w-full cursor-pointer justify-between transition-colors ${
           center.isFull
             ? 'bg-danger text-white hover:brightness-110'
             : 'bg-ink text-white hover:brightness-110'

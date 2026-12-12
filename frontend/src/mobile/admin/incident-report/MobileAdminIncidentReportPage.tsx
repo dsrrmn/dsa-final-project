@@ -161,11 +161,11 @@ export function MobileAdminIncidentReportPage({ readOnly = false }: { readOnly?:
   };
 
   return (
-    <section aria-labelledby="mobile-admin-tickets-title" className="flex flex-col px-6 pt-6 pb-8">
-      <h2 id="mobile-admin-tickets-title" className="text-navy m-type-page-title">
+    <section aria-labelledby="mobile-admin-tickets-title" className="flex flex-col px-4 pt-4 pb-8">
+      <h2 id="mobile-admin-tickets-title" className="text-navy m-type-card-title">
         Active &amp; Recent Incident Tickets
       </h2>
-      <p className="mt-0.5 text-sm text-ticket-ink">Live dispatch updates from Barangay Action Center</p>
+      <p className="mt-0.5 m-type-subtitle text-ticket-ink">Live dispatch updates from Barangay Action Center</p>
 
       <div className="mt-4 flex gap-2">
         <label className="flex h-9.5 min-w-0 flex-1 items-center gap-2 rounded-full bg-card pl-3 shadow-raised focus-within:ring-2 focus-within:ring-primary">

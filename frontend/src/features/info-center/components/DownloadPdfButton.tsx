@@ -28,9 +28,9 @@ export function DownloadPdfButton({ guide }: DownloadPdfButtonProps) {
       disabled={downloading}
       onClick={() => void handleDownload()}
       aria-label={`Download ${guide.title} as PDF`}
-      className="h-14 w-full shrink-0 gap-3.5 rounded-info font-heading text-card-title font-bold shadow-raised"
+      className="btn w-full shrink-0 shadow-raised"
     >
-      <img src={downloadIcon} alt="" className="size-8" />
+      <img src={downloadIcon} alt="" className="size-5" />
       {downloading ? 'Preparing PDF...' : 'Download PDF'}
     </Button>
   );

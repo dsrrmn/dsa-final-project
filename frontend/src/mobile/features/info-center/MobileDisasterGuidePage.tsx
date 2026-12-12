@@ -48,10 +48,10 @@ function MobileDisasterGuidePage({ guide }: { guide: DisasterGuide }) {
   };
 
   return (
-    <div className="flex flex-col px-2.75 pt-3 pb-6">
+    <div className="flex flex-col px-4 pt-4 pb-6">
       <article className="flex h-mobile-guide-card flex-col overflow-hidden rounded-info bg-white shadow-raised">
         <header className="flex h-11.5 shrink-0 items-center border-b border-ink px-6.25">
-          <h2 className="font-body text-xl leading-4.25 font-extrabold tracking-mobile-info text-navy uppercase">{guide.title}</h2>
+          <h2 className="m-type-section-header text-navy">{guide.title}</h2>
         </header>
 
         <div
@@ -95,12 +95,12 @@ function MobileDisasterGuidePage({ guide }: { guide: DisasterGuide }) {
               className="h-mobile-guide-image-bottom w-full rounded-mobile-guide-image object-cover object-top shadow-mobile-info-inset"
             />
           </div>
-          <div className="mt-3 flex flex-col gap-6 font-body text-mobile-info-guide tracking-[-0.01em] text-black">
+          <div className="mt-3 flex flex-col gap-5 m-type-body text-black">
             {content.intro && <p className="font-bold italic">{content.intro}</p>}
             {content.sections.map((section) => (
               <section key={section.title}>
-                <h2 className="font-bold">{section.title}</h2>
-                <ul className="list-disc pl-6">
+                <h2 className="m-type-card-title">{section.title}</h2>
+                <ul className="mt-1 flex list-disc flex-col gap-1 pl-6">
                   {section.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -110,13 +110,13 @@ function MobileDisasterGuidePage({ guide }: { guide: DisasterGuide }) {
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-mobile-tab-border px-2.5 py-2">
+        <div className="shrink-0 border-t border-mobile-tab-border px-4 py-3">
           <button
             type="button"
             disabled={downloading}
             onClick={() => void handleDownload()}
             aria-label={`Download ${guide.title} as PDF`}
-            className="m-btn-compact w-full cursor-pointer rounded-info bg-primary font-heading text-xs font-bold text-white shadow-raised hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            className="m-btn-compact w-full cursor-pointer bg-primary text-white shadow-raised hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <img src={downloadIcon} alt="" className="size-4.25" />
             {downloading ? 'Preparing PDF...' : 'Download PDF'}

@@ -46,7 +46,7 @@ export function MobileShortfallsCard({ rows, totalEvacuees }: { rows: readonly S
   return (
     <section aria-labelledby="mayor-lacking-title" className="flex flex-col gap-3 rounded-[14px] border border-mobile-tab-border bg-white p-4">
       <header className="flex flex-col gap-0.5">
-        <h2 id="mayor-lacking-title" className="text-mayor-title uppercase m-type-section-header">
+        <h2 id="mayor-lacking-title" className="text-mayor-title m-type-card-title">
           What&apos;s lacking in the inventory
         </h2>
         <p className="text-mayor-subtitle m-type-subtitle">

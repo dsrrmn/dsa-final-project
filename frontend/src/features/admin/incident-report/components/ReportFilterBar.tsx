@@ -27,9 +27,9 @@ export function ReportFilterBar({ filters, onChange }: ReportFilterBarProps) {
   const set = <K extends keyof ReportFilters>(key: K, value: ReportFilters[K]) => onChange({ ...filters, [key]: value });
 
   return (
-    <div className="mt-3 flex h-26 items-center gap-2 rounded-search bg-card px-5.75 shadow-raised">
-      <label className="flex h-14.75 min-w-97 flex-1 items-center gap-2 rounded-search border border-filter-border pl-3 focus-within:border-primary">
-        <img src={searchIcon} alt="" className="size-6 shrink-0" />
+    <div className="mt-3 flex items-center gap-2 rounded-card bg-card p-card shadow-raised">
+      <label className="flex h-control-compact min-w-97 flex-1 items-center gap-2 rounded-search border border-filter-border pl-3 focus-within:border-primary">
+        <img src={searchIcon} alt="" className="size-5 shrink-0" />
         <input
           type="search"
           value={filters.search}

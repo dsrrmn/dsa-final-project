@@ -51,7 +51,7 @@ export function MobileInventoryItemsPage({ readOnly = false, itemsPath = ADMIN_R
   const category = readCategory(params.get('category'));
   const [items, setItems] = useState<EditableItem[]>([]);
   const [query, setQuery] = useState('');
-  const [sortMode, setSortMode] = useState<ItemSortMode>('default');
+  const [sortMode, setSortMode] = useState<ItemSortMode>(readOnly ? 'qty-asc' : 'default');
   const [form, setForm] = useState<'add' | EditableItem | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -161,7 +161,7 @@ export function MobileInventoryItemsPage({ readOnly = false, itemsPath = ADMIN_R
                 key={chip.key}
                 to={chip.key === 'all' ? itemsPath : `${itemsPath}?category=${chip.key}`}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-11 items-center rounded-[20px] px-2.25 text-inv-2xs font-semibold ${
+                className={`m-chip ${
                   active ? 'bg-navy text-white' : 'border border-mobile-tab-border bg-white text-navy'
                 }`}
               >

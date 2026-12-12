@@ -14,7 +14,7 @@ export function MobileFirstAidCard() {
         <img src={firstAidIcon} alt="" className="h-5 w-auto" />
         <h2
           id="mobile-first-aid-title"
-          className="text-navy font-body text-mobile-info-header font-extrabold tracking-mobile-info uppercase"
+          className="text-navy m-type-section-header"
         >
           First Aid Procedures
         </h2>
@@ -29,7 +29,7 @@ export function MobileFirstAidCard() {
               <span className="flex w-8 shrink-0 justify-center">
                 <img src={procedure.icon} alt="" className="h-7 w-auto" />
               </span>
-              <span className="ml-4.5 flex-1 font-body text-xs leading-4.25 font-extrabold tracking-mobile-info text-white uppercase">
+              <span className="ml-4.5 min-w-0 flex-1 m-type-row-title font-bold tracking-wide text-white uppercase">
                 {procedure.label}
               </span>
               <img src={playIcon} alt="" className="h-4.5 w-auto" />

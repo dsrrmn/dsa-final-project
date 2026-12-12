@@ -8,7 +8,8 @@ type LoadedBundle = ReturnType<typeof toUiBundle>;
 interface ViewBundleModalProps {
   bundle: LoadedBundle;
   onClose: () => void;
-  onEdit: () => void;
+  /** Left out in the Mayor view, which hides Edit bundle. */
+  onEdit?: () => void;
   onArchive: () => void;
   archiving?: boolean;
 }
@@ -80,14 +81,16 @@ export function ViewBundleModal({ bundle, onClose, onEdit, onArchive, archiving 
             variant="plain"
             size="form"
             disabled={archiving}
-            className="w-55.5 rounded-field border-[1.5px]! border-archive-border! bg-white text-archive-ink! hover:bg-red-50"
+            className={`${onEdit ? 'w-55.5' : 'flex-1'} rounded-field border-[1.5px]! border-archive-border! bg-white text-archive-ink! hover:bg-red-50`}
             onClick={onArchive}
           >
             {archiving ? 'Archiving...' : 'Archive'}
           </Button>
-          <Button variant="navy" size="form" className="flex-1 rounded-field" onClick={onEdit}>
-            Edit bundle
-          </Button>
+          {onEdit && (
+            <Button variant="navy" size="form" className="flex-1 rounded-field" onClick={onEdit}>
+              Edit bundle
+            </Button>
+          )}
         </div>
       </div>
     </Modal>

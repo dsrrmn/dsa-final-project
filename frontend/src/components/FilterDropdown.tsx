@@ -20,9 +20,9 @@ interface FilterDropdownProps {
 
 const VARIANTS: Record<FilterDropdownVariant, string> = {
   outlined:
-    'h-control-compact w-records-filter rounded-pill border border-outline bg-card px-compact-x type-button text-filter-ink shadow-chip hover:bg-white',
+    'btn-filter w-records-filter border border-outline bg-card text-filter-ink shadow-chip hover:bg-white',
   raised:
-    'h-control-compact w-49.75 rounded-search border border-ticket-control-border bg-ticket-control px-compact-x type-button text-navy hover:bg-white',
+    'btn-filter w-49.75 border border-ticket-control-border bg-ticket-control text-navy hover:bg-white',
 };
 
 /** Dropdown trigger with optional interactive listbox menu. */
@@ -64,7 +64,7 @@ export function FilterDropdown({
         onClick={handleClick}
         aria-haspopup="listbox"
         aria-expanded={options ? open : undefined}
-        className={`flex shrink-0 cursor-pointer items-center justify-between gap-2 ${VARIANTS[variant]}`}
+        className={`shrink-0 cursor-pointer ${VARIANTS[variant]}`}
       >
         <span className="truncate">{currentLabel}</span>
         <img src={arrowDownIcon} alt="" className="size-4.5" />

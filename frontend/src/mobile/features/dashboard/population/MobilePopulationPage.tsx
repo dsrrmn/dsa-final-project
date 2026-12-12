@@ -38,13 +38,13 @@ export function MobilePopulationPage({ onBack }: MobilePopulationPageProps) {
   else status = `Share of the barangay population · as of ${data.asOfLabel ?? '—'}`;
 
   return (
-    <div className="flex flex-1 flex-col bg-mobile-page px-2 pt-4 pb-8">
+    <div className="flex flex-1 flex-col bg-mobile-page px-4 pt-4 pb-8">
       <div className="flex items-center gap-3.5 px-2">
         <BackButton onClick={onBack} tone="dark" />
         <h2 className="text-navy uppercase m-type-page-title">{view.tabLabel}</h2>
       </div>
 
-      <section className="mt-3.5 flex flex-col rounded-sheet bg-card px-3.5 pt-4 pb-6 shadow-raised">
+      <section className="mt-3.5 flex flex-col rounded-sheet bg-card px-4 pt-4 pb-6 shadow-raised">
         <div role="tablist" aria-label="Demographic group" className="grid grid-cols-2 gap-x-4 gap-y-1.75">
           {DEMOGRAPHIC_VIEWS.map((item) => (
             <MobilePopulationTab key={item.key} view={item} active={item.key === activeKey} onSelect={() => select(item.key)} />
