@@ -100,7 +100,7 @@ export function AdminEvacuationCenterCard({
               value={center.evacuees}
               onChange={(e) => {
                 const val = Number.parseInt(e.target.value, 10);
-                if (!Number.isNaN(val)) updateEvacuationCenter(center.id, { evacuees: val });
+                if (!Number.isNaN(val) && val >= 0 && val <= 100_000) updateEvacuationCenter(center.id, { evacuees: val });
               }}
               aria-label={`Evacuees at ${center.name}`}
               className="w-full min-w-0 border-x border-black/10 py-1 text-center text-xs font-bold text-ink tabular-nums focus:outline-none"
@@ -124,7 +124,7 @@ export function AdminEvacuationCenterCard({
             value={center.capacity}
             onChange={(e) => {
               const val = Number.parseInt(e.target.value, 10);
-              if (!Number.isNaN(val) && val > 0) updateEvacuationCenter(center.id, { capacity: val });
+              if (!Number.isNaN(val) && val > 0 && val <= 100_000) updateEvacuationCenter(center.id, { capacity: val });
             }}
             aria-label={`Capacity at ${center.name}`}
             className="w-full rounded-lg border border-black/12 bg-white px-2.5 py-1 text-xs font-bold text-ink tabular-nums focus:border-primary focus:outline-none"
