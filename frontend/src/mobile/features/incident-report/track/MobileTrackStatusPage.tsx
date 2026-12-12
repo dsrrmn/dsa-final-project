@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { formatDateTime } from '../../../../lib/dates';
 import arrowDownIcon from '../../../../assets/records/arrow-down.svg';
 import { listIncidents, subscribeToIncidentChanges } from '../../../../services/api';
 import type { IncidentResponseDto } from '../../../../features/incident-report/types';
@@ -25,12 +26,7 @@ function formatCategoryLabel(category: string): string {
 function formatReportedTime(iso: string): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
-  return parsed.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+  return formatDateTime(parsed);
 }
 
 function mapDtoToTicket(dto: IncidentResponseDto): IncidentTicket {

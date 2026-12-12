@@ -413,8 +413,8 @@ public class AdminReliefQueueController {
 
         ReliefBatch batch = batchMap.get(r.batchOrFirst());
         // Looked up once per bundle, not once per household.
-        ReliefBundleService.PackageView pack = batch == null || batch.getBundleId() == null
-                ? null : packs.computeIfAbsent(batch.getBundleId(), bundles::describe);
+        Long packId = bundles.bundleIdFor(r, batch, null);
+        ReliefBundleService.PackageView pack = packId == null ? null : packs.computeIfAbsent(packId, bundles::describe);
 
         return new RequestRow(
                 r.getId(), r.getDisplayReference(), ReliefBatchService.toNameCase(r.getRepresentativeName()),

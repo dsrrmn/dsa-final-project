@@ -10,10 +10,12 @@ export interface DemographicRecord {
   infantsToddlers: number;
   pregnantWomen: number;
   updatedAt: string | null;
+  /** Persons with disability by type name (VISUAL, HEARING, ...). */
+  disabilityBreakdown: Record<string, number>;
 }
 
 /** Body of an update. infantsToddlers is the Infants and Minors count. */
-export type DemographicInput = Omit<DemographicRecord, 'id' | 'updatedAt'>;
+export type DemographicInput = Omit<DemographicRecord, 'id' | 'updatedAt' | 'disabilityBreakdown'>;
 
 /** Barangay-wide totals, as GET /api/demographics/summary returns them. */
 interface DemographicSummaryResponse {
@@ -24,6 +26,7 @@ interface DemographicSummaryResponse {
   infantsToddlers: number;
   pregnantWomen: number;
   asOf: string | null;
+  disabilityBreakdown?: Record<string, number>;
 }
 
 export const fetchDemographicSummary = () => apiFetch<DemographicSummaryResponse>('/demographics/summary');
@@ -40,6 +43,8 @@ export interface RegistrationPerson {
   birthday: string;
   /** Ticked sector ids: child, senior, pwd, pregnant. */
   sectors: string[];
+  /** A disability type name, read by the server only when pwd is ticked. */
+  disabilityType?: string;
 }
 
 /** What one registration added to the totals. */

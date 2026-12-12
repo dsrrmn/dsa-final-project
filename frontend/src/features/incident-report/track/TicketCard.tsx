@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { formatDateTime } from '../../../lib/dates';
 import { addIncidentFollowUp, buildApiAssetUrl, updateIncidentStatus } from '../../../services/api';
 import type { IncidentTicket } from '../../../types/dashboard';
 import { TicketCategoryChip } from './TicketCategoryChip';
@@ -19,12 +20,7 @@ const ADMIN_STATUS_OPTIONS = ['PENDING', 'VERIFIED', 'DISPATCHED', 'IN_PROGRESS'
 function formatTimelineDate(iso: string): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
-  return parsed.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+  return formatDateTime(parsed);
 }
 
 /** Ticket card on Track Status with expandable timeline, follow-up submission, evidence links, and admin action/dispatch controls. */

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { priorityPillClass } from '../../../../features/queue/priorityStyle';
+import { formatDate as formatMdy } from '../../../../lib/dates';
 import { searchByName, type NameSearchResult } from '../../../../services/reliefRequests';
 import { MobileBottomSheet } from './MobileBottomSheet';
 
@@ -14,8 +15,7 @@ const PRIORITY_LABEL: Record<string, string> = { HIGH: 'High', MEDIUM: 'Medium',
 
 const formatDate = (iso: string | null) => {
   if (!iso) return 'To be announced';
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  return formatMdy(iso);
 };
 
 const formatTime = (time: string) => {

@@ -4,6 +4,8 @@ import checkboxIcon from '../../../assets/auth/checkbox.svg';
 import chevronDownIcon from '../../../assets/auth/chevron-down.svg';
 import eyeIcon from '../../../assets/auth/eye.svg';
 import uploadIcon from '../../../assets/auth/upload.svg';
+import { autoCategoryLabel } from '../age';
+import { DISABILITY_TYPES } from '../disability';
 
 /** Input box of the Auth/Field component (Figma 259:2344): standard 46px control, 14px side padding, 8px radius. */
 const BOX =
@@ -338,16 +340,53 @@ export function IdUpload({ title, hint = 'JPG or PNG, up to 5 MB', file, onChang
   );
 }
 
-export type VulnerableSector = 'child' | 'senior' | 'pwd' | 'pregnant';
+/** Only what can't be told from a birthday is ticked. Child and Senior follow from the birthday. */
+export type VulnerableSector = 'pwd' | 'pregnant';
 
 const SECTORS: readonly { id: VulnerableSector; label: string }[] = [
-  { id: 'child', label: 'Child (below 18)' },
-  { id: 'senior', label: 'Senior citizen (60+)' },
   { id: 'pwd', label: 'PWD' },
   { id: 'pregnant', label: 'Pregnant' },
 ];
 
-/** Auth/Vulnerable sectors: "Check all that apply" grid of four checkboxes. */
+/** Note under a birthday field saying which group the age puts the person in (nothing for ages 18 to 59). */
+export function AutoCategoryNote({ birthday }: { birthday: string }) {
+  const label = autoCategoryLabel(birthday);
+  if (!label) return null;
+  return <p className="type-caption text-auth-muted">Automatically categorized as {label}.</p>;
+}
+
+/** Disability type dropdown, plus a text box when "Other" is chosen. Shown only to someone who ticked PWD. */
+export function DisabilityFields({
+  type,
+  other,
+  onType,
+  onOther,
+  errors = {},
+}: {
+  type: string;
+  other: string;
+  onType: (value: string) => void;
+  onOther: (value: string) => void;
+  errors?: { disabilityType?: string; disabilityOther?: string };
+}) {
+  return (
+    <div className="flex w-full flex-col gap-form-row">
+      <SelectInput
+        label="Type of disability"
+        placeholder="Select the type of disability"
+        options={DISABILITY_TYPES}
+        value={type}
+        onChange={onType}
+        error={errors.disabilityType}
+      />
+      {type === 'OTHER' && (
+        <TextInput label="Describe the disability" placeholder="e.g. Autism spectrum" value={other} onChange={onOther} error={errors.disabilityOther} />
+      )}
+    </div>
+  );
+}
+
+/** Auth/Vulnerable sectors: "Check all that apply" grid of checkboxes. */
 export function VulnerableSectors({
   value,
   onChange,

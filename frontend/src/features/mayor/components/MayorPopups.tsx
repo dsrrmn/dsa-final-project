@@ -13,6 +13,7 @@ import {
   type MovementLog,
   type Shortfall,
 } from '../../../data/mayor/dashboard';
+import { formatDate } from '../../../lib/dates';
 import { activityTime } from '../useMayorDashboard';
 import { InputField, SelectField } from './FormControls';
 import { MayorModal } from './MayorModal';
@@ -186,7 +187,7 @@ function coverageText(row: Shortfall): string {
 function formatExpiration(value: string | null): string {
   if (!value) return 'None';
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return Number.isNaN(date.getTime()) ? value : formatDate(date);
 }
 
 function formatAdded(value: string | null): string {
@@ -194,7 +195,7 @@ function formatAdded(value: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-  return ` · Added ${time}, ${date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: '2-digit' })}`;
+  return ` · Added ${time}, ${formatDate(date)}`;
 }
 
 export function ItemDetailsModal({

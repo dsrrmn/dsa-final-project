@@ -13,6 +13,10 @@ import { MobileFirstAidRoute } from './features/info-center/MobileFirstAidRoute'
 import { MobileInfoCenterHome } from './features/info-center/MobileInfoCenterHome';
 import { MobileInfoCenterLayout } from './features/info-center/MobileInfoCenterLayout';
 import { MobileDisasterGuideRoute } from './features/info-center/MobileDisasterGuidePage';
+import { RequireSession } from '../features/auth/RequireSession';
+import { AccountEditorPage } from '../features/admin/accounts/AccountEditorPage';
+import { EditProfilePage } from '../features/account/EditProfilePage';
+import { AccountSettingsPage } from '../features/account/AccountSettingsPage';
 import { MOBILE_ADMIN_NAV } from './data/mobileAdminNavigation';
 import { MobileAdminDashboardPage } from './admin/dashboard/MobileAdminDashboardPage';
 import { MobileAdminEvacuationPage } from './admin/evacuation/MobileAdminEvacuationPage';
@@ -70,6 +74,9 @@ export function createMobileRouter() {
             { path: '*', element: <Navigate to={ADMIN_ROUTES.inventoryDashboard} replace /> },
           ],
         },
+        { path: ADMIN_ROUTES.accounts, element: <RequireSession roles={['ADMIN']}><AccountEditorPage /></RequireSession> },
+        { path: ADMIN_ROUTES.editProfile, element: <RequireSession><EditProfilePage /></RequireSession> },
+        { path: ADMIN_ROUTES.accountSettings, element: <RequireSession><AccountSettingsPage /></RequireSession> },
         { path: '*', element: <Navigate to={ADMIN_ROUTES.dashboard} replace /> },
       ],
     },
@@ -104,6 +111,8 @@ export function createMobileRouter() {
           ],
         },
         { path: ROUTES.queue, element: <MobileQueuePage /> },
+        { path: ROUTES.editProfile, element: <RequireSession><EditProfilePage /></RequireSession> },
+        { path: ROUTES.accountSettings, element: <RequireSession><AccountSettingsPage /></RequireSession> },
         { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },
       ],
     },

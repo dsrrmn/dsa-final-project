@@ -5,10 +5,13 @@ import { describeApiError } from '../../services/api';
 import { composeAddress, PUROK_OPTIONS } from '../../services/auth';
 import { countRegistration } from '../../services/demographics';
 import { refreshDemographics } from '../dashboard/demographicsStore';
-import { AuthHeading, SwitchLink } from './components/AuthChrome';
+import { AuthHeading } from './components/AuthChrome';
+import { disabilityErrors, SEX_OPTIONS } from './disability';
 import {
   AuthCheckbox,
+  AutoCategoryNote,
   DateInput,
+  DisabilityFields,
   FormSection,
   IdUpload,
   NumberInput,
@@ -20,9 +23,9 @@ import {
   type VulnerableSector,
 } from './components/AuthFields';
 import { HouseholdMemberCard } from './components/HouseholdMemberCard';
-import { emptyMember, memberErrors, type HouseholdMember, type MemberErrors } from './household';
+import { emptyMember, memberErrors, requiredMemberId, type HouseholdMember, type MemberErrors } from './household';
 import { registerUser, toSavedMember } from './session';
-import { isEmail, isPhMobile } from './validation';
+import { cleanMobileInput, isEmail, isPhMobile } from './validation';
 
 const ID_TYPES = [
   'PhilSys National ID',
@@ -51,9 +54,14 @@ interface Account {
   streetAddress: string;
   purok: string;
   sectors: VulnerableSector[];
+  sex: string;
+  disabilityType: string;
+  disabilityOther: string;
   idType: string;
   idFront: File | null;
   idBack: File | null;
+  /** PWD ID or Senior Citizen ID, asked only of someone with a disability or aged 60 or over. */
+  specialId: File | null;
 }
 
 type AccountErrors = Partial<Record<keyof Account | 'consent', string>>;
@@ -69,9 +77,13 @@ const EMPTY_ACCOUNT: Account = {
   streetAddress: '',
   purok: '',
   sectors: [],
+  sex: '',
+  disabilityType: '',
+  disabilityOther: '',
   idType: '',
   idFront: null,
   idBack: null,
+  specialId: null,
 };
 
 function accountErrors(account: Account, consent: boolean): AccountErrors {
@@ -89,6 +101,10 @@ function accountErrors(account: Account, consent: boolean): AccountErrors {
   if (!account.idType) errors.idType = 'Choose the ID you are uploading.';
   if (!account.idFront) errors.idFront = 'Upload the front of your ID.';
   if (!account.idBack) errors.idBack = 'Upload the back of your ID.';
+  if (!account.sex) errors.sex = 'Select your sex.';
+  Object.assign(errors, disabilityErrors(account.sectors.includes('pwd'), account.disabilityType, account.disabilityOther));
+  const special = requiredMemberId(account);
+  if (special && !account.specialId) errors.specialId = `Upload your ${special}.`;
   if (!consent) errors.consent = 'Please confirm to continue.';
   return errors;
 }
@@ -123,7 +139,7 @@ export function RegisterForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const nextErrors = accountErrors(account, consent);
-    const nextMemberErrors = members.map(memberErrors);
+    const nextMemberErrors = members.map((member) => memberErrors(member));
     setErrors(nextErrors);
     setMembersErrors(nextMemberErrors);
     setSubmitError(null);
@@ -141,11 +157,14 @@ export function RegisterForm() {
             contact: account.contact.trim(),
             address: composeAddress(account.streetAddress, account.purok),
             sectors: account.sectors,
+            sex: account.sex,
+            disabilityType: account.disabilityType,
+            disabilityOther: account.disabilityOther,
             household: members.map((member) => toSavedMember(member)),
           },
           account.password,
         );
-        const everyone = [account, ...members].map(({ birthday, sectors }) => ({ birthday, sectors }));
+        const everyone = [account, ...members].map(({ birthday, sectors, disabilityType }) => ({ birthday, sectors, disabilityType }));
         void countRegistration(account.email.trim(), everyone)
           .then(() => refreshDemographics())
           .catch(() => undefined);
@@ -178,11 +197,15 @@ export function RegisterForm() {
         <TextInput label="Middle name" placeholder="Santos" autoComplete="additional-name" value={account.middleName} onChange={set('middleName')} className="flex-1" />
         <TextInput label="Last name" placeholder="Dela Cruz" autoComplete="family-name" value={account.lastName} onChange={set('lastName')} error={errors.lastName} className="flex-1" />
       </div>
+      <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={account.sex} onChange={set('sex')} error={errors.sex} />
       <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={account.email} onChange={set('email')} error={errors.email} />
       <PasswordInput label="Password" autoComplete="new-password" placeholder="At least 8 characters" value={account.password} onChange={set('password')} error={errors.password} />
-      <div className="flex gap-form-col">
-        <DateInput label="Birthday" value={account.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
-        <TextInput label="Contact number" type="tel" autoComplete="tel" placeholder="+63 912 345 6789" value={account.contact} onChange={set('contact')} error={errors.contact} className="flex-1" />
+      <div className="flex flex-col gap-1">
+        <div className="flex gap-form-col">
+          <DateInput label="Birthday" value={account.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
+          <TextInput label="Contact number" type="tel" autoComplete="tel" placeholder="+63 912 345 6789" value={account.contact} onChange={(value) => set('contact')(cleanMobileInput(value))} error={errors.contact} className="flex-1" />
+        </div>
+        <AutoCategoryNote birthday={account.birthday} />
       </div>
       <div className="flex gap-form-col">
         <TextInput
@@ -204,7 +227,21 @@ export function RegisterForm() {
           className="flex-1"
         />
       </div>
-      <VulnerableSectors value={account.sectors} onChange={set('sectors')} />
+      <VulnerableSectors
+        value={account.sectors}
+        onChange={(sectors) =>
+          setAccount((prev) => ({ ...prev, sectors, ...(sectors.includes('pwd') ? {} : { disabilityType: '', disabilityOther: '' }) }))
+        }
+      />
+      {account.sectors.includes('pwd') && (
+        <DisabilityFields
+          type={account.disabilityType}
+          other={account.disabilityOther}
+          onType={set('disabilityType')}
+          onOther={set('disabilityOther')}
+          errors={errors}
+        />
+      )}
 
       <FormSection title="Valid ID" note="Upload a clear photo of the front and back of one government-issued ID." />
       <SelectInput
@@ -219,6 +256,16 @@ export function RegisterForm() {
         <IdUpload title="Upload front of ID" file={account.idFront} onChange={set('idFront')} error={errors.idFront} className="flex-1" />
         <IdUpload title="Upload back of ID" file={account.idBack} onChange={set('idBack')} error={errors.idBack} className="flex-1" />
       </div>
+
+      {requiredMemberId(account) && (
+        <IdUpload
+          title={`Upload your ${requiredMemberId(account)}`}
+          hint="Required. JPG or PNG, up to 5 MB"
+          file={account.specialId}
+          onChange={set('specialId')}
+          error={errors.specialId}
+        />
+      )}
 
       <FormSection title="Household" note="Tell us who lives with you so responders can plan for everyone during an evacuation." />
       <NumberInput
@@ -246,7 +293,6 @@ export function RegisterForm() {
         {errors.consent && <p className="pl-6.5 type-caption text-danger">{errors.consent}</p>}
       </div>
       <PrimaryButton>{submitting ? 'Creating account…' : 'Create Account'}</PrimaryButton>
-      <SwitchLink prompt="Already have an account?" label="Sign In" to={ROUTES.signIn} />
     </form>
   );
 }

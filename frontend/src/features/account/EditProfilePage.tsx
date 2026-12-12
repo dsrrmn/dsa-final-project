@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { AuthHeading } from '../auth/components/AuthChrome';
-import { DateInput, Field, FormSection, NumberInput, PrimaryButton, SelectInput, TextInput, VulnerableSectors } from '../auth/components/AuthFields';
+import { AutoCategoryNote, DateInput, DisabilityFields, Field, FormSection, NumberInput, PrimaryButton, SelectInput, TextInput, VulnerableSectors } from '../auth/components/AuthFields';
+import { cleanMobileInput } from '../auth/validation';
+import { disabilityErrors, SEX_OPTIONS } from '../auth/disability';
 import { composeAddress, PUROK_OPTIONS, splitAddress } from '../../services/auth';
 import { HouseholdMemberCard } from '../auth/components/HouseholdMemberCard';
 import { emptyMember, memberErrors, type HouseholdMember, type MemberErrors } from '../auth/household';
@@ -29,6 +31,8 @@ function profileErrors(profile: Profile, streetAddress: string, purok: string): 
   else if (!isPhMobile(profile.contact)) errors.contact = 'Use a PH mobile number, e.g. 0912 345 6789.';
   if (!streetAddress.trim()) errors.streetAddress = 'Enter your street address.';
   if (!purok) errors.purok = 'Select your purok.';
+  if (!profile.sex) errors.sex = 'Select your sex.';
+  Object.assign(errors, disabilityErrors(profile.sectors.includes('pwd'), profile.disabilityType, profile.disabilityOther));
   return errors;
 }
 
@@ -51,7 +55,18 @@ export function EditProfilePage() {
   return <EditProfileForm saved={session.user} />;
 }
 
-function EditProfileForm({ saved }: { saved: Profile }) {
+interface EditProfileFormProps {
+  saved: Profile;
+  /** Stores the edited profile. Defaults to saving the signed-in user's own profile. */
+  onSave?: (next: Profile, previous: Profile) => Promise<void>;
+  /** Called after a successful save, so the caller can load the stored profile again. */
+  onSaved?: () => void;
+  /** Without the account tabs and sign-in card: the Account Editor shows someone else's profile. */
+  standalone?: boolean;
+}
+
+/** The Edit Profile form, for the signed-in user or (with onSave) for any account in the Account Editor. */
+export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), onSaved, standalone = false }: EditProfileFormProps) {
   const initialAddr = splitAddress(saved.address);
   const [profile, setProfile] = useState<Profile>(saved);
   const [streetAddress, setStreetAddress] = useState(initialAddr.streetAddress);
@@ -92,7 +107,7 @@ function EditProfileForm({ saved }: { saved: Profile }) {
     event.preventDefault();
     const form = event.currentTarget;
     const nextErrors = profileErrors(profile, streetAddress, purok);
-    const nextMemberErrors = members.map(memberErrors);
+    const nextMemberErrors = members.map((member, index) => memberErrors(member, saved.household[index]?.idFileName));
     setErrors(nextErrors);
     setMembersErrors(nextMemberErrors);
     if (Object.keys(nextErrors).length > 0 || nextMemberErrors.some((e) => Object.keys(e).length > 0)) {
@@ -109,8 +124,9 @@ function EditProfileForm({ saved }: { saved: Profile }) {
     }
     setSaving(true);
     try {
-      await saveProfile(next);
+      await onSave(next, saved);
       setProfile(next);
+      onSaved?.();
       // Picked files are now on file by name; clear them so the form matches what was saved.
       setMembers((prev) => prev.map((member) => ({ ...member, idFile: null })));
       setStatus({ tone: 'success', text: 'Profile saved. Your changes are now on your account.' });
@@ -132,8 +148,8 @@ function EditProfileForm({ saved }: { saved: Profile }) {
     setStatus(null);
   };
 
-  return (
-    <AccountShell user={saved} title="EDIT PROFILE" subtitle="Update your name, contact details and household.">
+  const body = (
+    <>
       <form noValidate onSubmit={(event) => void submit(event)} className="flex w-full flex-col gap-form-row">
         <AuthHeading title="Edit your profile" subtitle="Update the details responders and the DRRMO see on your account" />
         {status && <Notice tone={status.tone}>{status.text}</Notice>}
@@ -165,9 +181,13 @@ function EditProfileForm({ saved }: { saved: Profile }) {
           <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={profile.email} onChange={set('email')} error={errors.email} />
           <p className="type-caption text-auth-muted">You sign in with this email.</p>
         </div>
-        <div className="flex gap-form-col">
-          <DateInput label="Birthday" value={profile.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
-          <TextInput label="Contact number" type="tel" autoComplete="tel" placeholder="+63 912 345 6789" value={profile.contact} onChange={set('contact')} error={errors.contact} className="flex-1" />
+        <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={profile.sex} onChange={set('sex')} error={errors.sex} />
+        <div className="flex flex-col gap-1">
+          <div className="flex gap-form-col">
+            <DateInput label="Birthday" value={profile.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />
+            <TextInput label="Contact number" type="tel" autoComplete="tel" placeholder="+63 912 345 6789" value={profile.contact} onChange={(value) => set('contact')(cleanMobileInput(value))} error={errors.contact} className="flex-1" />
+          </div>
+          <AutoCategoryNote birthday={profile.birthday} />
         </div>
         <div className="flex gap-form-col">
           <TextInput
@@ -195,7 +215,22 @@ function EditProfileForm({ saved }: { saved: Profile }) {
             className="flex-1"
           />
         </div>
-        <VulnerableSectors value={profile.sectors} onChange={set('sectors')} />
+        <VulnerableSectors
+          value={profile.sectors}
+          onChange={(sectors) => {
+            setProfile((prev) => ({ ...prev, sectors, ...(sectors.includes('pwd') ? {} : { disabilityType: '', disabilityOther: '' }) }));
+            setStatus(null);
+          }}
+        />
+        {profile.sectors.includes('pwd') && (
+          <DisabilityFields
+            type={profile.disabilityType}
+            other={profile.disabilityOther}
+            onType={set('disabilityType')}
+            onOther={set('disabilityOther')}
+            errors={errors}
+          />
+        )}
 
         <FormSection title="Household" note="Tell us who lives with you so responders can plan for everyone during an evacuation." />
         <NumberInput
@@ -230,6 +265,14 @@ function EditProfileForm({ saved }: { saved: Profile }) {
           </div>
         </div>
       </form>
+    </>
+  );
+
+  return standalone ? (
+    body
+  ) : (
+    <AccountShell user={saved} title="EDIT PROFILE" subtitle="Update your name, contact details and household.">
+      {body}
     </AccountShell>
   );
 }

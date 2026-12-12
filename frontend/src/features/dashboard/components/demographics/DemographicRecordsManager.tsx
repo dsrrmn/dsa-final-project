@@ -7,6 +7,7 @@ import {
   type DemographicRecord,
 } from '../../../../services/demographics';
 import { refreshDemographics } from '../../demographicsStore';
+import { DisabilityBreakdown } from './DisabilityBreakdown';
 
 type CountField = Exclude<keyof DemographicInput, 'purokName'>;
 
@@ -244,6 +245,16 @@ export function DemographicRecordsManager() {
           )}
         </table>
       </div>
+      <DisabilityBreakdown breakdown={sumBreakdowns(records)} className="mt-3" />
     </div>
   );
+}
+
+/** Persons with disability by type across every record. */
+function sumBreakdowns(records: readonly DemographicRecord[]): Record<string, number> {
+  const total: Record<string, number> = {};
+  for (const record of records) {
+    for (const [type, count] of Object.entries(record.disabilityBreakdown ?? {})) total[type] = (total[type] ?? 0) + count;
+  }
+  return total;
 }

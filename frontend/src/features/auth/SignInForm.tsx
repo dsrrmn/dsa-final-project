@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { ADMIN_ROUTES, MAYOR_ROUTES, ROUTES } from '../../routes';
 import { describeApiError } from '../../services/api';
 import { AuthCheckbox, PasswordInput, PrimaryButton, TextInput } from './components/AuthFields';
-import { AuthHeading, SwitchLink } from './components/AuthChrome';
+import { AuthHeading } from './components/AuthChrome';
 import { signIn } from './session';
 import { isEmail } from './validation';
 
@@ -102,7 +102,6 @@ export function SignInForm({ notice }: { notice?: string }) {
         </p>
       )}
       <PrimaryButton>{submitting ? 'Signing in…' : 'Sign In'}</PrimaryButton>
-      <SwitchLink prompt="Don't have an account?" label="Register" to={ROUTES.register} />
     </form>
   );
 }
