@@ -51,29 +51,47 @@ class DuplicateRegistrationIntegrationTest {
     private PasswordEncoder passwordEncoder;
 
     @Test
-    void aHouseholdMemberOrRepeatedPersonCannotGetAnotherAccount() throws Exception {
+    void aListedFamilyMemberJoinsTheFamilyButCannotAddMembersOrGetASecondAccount() throws Exception {
+        String admin = adminToken();
         Map<String, Object> maria = Map.of("firstName", "Maria", "lastName", "Cruz", "relationship", "Spouse",
                 "birthday", "1990-05-04", "sex", "FEMALE");
-        register("head-" + UUID.randomUUID() + "@barangay.ph", "Juan", "Cruz", "1988-02-01", List.of(maria))
+        String headEmail = "head-" + UUID.randomUUID() + "@barangay.ph";
+        String created = adminCreate(admin, headEmail, "Juan", "Cruz", "1988-02-01", List.of(maria))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String headId = JsonPath.read(created, "$.id");
+        // New accounts are not family heads until an admin says so.
+        assertThat(JsonPath.<Boolean>read(created, "$.familyHead")).isFalse();
+        mockMvc.perform(put("/api/admin/users/" + headId + "/family-head").header(HttpHeaders.AUTHORIZATION, "Bearer " + admin)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"familyHead\":true}")).andExpect(status().isOk());
+
+        // Maria is in Juan's household and registers her own account (any letter case): allowed, as a plain member.
+        String mariaBody = register("maria-" + UUID.randomUUID() + "@barangay.ph", "MARIA", "cruz", "1990-05-04", List.of())
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String mariaToken = JsonPath.read(mariaBody, "$.token");
+        assertThat(JsonPath.<Boolean>read(mariaBody, "$.user.familyHead")).isFalse();
+        assertThat(JsonPath.<String>read(mariaBody, "$.user.householdHeadId")).isEqualTo(headId);
+        // She cannot add family members, but Juan can.
+        mockMvc.perform(post("/api/profile/family").header(HttpHeaders.AUTHORIZATION, "Bearer " + mariaToken)
+                .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(Map.of(
+                        "firstName", "Ana", "lastName", "Cruz", "relationship", "Child", "birthday", "2015-03-03", "sex", "FEMALE"))))
+                .andExpect(status().isForbidden());
+        String headToken = login(headEmail);
+        mockMvc.perform(post("/api/profile/family").header(HttpHeaders.AUTHORIZATION, "Bearer " + headToken)
+                .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(Map.of(
+                        "firstName", "Ana", "lastName", "Cruz", "relationship", "Child", "birthday", "2015-03-03", "sex", "FEMALE"))))
                 .andExpect(status().isCreated());
 
-        // Maria is already in Juan's household, so she cannot register her own account (any letter case).
-        register("maria-" + UUID.randomUUID() + "@barangay.ph", "MARIA", "cruz", "1990-05-04", List.of())
+        // A person with an account cannot get a second one, and public registration cannot bring household members.
+        register("maria2-" + UUID.randomUUID() + "@barangay.ph", "Maria", "Cruz", "1990-05-04", List.of()).andExpect(status().isConflict());
+        register("juan2-" + UUID.randomUUID() + "@barangay.ph", "Juan", "Cruz", "1988-02-01", List.of()).andExpect(status().isConflict());
+        register("big-" + UUID.randomUUID() + "@barangay.ph", "Rey", "Lim", "1980-01-01", List.of(maria)).andExpect(status().isForbidden());
+        // Another household cannot list Maria, and one form cannot list a person twice.
+        adminCreate(admin, "other-" + UUID.randomUUID() + "@barangay.ph", "Pedro", "Santos", "1985-01-01", List.of(maria))
                 .andExpect(status().isConflict());
-        // Juan again with another email.
-        register("juan2-" + UUID.randomUUID() + "@barangay.ph", "Juan", "Cruz", "1988-02-01", List.of())
-                .andExpect(status().isConflict());
-        // Someone else's household cannot list Maria either.
-        register("other-" + UUID.randomUUID() + "@barangay.ph", "Pedro", "Santos", "1985-01-01", List.of(maria))
-                .andExpect(status().isConflict());
-        // The same person twice in one form.
-        Map<String, Object> ana = Map.of("firstName", "Ana", "lastName", "Lim", "relationship", "Child",
-                "birthday", "2015-03-03", "sex", "FEMALE");
-        register("twice-" + UUID.randomUUID() + "@barangay.ph", "Rey", "Lim", "1980-01-01", List.of(ana, ana))
+        adminCreate(admin, "twice-" + UUID.randomUUID() + "@barangay.ph", "Tom", "Lee", "1980-01-01", List.of(maria, maria))
                 .andExpect(status().isConflict());
         // Same name, different birthday is a different person.
-        register("namesake-" + UUID.randomUUID() + "@barangay.ph", "Juan", "Cruz", "1970-09-09", List.of())
-                .andExpect(status().isCreated());
+        register("namesake-" + UUID.randomUUID() + "@barangay.ph", "Juan", "Cruz", "1970-09-09", List.of()).andExpect(status().isCreated());
     }
 
     @Test
@@ -82,23 +100,36 @@ class DuplicateRegistrationIntegrationTest {
         String created = register(email, "Lola", "Reyes", "1960-06-06", List.of())
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         String id = JsonPath.read(created, "$.user.id");
-        assertThat(JsonPath.<Boolean>read(created, "$.user.familyHead")).isTrue();
+        assertThat(JsonPath.<Boolean>read(created, "$.user.familyHead")).isFalse();
 
         String citizenToken = JsonPath.read(created, "$.token");
         mockMvc.perform(put("/api/admin/users/" + id + "/family-head").header(HttpHeaders.AUTHORIZATION, "Bearer " + citizenToken)
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"familyHead\":false}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"familyHead\":true}"))
                 .andExpect(status().isForbidden());
 
         mockMvc.perform(put("/api/admin/users/" + id + "/family-head").header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken())
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"familyHead\":false}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"familyHead\":true}"))
                 .andExpect(status().isOk());
         String profile = mockMvc.perform(get("/api/profile").header(HttpHeaders.AUTHORIZATION, "Bearer " + citizenToken))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(JsonPath.<Boolean>read(profile, "$.familyHead")).isFalse();
+        assertThat(JsonPath.<Boolean>read(profile, "$.familyHead")).isTrue();
     }
 
-    private ResultActions register(String email, String first, String last, String birthday,
-                                   List<Map<String, Object>> members) throws Exception {
+    private ResultActions adminCreate(String adminToken, String email, String first, String last, String birthday,
+                                      List<Map<String, Object>> members) throws Exception {
+        return mockMvc.perform(post("/api/admin/users").param("role", "CITIZEN")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
+                .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(body(email, first, last, birthday, members))));
+    }
+
+    private String login(String email) throws Exception {
+        String res = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("email", email, "password", "Password123!"))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        return JsonPath.read(res, "$.token");
+    }
+
+    private Map<String, Object> body(String email, String first, String last, String birthday, List<Map<String, Object>> members) {
         Map<String, Object> body = new HashMap<>();
         body.put("email", email);
         body.put("password", "Password123!");
@@ -109,8 +140,13 @@ class DuplicateRegistrationIntegrationTest {
         body.put("contactNumber", "09171234567");
         body.put("address", "Purok 2");
         body.put("familyMembers", members);
+        return body;
+    }
+
+    private ResultActions register(String email, String first, String last, String birthday,
+                                   List<Map<String, Object>> members) throws Exception {
         return mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(body)));
+                .content(objectMapper.writeValueAsString(body(email, first, last, birthday, members))));
     }
 
     private String adminToken() throws Exception {
