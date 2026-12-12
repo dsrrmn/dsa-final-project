@@ -37,16 +37,14 @@ export function MobileEvacuationPage() {
             <button
               type="button"
               onClick={() => setOfficialMapsOpen(true)}
-              className="cursor-pointer rounded-lg border border-navy/25 bg-white px-2.5 py-1.5 text-[11px] font-bold text-navy shadow-soft"
+              className="m-btn-compact cursor-pointer border border-navy/25 bg-white text-navy shadow-soft"
             >
               Official Barangay 1 Maps
             </button>
             <button
               type="button"
               onClick={() => setShowHazards((v) => !v)}
-              className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-[11px] font-bold shadow-soft ${
-                showHazards ? 'border-danger bg-danger text-white' : 'border-black/20 bg-white text-ink-soft'
-              }`}
+              className={`m-btn-compact cursor-pointer border shadow-soft ${ showHazards ? 'border-danger bg-danger text-white' : 'border-black/20 bg-white text-ink-soft' }`}
             >
               Hazards {showHazards ? 'On' : 'Off'}
             </button>
@@ -56,14 +54,14 @@ export function MobileEvacuationPage() {
             <button
               type="button"
               onClick={locate}
-              className="flex h-10 w-mobile-evac-pill cursor-pointer items-center gap-3.5 rounded-xl border border-ink-soft/50 bg-card pl-3.5 text-sm font-bold text-ink-soft shadow-mobile-button"
+              className="m-btn-compact cursor-pointer border border-ink-soft/50 bg-card text-ink-soft shadow-mobile-button"
             >
               <span aria-hidden className="size-3 rounded-full bg-you" />
               Your location
             </button>
             <Link
               to={withBase(hotlinesPath('police'))}
-              className="flex h-10 w-mobile-evac-hotlines cursor-pointer items-center justify-center rounded-xl bg-primary text-mobile-priority font-bold text-card shadow-mobile-button hover:brightness-110"
+              className="m-btn-compact cursor-pointer bg-primary text-card shadow-mobile-button hover:brightness-110"
             >
               Emergency Hotlines
             </Link>
