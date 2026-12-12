@@ -96,9 +96,7 @@ export function MobileAdminQueuePage() {
 
   return (
     <div className="flex flex-col bg-white px-4 pt-3.75 pb-8 font-sans">
-      <h1 className="pl-2 text-black m-type-page-title">Relief Goods Distribution</h1>
-      <p className="pl-2 text-black m-type-subtitle">Monitor and manage relief distribution activities.</p>
-      <div className="mt-3.5 flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         <button
           type="button"
           onClick={() => setManagingSponsors(true)}
