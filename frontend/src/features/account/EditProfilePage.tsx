@@ -218,7 +218,7 @@ export function EditProfileForm({ saved, onSave = (next) => saveProfile(next), o
           <TextInput label="Email" type="email" autoComplete="email" placeholder="j.delacruz@tabaco.gov.ph" value={profile.email} onChange={set('email')} onBlur={leave('email')} error={errors.email} />
           <p className="type-caption text-auth-muted">You sign in with this email.</p>
         </div>
-        <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={profile.sex} onChange={set('sex')} error={errors.sex} />
+        <SelectInput label="Sex" placeholder="Select" options={SEX_OPTIONS} value={profile.sex} disabled={!standalone && Boolean(saved.sex)} onChange={set('sex')} error={errors.sex} />
         <div className="flex flex-col gap-1">
           <div className="flex gap-form-col">
             <DateInput label="Birthday" value={profile.birthday} onChange={set('birthday')} error={errors.birthday} className="flex-1" />

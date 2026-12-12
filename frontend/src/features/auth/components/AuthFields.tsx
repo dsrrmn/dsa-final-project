@@ -171,10 +171,12 @@ interface SelectInputProps {
   placeholder?: string;
   error?: string;
   className?: string;
+  /** Shows the value but does not let it change. */
+  disabled?: boolean;
 }
 
 /** Dropdown field with the Figma chevron. */
-export function SelectInput({ label, value, onChange, options, placeholder, error, className }: SelectInputProps) {
+export function SelectInput({ label, value, onChange, options, placeholder, error, className, disabled }: SelectInputProps) {
   return (
     <Field label={label} error={error} className={className}>
       {(id) => (
@@ -182,9 +184,10 @@ export function SelectInput({ label, value, onChange, options, placeholder, erro
           <select
             id={id}
             value={value}
+            disabled={disabled}
             aria-invalid={error ? true : undefined}
             onChange={(event) => onChange(event.target.value)}
-            className={`${CONTROL} h-full cursor-pointer appearance-none pr-7 ${value === '' ? 'text-input-placeholder' : ''}`}
+            className={`${CONTROL} h-full ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} appearance-none pr-7 ${value === '' ? 'text-input-placeholder' : ''}`}
           >
             {placeholder !== undefined && (
               <option value="" disabled>
