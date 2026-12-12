@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { AFFILIATION_OPTIONS } from '../../data/incidentTriage';
 import { ROUTES } from '../../routes';
 import { AuthHeading, SwitchLink } from './components/AuthChrome';
 import {
@@ -18,6 +19,8 @@ import { HouseholdMemberCard } from './components/HouseholdMemberCard';
 import { emptyMember, memberErrors, type HouseholdMember, type MemberErrors } from './household';
 import { saveRegisteredAccount } from './accountSession';
 import { isEmail, isPhMobile } from './validation';
+
+const AFFILIATIONS = AFFILIATION_OPTIONS.map((label) => ({ value: label, label }));
 
 const ID_TYPES = [
   'PhilSys National ID',
@@ -43,6 +46,7 @@ interface Account {
   firstName: string;
   middleName: string;
   lastName: string;
+  affiliation: string;
   email: string;
   password: string;
   birthday: string;
@@ -60,6 +64,7 @@ const EMPTY_ACCOUNT: Account = {
   firstName: '',
   middleName: '',
   lastName: '',
+  affiliation: '',
   email: '',
   password: '',
   birthday: '',
@@ -75,6 +80,7 @@ function accountErrors(account: Account, consent: boolean): AccountErrors {
   const errors: AccountErrors = {};
   if (!account.firstName.trim()) errors.firstName = 'Required.';
   if (!account.lastName.trim()) errors.lastName = 'Required.';
+  if (!account.affiliation) errors.affiliation = 'Choose your role or affiliation.';
   if (!account.email.trim()) errors.email = 'Enter your email.';
   else if (!isEmail(account.email)) errors.email = 'Enter a valid email address.';
   if (account.password.length < 8) errors.password = 'Use at least 8 characters.';
@@ -127,6 +133,7 @@ export function RegisterForm() {
         firstName: account.firstName,
         middleName: account.middleName,
         lastName: account.lastName,
+        affiliation: account.affiliation,
         contact: account.contact,
       });
       void navigate(ROUTES.signIn, { replace: true, state: { registered: account.email.trim() } });
@@ -155,6 +162,14 @@ export function RegisterForm() {
         <TextInput label="Contact number" type="tel" autoComplete="tel" placeholder="+63 912 345 6789" value={account.contact} onChange={set('contact')} error={errors.contact} className="flex-1" />
       </div>
       <TextInput label="Address" autoComplete="street-address" placeholder="House no., street, barangay, city, province" value={account.address} onChange={set('address')} error={errors.address} />
+      <SelectInput
+        label="Role / Affiliation"
+        placeholder="Choose your Affiliation"
+        options={AFFILIATIONS}
+        value={account.affiliation}
+        onChange={set('affiliation')}
+        error={errors.affiliation}
+      />
       <VulnerableSectors value={account.sectors} onChange={set('sectors')} />
 
       <FormSection title="Valid ID" note="Upload a clear photo of the front and back of one government-issued ID." />

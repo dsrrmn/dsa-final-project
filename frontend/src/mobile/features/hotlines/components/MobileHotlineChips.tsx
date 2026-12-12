@@ -7,7 +7,7 @@ import { useWithBase } from '../../../../lib/routeBase';
 const CHIP = 'shrink-0 rounded-full border-2 px-4 py-2 text-mobile-chip font-semibold';
 
 /** Police / Medical / Fire / Rescue / Barangay chips in a sideways scroller. The current chip scrolls into view. */
-export function MobileHotlineChips({ active }: { active: HotlineAgency }) {
+export function MobileHotlineChips({ active, returnTo }: { active: HotlineAgency; returnTo?: string | null }) {
   const activeRef = useRef<HTMLSpanElement>(null);
   const withBase = useWithBase();
 
@@ -24,7 +24,12 @@ export function MobileHotlineChips({ active }: { active: HotlineAgency }) {
               {agency.label}
             </span>
           ) : (
-            <Link key={agency.key} to={withBase(hotlinesPath(agency.key))} className={`${CHIP} border-surface bg-white text-navy`}>
+            <Link
+              key={agency.key}
+              to={withBase(hotlinesPath(agency.key))}
+              state={returnTo ? { returnTo } : undefined}
+              className={`${CHIP} border-surface bg-white text-navy`}
+            >
               {agency.label}
             </Link>
           ),

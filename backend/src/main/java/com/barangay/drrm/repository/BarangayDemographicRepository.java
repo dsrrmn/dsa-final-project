@@ -1,4 +1,4 @@
-package com.barangay.drrm.repository;
+contpackage com.barangay.drrm.repository;
 
 import com.barangay.drrm.model.BarangayDemographic;
 import org.springframework.data.jpa.repository.JpaRepository;

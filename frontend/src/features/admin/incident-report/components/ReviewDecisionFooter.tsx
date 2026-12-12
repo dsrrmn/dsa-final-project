@@ -5,6 +5,7 @@ import {
   REVIEW_STATUS_LABELS,
   type ReviewStatus,
 } from '../../../../data/admin/incidentReports';
+import { formatMobileNumber } from '../../../incident-report/reportFormat';
 import { FooterSelect } from './FooterSelect';
 
 export interface ReviewDecisionValues {
@@ -64,8 +65,9 @@ export function ReviewDecisionFooter({
   const [status, setStatus] = useState<ReviewStatus>(decision);
   const [unit, setUnit] = useState(responseUnit);
   const [name, setName] = useState(responderName || officerInCharge);
-  const [contact, setContact] = useState(responderContact);
+  const [contact, setContact] = useState(() => (responderContact ? formatMobileNumber(responderContact) : ''));
   const [remarksText, setRemarksText] = useState(remarks);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   // A unit saved before the list existed stays selectable.
   const unitMenu = [...(unit && !responseUnitOptions.includes(unit) ? [unit] : []), ...responseUnitOptions].map((value) => ({
@@ -75,11 +77,17 @@ export function ReviewDecisionFooter({
 
   const handleFinish = () => {
     if (saving) return;
+    const trimmedContact = contact.trim();
+    if (trimmedContact && !/^09\d{2}-\d{3}-\d{4}$/.test(trimmedContact)) {
+      setValidationError('Responder contact must be an 11-digit PH mobile number (e.g. 0918-442-8810).');
+      return;
+    }
+    setValidationError(null);
     void onFinish({
       decision: status,
       responseUnit: unit,
       responderName: name,
-      responderContact: contact,
+      responderContact: trimmedContact,
       officerInCharge: name || officerInCharge,
       remarks: remarksText,
     });
@@ -127,8 +135,13 @@ export function ReviewDecisionFooter({
           <input
             id="review-responder-contact"
             type="tel"
+            inputMode="numeric"
+            maxLength={13}
             value={contact}
-            onChange={(event) => setContact(event.target.value)}
+            onChange={(event) => {
+              setValidationError(null);
+              setContact(formatMobileNumber(event.target.value));
+            }}
             disabled={saving}
             placeholder="e.g. 0918-442-8810"
             className={INPUT}
@@ -147,9 +160,9 @@ export function ReviewDecisionFooter({
           />
         </div>
       </div>
-      {error && (
+      {(validationError || error) && (
         <p role="alert" className="text-subtitle font-semibold text-exit">
-          {error}
+          {validationError ?? error}
         </p>
       )}
       <div className="mt-1.5 grid grid-cols-[590fr_612fr] gap-1.5">

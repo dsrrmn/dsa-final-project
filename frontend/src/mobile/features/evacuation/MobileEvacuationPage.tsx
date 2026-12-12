@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useEvacuationRouting } from '../../../features/evacuation/useEvacuationRouting';
+import { getIncidentReturnTo } from '../../../features/incident-report/IncidentReportLayout';
 import { useHazardZones } from '../../../lib/hazardZones';
 import { useWithBase } from '../../../lib/routeBase';
 import { hotlinesPath } from '../../../routes';
@@ -13,6 +14,7 @@ import { MobileEvacuationMap } from './components/MobileEvacuationMap';
  */
 export function MobileEvacuationPage() {
   const withBase = useWithBase();
+  const returnTo = (useLocation().state as { returnTo?: string } | null)?.returnTo ?? getIncidentReturnTo();
   const { centers, selectedId, select, userLocation, setUserLocation, locate, focus } = useEvacuationRouting();
   const hazardZones = useHazardZones();
   const [showHazards, setShowHazards] = useState(true);
@@ -30,6 +32,14 @@ export function MobileEvacuationPage() {
           hazardZones={hazardZones}
           showHazards={showHazards}
         />
+        {returnTo && (
+          <Link
+            to={returnTo}
+            className="absolute top-3 left-3 z-500 flex h-8 items-center gap-1.5 rounded-lg bg-primary px-2.5 text-[11px] font-bold text-card shadow-soft hover:brightness-110"
+          >
+            <span aria-hidden="true">←</span> Back to Incident Report
+          </Link>
+        )}
         <button
           type="button"
           onClick={() => setShowHazards((v) => !v)}
@@ -53,6 +63,7 @@ export function MobileEvacuationPage() {
           </button>
           <Link
             to={withBase(hotlinesPath('police'))}
+            state={returnTo ? { returnTo } : undefined}
             className="flex h-10 w-mobile-evac-hotlines cursor-pointer items-center justify-center rounded-xl bg-primary text-mobile-priority font-bold text-card shadow-mobile-button hover:brightness-110"
           >
             Emergency Hotlines

@@ -9,6 +9,7 @@ interface MobileTextFieldProps {
   value?: string;
   onChange?: (value: string) => void;
   type?: string;
+  readOnly?: boolean;
   className?: string;
 }
 
@@ -22,6 +23,7 @@ export function MobileTextField({
   value,
   onChange,
   type = 'text',
+  readOnly = false,
   className = '',
 }: MobileTextFieldProps) {
   const inputId = useId();
@@ -31,7 +33,11 @@ export function MobileTextField({
         {label}
         {required && ' *'}
       </label>
-      <div className="flex h-mobile-field items-center gap-2 rounded-mobile-field border border-field-border bg-white pl-3 shadow-field focus-within:border-primary">
+      <div
+        className={`flex h-mobile-field items-center gap-2 rounded-mobile-field border border-field-border pl-3 shadow-field focus-within:border-primary ${
+          readOnly ? 'bg-surface' : 'bg-white'
+        }`}
+      >
         <span className="flex w-7 shrink-0 justify-center">
           <img src={icon} alt="" className={iconClass} />
         </span>
@@ -42,8 +48,12 @@ export function MobileTextField({
             value={value ?? ''}
             placeholder={placeholder}
             required={required}
+            readOnly={readOnly}
+            aria-readonly={readOnly}
             onChange={(event) => onChange(event.target.value)}
-            className="min-w-0 flex-1 bg-transparent pr-2 text-mobile-field text-navy outline-none placeholder:text-placeholder"
+            className={`min-w-0 flex-1 bg-transparent pr-2 text-mobile-field outline-none placeholder:text-placeholder ${
+              readOnly ? 'cursor-not-allowed text-ink-soft' : 'text-navy'
+            }`}
           />
         ) : (
           <span className="truncate pr-2 text-mobile-field text-placeholder">{placeholder}</span>

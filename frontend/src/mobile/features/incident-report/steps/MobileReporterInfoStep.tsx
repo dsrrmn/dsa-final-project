@@ -16,20 +16,29 @@ export function MobileReporterInfoStep() {
   const [error, setError] = useState<string | null>(null);
   const prefilledOnMount = useRef(false);
 
+  const lockedAffiliation = getReporterAccountPrefill()?.reporterAffiliation ?? '';
+  const affiliationLocked = Boolean(lockedAffiliation);
+
   useEffect(() => {
     if (prefilledOnMount.current) return;
     prefilledOnMount.current = true;
     const prefill = getReporterAccountPrefill();
     if (!prefill) return;
-    if (form.reporterName || form.reporterContact) return;
+    const nextName = form.reporterName || prefill.reporterName;
+    const nextAffiliation = prefill.reporterAffiliation || form.reporterAffiliation;
+    const nextContact = form.reporterContact || prefill.reporterContact;
+    if (nextName === form.reporterName && nextAffiliation === form.reporterAffiliation && nextContact === form.reporterContact) {
+      return;
+    }
     updateForm({
-      firstName: prefill.firstName,
-      middleName: prefill.middleName,
-      lastName: prefill.lastName,
-      reporterName: prefill.reporterName,
-      reporterContact: prefill.reporterContact,
+      firstName: form.firstName || prefill.firstName,
+      middleName: form.middleName || prefill.middleName,
+      lastName: form.lastName || prefill.lastName,
+      reporterName: nextName,
+      reporterAffiliation: nextAffiliation,
+      reporterContact: nextContact,
     });
-  }, [form.reporterContact, form.reporterName, updateForm]);
+  }, [form.reporterAffiliation, form.reporterContact, form.reporterName, updateForm]);
 
   const handleContinue = () => {
     if (!form.reporterName.trim()) {
@@ -69,8 +78,11 @@ export function MobileReporterInfoStep() {
           icon={userIcon}
           iconClass="size-4.5"
           placeholder="ex. Barangay Resident, Rescuer, etc."
-          value={form.reporterAffiliation}
-          onChange={(value) => updateForm({ reporterAffiliation: value })}
+          value={lockedAffiliation || form.reporterAffiliation}
+          readOnly={affiliationLocked}
+          onChange={(value) => {
+            if (!affiliationLocked) updateForm({ reporterAffiliation: value });
+          }}
         />
         <MobileTextField
           label="Mobile Number"
