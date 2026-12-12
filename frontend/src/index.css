@@ -612,6 +612,7 @@
   --shadow-raised: 0 4px 4px 0 rgb(0 0 0 / 0.25);
   --shadow-inset-sm: inset 0 0.5px 2px 0 rgb(0 0 0 / 0.25);
   --shadow-inset: inset 0 1px 3px 0 rgb(0 0 0 / 0.25);
+  --shadow-mobile-info-inset: inset 0 4px 4px 0 rgb(0 0 0 / 0.25);
   --shadow-control: 2px 4px 4px 0 rgb(0 0 0 / 0.25);
   /* Mayor Dashboard pop-ups (Figma 297:3582). */
   --shadow-mayor-modal: 0 12px 40px 0 rgb(10 41 74 / 0.35);
@@ -861,6 +862,24 @@
   --radius-mobile-report: 24px;
   --radius-mobile-field: 19.5px;
   --radius-mobile-step-button: 14.6px;
+  /* Mobile incident report form controls (Figma Mobile 2604:17535, 2626:12056, 1399:7217, 2637:18602) */
+  --spacing-mobile-input: 51px;
+  --spacing-mobile-choice: 49px;
+  --spacing-mobile-custom-issue: 77px;
+  --spacing-mobile-notes: 182px;
+  --spacing-mobile-search: 48px;
+  --spacing-mobile-status-filter: 187px;
+  --spacing-mobile-status-filter-h: 44px;
+  --radius-mobile-input: 13px;
+  --radius-mobile-prompt: 18px;
+  --color-mobile-prompt-border: #c0c0c0;
+  --color-mobile-notes-border: #cdc9c9;
+  --text-mobile-page-title: 24px;
+  --text-mobile-page-title--line-height: 32px;
+  --text-mobile-input: 17px;
+  --text-mobile-input--line-height: 21px;
+  --text-mobile-criteria: 11px;
+  --text-mobile-criteria--line-height: 13px;
   --text-mobile-step-eyebrow: 19px;
   --text-mobile-step-eyebrow--line-height: 23px;
   --text-mobile-step-title: 21px;
@@ -885,8 +904,8 @@
   --text-mobile-hotline-note--line-height: 13px;
   --spacing-mobile-hotline: 86px;
   --spacing-mobile-siren: 33.5px;
-  --spacing-mobile-toggle: 79px;
-  --spacing-mobile-toggle-h: 18.5px;
+  --spacing-mobile-toggle: 89px;
+  --spacing-mobile-toggle-h: 23px;
   --radius-mobile-hotline: 17.6px;
   --text-mobile-hint: 12px;
   --text-mobile-hint--line-height: 15px;
@@ -968,8 +987,26 @@
   --spacing-mobile-facts: 180px;
   --spacing-mobile-aid-row: 46px;
   --spacing-mobile-aid-popup-w: 340px;
-  --spacing-mobile-aid-popup-h: 730px;
-  --spacing-mobile-aid-popup-top: 113px;
+  /* Popup: 675px tall, centred with 120px above and below on a 915px phone */
+  --spacing-mobile-aid-popup-h: min(675px, calc(100dvh - 240px));
+  --spacing-mobile-aid-step-image: 150px;
+  --spacing-mobile-facts-image-w: 258px;
+  --spacing-mobile-facts-image-h: 147px;
+  --spacing-mobile-guide-image-bottom: 164px;
+  --radius-mobile-guide-image: 25px;
+  /* Guide card: 715px on a 915px-tall phone, never under 480px */
+  --spacing-mobile-guide-card: max(480px, calc(100dvh - 200px));
+  --radius-mobile-info-pill: 25px;
+  /* Mobile Information Center text from Figma 2554:* (not shrunk by info-center-text) */
+  --text-mobile-info-guide: 20px;
+  --text-mobile-info-guide--line-height: 24px;
+  --text-mobile-info-care: 15px;
+  --text-mobile-info-care--line-height: 35px;
+  --text-mobile-info-care-title: 20px;
+  --text-mobile-info-care-title--line-height: 35px;
+  --tracking-mobile-info: 0.72px;
+  --text-mobile-info-header: 16px;
+  --text-mobile-info-header--line-height: 17px;
   --spacing-mobile-gobag-ring: 109px;
   --spacing-mobile-gobag-ring-inner: 76px;
   --radius-mobile-info-hotlines: 20px;
