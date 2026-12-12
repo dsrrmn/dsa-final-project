@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ribbonIcon from '../../../assets/admin/queue/relief/ribbon.svg';
 import type { ClaimStatus, HouseholdRequest } from '../../../data/admin/queue';
 import { useAdminQueue } from '../../../features/admin/queue/useAdminQueue';
 import { setReliefBannerActive, useReliefStatus } from '../../../lib/reliefBanner';
@@ -101,8 +102,9 @@ export function MobileAdminQueuePage() {
         <button
           type="button"
           onClick={() => setManagingSponsors(true)}
-          className="m-btn-compact w-full cursor-pointer border border-ink bg-white text-ink"
+          className="m-btn-compact w-full cursor-pointer rounded-full! border border-rq-outline bg-surface font-semibold text-black transition-colors hover:bg-rq-outline-hover"
         >
+          <img src={ribbonIcon} alt="" width={19} height={19} />
           Manage Sponsors
         </button>
         <MobileReliefBannerToggle onChanged={reload} />
