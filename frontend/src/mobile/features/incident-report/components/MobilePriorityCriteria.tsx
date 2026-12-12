@@ -7,7 +7,7 @@ export function MobilePriorityCriteria() {
       aria-labelledby="mobile-priority-criteria-title"
       className="flex flex-col gap-3 rounded-search border border-field-border bg-white px-3.5 pt-4 pb-4"
     >
-      <h3 id="mobile-priority-criteria-title" className="text-mobile-field font-black text-navy">
+      <h3 id="mobile-priority-criteria-title" className="m-type-section-header text-navy">
         RULE-BASED PRIORITY CRITERIA (BASIS FOR AUTOMATIC TRIAGE)
       </h3>
       <ul className="flex flex-col gap-3">

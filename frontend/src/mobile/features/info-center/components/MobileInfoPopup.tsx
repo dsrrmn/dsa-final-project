@@ -22,7 +22,7 @@ export function MobileInfoPopup({ title, onClose, children }: MobileInfoPopupPro
         {(close) => (
           <article className="flex h-mobile-aid-popup-h w-mobile-aid-popup-w flex-col overflow-hidden rounded-info bg-white shadow-raised">
             <header className="flex h-11.75 shrink-0 items-center justify-between border-b border-ink pr-4.5 pl-5.75">
-              <h2 id={TITLE_ID} className="font-body text-mobile-info-header font-extrabold tracking-mobile-info text-ink uppercase">
+              <h2 id={TITLE_ID} className="m-type-card-title text-ink">
                 {title}
               </h2>
               <CloseButton label={`Close ${title}`} onClick={close} />

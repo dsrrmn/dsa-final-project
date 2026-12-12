@@ -102,7 +102,7 @@ export function SecondaryButton({ children, onClick, disabled }: { children: Rea
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-control w-full cursor-pointer items-center justify-center rounded-lg max-md:m-btn max-md:h-auto border border-auth-input bg-white type-button text-ink transition-colors hover:bg-auth-tabs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-50"
+      className="btn w-full cursor-pointer border border-auth-input bg-white text-ink transition-colors hover:bg-auth-tabs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-50"
     >
       {children}
     </button>

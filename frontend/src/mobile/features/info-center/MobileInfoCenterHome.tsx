@@ -12,18 +12,18 @@ import { MobileNewsCarousel } from './components/MobileNewsCarousel';
 export function MobileInfoCenterHome() {
   return (
     <>
-      <div className="flex flex-col px-6.5 pt-4 pb-14">
+      <div className="flex flex-col px-4 pt-4 pb-14">
         <MobileNewsCarousel />
-        <div className="mt-3.75">
+        <div className="mt-4">
           <MobileFactsCarousel />
         </div>
-        <div className="mt-4.5">
+        <div className="mt-4">
           <MobileFirstAidCard />
         </div>
-        <div className="mt-5.5">
+        <div className="mt-4">
           <MobileGoBagCard />
         </div>
-        <div className="mt-5">
+        <div className="mt-4">
           <MobileInfoHotlinesCard />
         </div>
       </div>

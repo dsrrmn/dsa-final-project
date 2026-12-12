@@ -64,7 +64,7 @@ export function MobileQueuePage() {
   };
 
   return (
-    <div className="flex flex-1 flex-col bg-white px-3.5 pt-2.5 pb-4">
+    <div className="flex flex-1 flex-col bg-white px-4 pt-4 pb-6">
       <MobileQueueHeader onSearch={setSearchedName} />
       <div className="mt-2.5">
         <MobileNowServingCard status={toQueueStatus(queue.entries)} loading={queue.state === 'loading'} />

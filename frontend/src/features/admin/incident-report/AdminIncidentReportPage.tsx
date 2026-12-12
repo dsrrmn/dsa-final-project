@@ -167,10 +167,10 @@ export function AdminIncidentReportPage() {
     <section aria-labelledby="admin-tickets-title" className="page-canvas">
       <header className="flex items-end justify-between">
         <div className="flex flex-col gap-1">
-          <h2 id="admin-tickets-title" className="type-page-title">
+          <h2 id="admin-tickets-title" className="type-card-title">
             Active &amp; Recent Incident Tickets
           </h2>
-          <p className="text-body leading-normal text-ticket-ink">Live dispatch updates from Barangay 1 Action Center</p>
+          <p className="type-subtitle text-ticket-ink">Live dispatch updates from Barangay 1 Action Center</p>
         </div>
         <p className="flex h-8.5 items-center rounded-pill bg-showing px-4.5 text-body font-medium text-ticket-ink tabular-nums">
           Showing {shown.length} of {reports.length} reports

@@ -16,7 +16,7 @@ export function MobileReliefReceivedCard({ centers, onOpenCenter }: MobileRelief
   return (
     <section aria-labelledby="mayor-relief-title" className="flex flex-col gap-3 rounded-[14px] border border-mobile-tab-border bg-white p-4">
       <header className="flex flex-col gap-0.5">
-        <h2 id="mayor-relief-title" className="text-mayor-title uppercase m-type-section-header">
+        <h2 id="mayor-relief-title" className="text-mayor-title m-type-card-title">
           Relief received
         </h2>
         <p className="text-mayor-subtitle m-type-subtitle">People who have received relief goods</p>

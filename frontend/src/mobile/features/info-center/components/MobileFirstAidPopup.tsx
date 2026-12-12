@@ -16,7 +16,7 @@ interface MobileFirstAidPopupProps {
 export function MobileFirstAidPopup({ content, onClose }: MobileFirstAidPopupProps) {
   return (
     <MobileInfoPopup title={content.title} onClose={onClose}>
-      <div className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto px-5 pt-3 pb-8">
+      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pt-3 pb-6">
         <MobileCareSteps steps={content.steps} images={content.stepImages} />
         <MobileCareAdvice title="DO’s" icon={doIcon} items={content.dos} />
         <MobileCareAdvice title="DON’Ts" icon={dontIcon} items={content.donts} boldLabels={false} />

@@ -969,7 +969,7 @@
   --text-mobile-hotline-phone: 20px;
   --text-mobile-hotline-phone--line-height: 24px;
   --spacing-mobile-record-photo: 91px;
-  --spacing-mobile-records-search: 37px;
+  --spacing-mobile-records-search: 38px;
   --spacing-mobile-year-filter: 97px;
   --spacing-mobile-record-popup: 752px;
   --spacing-mobile-record-hero: 167px;
@@ -1617,7 +1617,115 @@
     --text-mobile-nav--line-height: var(--m-text-nav--line-height);
     --text-mobile-nav-sub: var(--m-text-nav);
     --text-mobile-nav-sub--line-height: var(--m-text-nav--line-height);
+
+    /* Shared role tokens (type-* utilities and text-page-title, text-card-title, ...) used by
+       components that both apps render, such as the auth, account and report forms. On mobile
+       they resolve to the mobile scale, so a card title is 17px on every phone page instead of
+       17px on some and 18px on others. --text-display keeps its own phone step (24px). */
+    --text-page-title: var(--m-text-page-title);
+    --text-page-title--line-height: var(--m-text-page-title--line-height);
+    --text-card-title: var(--m-text-card-title);
+    --text-card-title--line-height: var(--m-text-card-title--line-height);
+    --text-section-header: var(--m-text-section-header);
+    --text-section-header--line-height: var(--m-text-section-header--line-height);
+    --text-kpi-value: var(--m-text-kpi-value);
+    --text-kpi-value--line-height: var(--m-text-kpi-value--line-height);
+    --text-nav: var(--m-text-nav);
+    --text-nav--line-height: var(--m-text-nav--line-height);
+    --text-body: var(--m-text-body);
+    --text-body--line-height: var(--m-text-body--line-height);
+    --text-input: var(--m-text-input);
+    --text-input--line-height: var(--m-text-input--line-height);
+    --text-subtitle: var(--m-text-subtitle);
+    --text-subtitle--line-height: var(--m-text-subtitle--line-height);
+    --text-row-title: var(--m-text-row-title);
+    --text-row-title--line-height: var(--m-text-row-title--line-height);
+    --text-button: var(--m-text-button);
+    --text-button--line-height: var(--m-text-button--line-height);
+    --text-label: var(--m-text-label);
+    --text-label--line-height: var(--m-text-label--line-height);
+    --text-kpi-label: var(--m-text-label);
+    --text-kpi-label--line-height: var(--m-text-label--line-height);
+    --text-eyebrow: var(--m-text-section-header);
+    --text-eyebrow--line-height: var(--m-text-section-header--line-height);
+    --text-caption: var(--m-text-caption);
+    --text-caption--line-height: var(--m-text-caption--line-height);
   }
+}
+
+/* ----------------------------------------------------------------------
+ * Desktop button standard (>= 768px). One size per role, so the same kind of
+ * button looks the same on every page:
+ *   btn          primary / secondary action (Continue, Back, Save, Sign In, See More): 46px
+ *                tall (--spacing-control), 10px corners, 20px side padding, 14px Roboto Medium.
+ *   btn-compact  toolbar or in-card action (Add, Archive, Export, Mark as Full, Add Center):
+ *                38px tall (--spacing-control-compact, same as the search boxes), 8px corners,
+ *                12px side padding, 13px Roboto Medium.
+ *   btn-filter   dropdown / filter trigger (All Statuses, All years, All Batches, Sort): 38px
+ *                tall like the search box beside it, 10px corners, 16px padding, 14px Medium.
+ * (The desktop canvas is scaled to the window, so on a 1440px screen these draw a little smaller.)
+ * Colours and borders stay on each button. In the mobile app the m-btn family is used instead.
+ * ---------------------------------------------------------------------- */
+:root {
+  --btn-height: var(--spacing-control);
+  --btn-compact-height: var(--spacing-control-compact);
+  --btn-radius: 10px;
+  --btn-compact-radius: 8px;
+  --btn-compact-text: var(--text-label);
+  --btn-compact-text--line-height: var(--text-label--line-height);
+}
+/* Shared components rendered by the mobile app get the mobile button sizes (44 / 38px, 8px corners). */
+@media (max-width: 767.98px) {
+  html.m-app {
+    --btn-height: var(--m-btn-height);
+    --btn-compact-height: var(--m-btn-compact-height);
+    --btn-radius: var(--m-btn-radius);
+    --btn-compact-radius: var(--m-btn-radius);
+    --btn-compact-text: var(--m-text-button);
+    --btn-compact-text--line-height: var(--m-text-button--line-height);
+  }
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--btn-height);
+  padding-inline: 20px;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+@utility btn-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--btn-compact-height);
+  padding-inline: 12px;
+  border-radius: var(--btn-compact-radius);
+  font-family: var(--font-body);
+  font-size: var(--btn-compact-text);
+  line-height: var(--btn-compact-text--line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+@utility btn-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--btn-compact-height);
+  padding-inline: 16px;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* ----------------------------------------------------------------------

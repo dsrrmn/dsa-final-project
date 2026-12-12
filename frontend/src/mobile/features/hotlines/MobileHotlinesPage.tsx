@@ -24,7 +24,7 @@ const cards = results ?? tabHotlines.map((hotline) => ({ hotline, agencyLabel: l
   const shownQuery = query.trim();
 
   return (
-    <div className="flex flex-1 flex-col bg-white px-3.5 pt-2.25 pb-4">
+    <div className="flex flex-1 flex-col bg-white px-4 pt-4 pb-6">
       <section
         aria-label={results ? 'Search results' : `${label} hotlines`}
         className="flex flex-1 flex-col gap-3 rounded-slide bg-card px-3.5 pt-3.25 pb-6 shadow-raised"

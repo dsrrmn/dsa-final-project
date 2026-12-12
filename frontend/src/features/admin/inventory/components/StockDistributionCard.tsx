@@ -44,11 +44,11 @@ export function StockDistributionCard({ categories, itemsTo = ADMIN_ROUTES.inven
   const nonZero = categories.filter((category) => (category.percent ?? 0) > 0);
 
   return (
-    <section className="rounded-info border-[0.5px] border-black/20 bg-white pt-4.5 pr-4 pb-3 pl-7.75 shadow-control">
-      <header className="flex items-start justify-between pr-7">
+    <section className="rounded-info border-[0.5px] border-black/20 bg-white p-card shadow-control">
+      <header className="flex items-start justify-between">
         <div>
-          <h2 className="text-card-title leading-none font-bold text-legend-ink/65">STOCK DISTRIBUTION</h2>
-          <p className="pl-4.5 text-label leading-tight font-semibold text-legend-ink/80">Stock levels by category</p>
+          <h2 className="type-card-title">Stock distribution</h2>
+          <p className="mt-1 type-subtitle">Stock levels by category</p>
         </div>
         <div ref={menuRef} className="relative">
           <button

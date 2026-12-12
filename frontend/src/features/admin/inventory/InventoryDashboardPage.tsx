@@ -129,8 +129,8 @@ export function InventoryDashboardPage() {
         </div>
 
         <section className="mt-6 flex flex-col">
-          <h2 className="text-card-title leading-none font-bold text-legend-ink/65">LIVE ACTIVITY</h2>
-          <p className="mt-2 pl-5 text-label font-semibold text-legend-ink/76">Urgent Alerts &amp; Recent Stock Logs</p>
+          <h2 className="type-card-title">Live activity</h2>
+          <p className="mt-1 type-subtitle">Urgent alerts and recent stock logs</p>
           <div className="mt-3.5">
             <LowStockAlert title={alert.title} detail={alert.detail} size="inventory" />
           </div>

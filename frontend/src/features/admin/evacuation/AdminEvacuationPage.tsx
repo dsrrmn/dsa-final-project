@@ -154,7 +154,7 @@ export function AdminEvacuationPage() {
                       setAddingCenter((v) => !v);
                       setPickingCenterPin(true);
                     }}
-                    className="cursor-pointer rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white hover:brightness-110"
+                    className="btn-compact cursor-pointer bg-primary text-white hover:brightness-110"
                   >
                     {addingCenter ? 'Close Form' : '+ Add Center'}
                   </button>

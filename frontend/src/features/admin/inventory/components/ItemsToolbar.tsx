@@ -47,7 +47,7 @@ export function ItemsToolbar({ onAdd, onArchive, searchQuery, onSearch, sortMode
           onClick={exportExcel}
           className="pl-3"
         />
-        <ToolbarButton label="Add" icon={addIcon} iconClass="h-5.5 w-4.75" onClick={onAdd} className="text-body" />
+        <ToolbarButton label="Add" icon={addIcon} iconClass="h-5.5 w-4.75" onClick={onAdd} />
       </div>
     </div>
   );
@@ -82,7 +82,7 @@ function SortMenu({ value, onChange }: { value: ItemSortMode; onChange: (mode: I
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-11.25 cursor-pointer items-center gap-2.5 rounded-full bg-navy pr-4 pl-4 text-body whitespace-nowrap text-white hover:brightness-125"
+        className="btn-filter cursor-pointer bg-navy text-white hover:brightness-125"
       >
         <img src={filterIcon} alt="" className="h-5 w-6.25" />
         Sort: {current.label}

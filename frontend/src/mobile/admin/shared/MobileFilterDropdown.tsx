@@ -33,7 +33,7 @@ export function MobileFilterDropdown({ label, options, value, onChange }: Mobile
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((isOpen) => !isOpen)}
-        className={`m-btn-compact w-full cursor-pointer justify-between border bg-white font-bold text-ink ${
+        className={`m-btn-compact w-full cursor-pointer justify-between border bg-white text-ink ${
           open ? 'border-primary' : 'border-ink'
         }`}
       >

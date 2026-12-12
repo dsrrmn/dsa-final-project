@@ -33,7 +33,7 @@ export function YearFilter({ years, selectedYear, onChange }: YearFilterProps) {
         onClick={() => setOpen((current) => !current)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex h-13 w-records-filter cursor-pointer items-center justify-between rounded-pill border border-outline bg-card pr-2.75 pl-4.75 text-card-title font-semibold text-filter-ink shadow-chip hover:bg-white"
+        className="btn-filter w-records-filter cursor-pointer border border-outline bg-card text-filter-ink shadow-chip hover:bg-white"
       >
         {selectedYear ?? 'All years'}
         <img src={arrowDownIcon} alt="" className="size-4.75" />

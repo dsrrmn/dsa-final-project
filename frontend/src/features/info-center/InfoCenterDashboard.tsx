@@ -15,12 +15,12 @@ export function InfoCenterDashboard() {
       <div className="flex gap-section page-canvas">
         <div className="flex shrink-0 grow-690 basis-info-main flex-col">
           <WeatherUpdateCarousel />
-          <AwarenessCarousel className="mt-9.75" />
-          <GoBagChecklist className="mt-12.25" />
+          <AwarenessCarousel className="mt-section" />
+          <GoBagChecklist className="mt-section" />
         </div>
         <div className="flex shrink-0 grow-502 basis-info-side flex-col">
           <FirstAidPanel />
-          <InfoHotlinesCard className="mt-11.5 mr-1.25 ml-2.75" />
+          <InfoHotlinesCard className="mt-section" />
         </div>
       </div>
       <Outlet />

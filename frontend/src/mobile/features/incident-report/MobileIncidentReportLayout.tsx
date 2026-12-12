@@ -8,7 +8,7 @@ export function MobileIncidentReportLayout() {
     <IncidentReportProvider>
       <div className="flex flex-1 flex-col">
         <MobileReportTabs />
-        <div className="flex flex-1 flex-col gap-3 px-6.5 pt-3 pb-5">
+        <div className="flex flex-1 flex-col gap-3 px-4 pt-4 pb-6">
           <Outlet />
         </div>
       </div>

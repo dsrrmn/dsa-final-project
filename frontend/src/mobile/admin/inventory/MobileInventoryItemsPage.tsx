@@ -161,7 +161,7 @@ export function MobileInventoryItemsPage({ readOnly = false, itemsPath = ADMIN_R
                 key={chip.key}
                 to={chip.key === 'all' ? itemsPath : `${itemsPath}?category=${chip.key}`}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-11 items-center rounded-[20px] px-2.25 text-inv-2xs font-semibold ${
+                className={`m-chip ${
                   active ? 'bg-navy text-white' : 'border border-mobile-tab-border bg-white text-navy'
                 }`}
               >
