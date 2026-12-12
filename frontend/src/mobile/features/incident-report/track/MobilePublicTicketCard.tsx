@@ -13,8 +13,8 @@ function Detail({ label, value, valueClass, subtext }: { label: string; value: s
 }
 
 /**
- * Ticket on public mobile Track Status (Figma 2637:18602): ID with status pill, place with outlined
- * priority badge, category chip, summary and dispatch details. Same status and priority labels as desktop.
+ * Ticket on public mobile Track Status (Figma 2637:18602): ID, place, a row with the priority badge
+ * and status pill, category chip, summary and dispatch details. Same status and priority labels as desktop.
  */
 export function MobilePublicTicketCard({ ticket, onUpdated }: { ticket: IncidentTicket; onUpdated?: () => void }) {
   const status = TICKET_STATUS_META[ticket.status] ?? TICKET_STATUS_META.pending;
@@ -25,30 +25,29 @@ export function MobilePublicTicketCard({ ticket, onUpdated }: { ticket: Incident
       aria-labelledby={`mobile-public-ticket-${ticket.id}`}
       className="flex flex-col rounded-mobile-report bg-card px-3.5 pt-4 pb-5 shadow-raised"
     >
-      <div className="flex items-start justify-between gap-2">
-        <h2
-          id={`mobile-public-ticket-${ticket.id}`}
-          className="min-w-0 font-heading text-mobile-ticket-id font-black break-words text-ink-soft"
-        >
-          {ticket.id}
-        </h2>
+      <h2
+        id={`mobile-public-ticket-${ticket.id}`}
+        className="min-w-0 font-heading text-mobile-ticket-id font-black break-words text-ink-soft"
+      >
+        {ticket.id}
+      </h2>
+      <p className="mt-1 min-w-0 font-heading text-mobile-field-label font-bold text-navy">{ticket.location}</p>
+      {/* Priority and status sit together on one row under the place, instead of stacked on the right. */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
         <span
-          className={`flex h-8.5 shrink-0 items-center gap-1.5 rounded-[19px] px-3 text-sm font-semibold whitespace-nowrap ${status.pill}`}
+          className={`flex h-8 shrink-0 items-center rounded-search border bg-ticket-badge px-3 font-heading text-sm font-black whitespace-nowrap ${priority.tone}`}
+        >
+          {priority.label}
+        </span>
+        <span
+          className={`flex h-8 shrink-0 items-center gap-1.5 rounded-pill px-3 text-sm font-semibold whitespace-nowrap ${status.pill}`}
         >
           <span className={`size-2.5 shrink-0 rounded-full ${status.dot}`} />
           {status.label}
         </span>
       </div>
-      <div className="mt-1.5 flex items-start justify-between gap-2">
-        <p className="min-w-0 font-heading text-mobile-field-label font-bold text-navy">{ticket.location}</p>
-        <span
-          className={`flex h-8.5 shrink-0 items-center rounded-search border bg-ticket-badge px-3 font-heading text-mobile-field-label font-black whitespace-nowrap ${priority.tone}`}
-        >
-          {priority.label}
-        </span>
-      </div>
       {ticket.weatherSummary && (
-        <p className="mt-1.5 w-fit max-w-full rounded-search bg-surface px-2.5 py-0.5 text-2xs font-semibold break-words text-primary">
+        <p className="mt-2 w-fit max-w-full rounded-search bg-surface px-2.5 py-0.5 text-2xs font-semibold break-words text-primary">
           Weather Linked: {ticket.weatherSummary}
         </p>
       )}

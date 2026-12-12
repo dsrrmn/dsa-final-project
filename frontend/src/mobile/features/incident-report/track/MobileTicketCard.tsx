@@ -124,7 +124,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="m-btn-compact cursor-pointer border border-outline bg-white text-navy"
+          className="m-btn-compact min-w-0 flex-1 basis-0 cursor-pointer border border-outline bg-white text-navy"
         >
           {expanded ? 'Hide Timeline' : `Timeline (${timeline.length})`}
         </button>
@@ -134,7 +134,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
             setExpanded(true);
             setFollowUpOpen((prev) => !prev);
           }}
-          className="m-btn-compact cursor-pointer bg-primary text-white"
+          className="m-btn-compact min-w-0 flex-1 basis-0 cursor-pointer bg-primary text-white"
         >
           Follow-up
         </button>
@@ -144,7 +144,7 @@ export function MobileTicketExtras({ ticket, onUpdated }: MobileTicketExtrasProp
             href={buildApiAssetUrl(item.downloadUrl)}
             target="_blank"
             rel="noreferrer"
-            className="m-btn-compact border border-outline bg-white text-primary hover:underline"
+            className="m-btn-compact w-full truncate border border-outline bg-white text-primary hover:underline"
           >
             {item.fileName}
           </a>
